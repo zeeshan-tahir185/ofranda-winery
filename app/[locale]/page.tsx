@@ -37,8 +37,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         }}
       />
       <Hero locale={locale} />
-      <Philosophy locale={locale} />
-      <Certifications locale={locale} />
+      <div className="duo">
+        <Philosophy locale={locale} />
+        <Certifications locale={locale} />
+      </div>
       <Wines locale={locale} />
       <People locale={locale} />
       <Land locale={locale} />

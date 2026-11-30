@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronIcon } from "./Icons";
+import { ArrowIcon } from "./Icons";
 
 type Props = {
   children: ReactNode;
@@ -50,10 +50,10 @@ export default function Rail({ children, className = "", label, prevLabel = "Pre
       {controls === "top" && (
         <div className="rail__controls">
           <button type="button" className="round" onClick={() => move(-1)} disabled={edge.start} aria-label={`${prevLabel} ${label}`}>
-            <ChevronIcon className="flip" />
+            <ArrowIcon className="flip" />
           </button>
           <button type="button" className="round" onClick={() => move(1)} disabled={edge.end} aria-label={`${nextLabel} ${label}`}>
-            <ChevronIcon />
+            <ArrowIcon />
           </button>
         </div>
       )}

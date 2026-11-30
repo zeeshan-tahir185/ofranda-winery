@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CertBadges } from "./Logo";
-import { ArrowIcon, ChevronIcon } from "./Icons";
+import { ArrowIcon } from "./Icons";
 
 export type CellarItem = {
   slug: string;
@@ -200,7 +200,7 @@ export default function Cellar({ items, label, discover, soon, notesTitle, skip,
         </nav>
 
         <button type="button" className="cellar__next" aria-label={next} onClick={() => go(active + 1)} hidden={active >= n - 1}>
-          <ChevronIcon />
+          <ArrowIcon />
         </button>
       </div>
     </div>

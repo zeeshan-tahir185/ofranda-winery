@@ -8,11 +8,24 @@ const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 
 export default function ChapterRail({ chapters }: { chapters: Chapter[] }) {
   const [active, setActive] = useState(-1);
-  const [tone, setTone] = useState("dark");
+  const rail = useRef<HTMLElement>(null);
   const fill = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     let frame = 0;
+    const toneAt = (y: number, current: number) => {
+      if (current >= 0 && chapters[current].tone) {
+        const el = document.getElementById(chapters[current].id);
+        const r = el?.getBoundingClientRect();
+        if (r && y >= r.top && y < r.bottom) return chapters[current].tone!;
+      }
+      let t = "light";
+      document.querySelectorAll<HTMLElement>("[data-tone]").forEach((s) => {
+        const r = s.getBoundingClientRect();
+        if (r.top <= y && r.bottom > y) t = s.dataset.tone || "light";
+      });
+      return t;
+    };
     const update = () => {
       frame = 0;
       const mid = window.innerHeight / 2;
@@ -25,12 +38,10 @@ export default function ChapterRail({ chapters }: { chapters: Chapter[] }) {
       });
       setActive(current);
 
-      let t = "light";
-      document.querySelectorAll<HTMLElement>("[data-tone]").forEach((s) => {
-        const r = s.getBoundingClientRect();
-        if (r.top <= mid && r.bottom > mid) t = s.dataset.tone || "light";
+      rail.current?.querySelectorAll<HTMLElement>("[data-part]").forEach((part) => {
+        const r = part.getBoundingClientRect();
+        part.classList.toggle("is-light", toneAt(r.top + r.height / 2, current) === "light");
       });
-      setTone(current >= 0 && chapters[current].tone ? chapters[current].tone! : t);
 
       const first = els[0];
       const last = els[els.length - 1];
@@ -54,6 +65,10 @@ export default function ChapterRail({ chapters }: { chapters: Chapter[] }) {
     };
   }, [chapters]);
 
+  useEffect(() => {
+    window.dispatchEvent(new Event("scroll"));
+  }, [active]);
+
   const go = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -64,8 +79,8 @@ export default function ChapterRail({ chapters }: { chapters: Chapter[] }) {
   };
 
   return (
-    <nav className={`chrail chrail--${tone}${active >= 0 ? " is-on" : ""}`} aria-hidden="true">
-      <span className="chrail__num" key={active}>
+    <nav ref={rail} className={`chrail${active >= 0 ? " is-on" : ""}`} aria-hidden="true">
+      <span className="chrail__num" data-part key={active}>
         {active >= 0 ? numerals[active] : ""}
       </span>
       <span className="chrail__track">
@@ -75,13 +90,14 @@ export default function ChapterRail({ chapters }: { chapters: Chapter[] }) {
             key={c.id}
             type="button"
             tabIndex={-1}
+            data-part
             className={`chrail__dot${i === active ? " is-active" : ""}${i < active ? " is-past" : ""}`}
             style={{ top: `${(i / (chapters.length - 1)) * 100}%` }}
             onClick={() => go(c.id)}
           />
         ))}
       </span>
-      <span className="chrail__label" key={`l${active}`}>
+      <span className="chrail__label" data-part key={`l${active}`}>
         {active >= 0 ? chapters[active].label : ""}
       </span>
     </nav>

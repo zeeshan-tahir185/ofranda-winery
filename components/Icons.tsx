@@ -14,7 +14,7 @@ export const PhoneIcon = ({ className }: P) => (
 );
 
 export const ArrowIcon = ({ className }: P) => (
-  <svg className={className} viewBox="0 0 32 12" fill="none" stroke="currentColor" strokeWidth="1.1" aria-hidden="true">
+  <svg className={className} viewBox="0 0 32 12" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
     <path d="M0 6h30M25 1l5 5-5 5" />
   </svg>
 );

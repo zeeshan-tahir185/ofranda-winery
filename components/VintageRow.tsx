@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronIcon } from "./Icons";
+import { ArrowIcon } from "./Icons";
 
 export default function VintageRow({ children, count, label, next }: { children: ReactNode; count: number; label: string; next: string }) {
   const track = useRef<HTMLUListElement>(null);
@@ -35,7 +35,7 @@ export default function VintageRow({ children, count, label, next }: { children:
       </ul>
       {count > 1 && (
         <button type="button" className="vrow__next" aria-label={next} onClick={move} hidden={end}>
-          <ChevronIcon />
+          <ArrowIcon />
         </button>
       )}
     </div>

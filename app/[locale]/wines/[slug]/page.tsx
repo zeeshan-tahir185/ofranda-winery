@@ -151,7 +151,15 @@ export default async function WinePage({ params }: Params) {
           </div>
 
           <div className="vp__character">
-            <p className="vp__label">{p.character}</p>
+            {wine.limited ? (
+              <p className="vp__edition">
+                {t.edition.split(" · ").map((part) => (
+                  <span key={part}>{part}</span>
+                ))}
+              </p>
+            ) : (
+              <p className="vp__label">{p.character}</p>
+            )}
             <dl>
               <div>
                 <dt>{p.profile}</dt>

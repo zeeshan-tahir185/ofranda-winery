@@ -3,9 +3,11 @@ import { getDict } from "@/lib/i18n";
 import Title from "./Title";
 import PeopleSlides from "./PeopleSlides";
 import { ArrowIcon } from "./Icons";
+import StoryNext from "./StoryNext";
 
 export default function People({ locale }: { locale: string }) {
-  const p = getDict(locale).people;
+  const d = getDict(locale);
+  const p = d.people;
   return (
     <section className="people" id="people" data-tone="dark">
       <PeopleSlides photos={peoplePhotos} alt={p.photoAlt} />
@@ -36,9 +38,12 @@ export default function People({ locale }: { locale: string }) {
       </div>
 
       <div className="story">
-        <p className="story__title" data-reveal>
-          {p.storyTitle}
-        </p>
+        <div className="story__head">
+          <p className="story__title" data-reveal>
+            {p.storyTitle}
+          </p>
+          <StoryNext label={d.ui.next} />
+        </div>
         <ol className="story__track">
           {p.timeline.map((t, i) => (
             <li key={t.year} data-reveal style={{ transitionDelay: `${i * 0.1}s` }}>
