@@ -3,27 +3,29 @@ import { getDict } from "@/lib/i18n";
 import { ArrowIcon } from "./Icons";
 import { BiodyvinMark, EcocertMark, EuLeaf } from "./Logo";
 
-export default function Certifications({ locale }: { locale: string }) {
+export default function Certifications({ locale, plain = false }: { locale: string; plain?: boolean }) {
   const { ecocert } = certificates;
   const c = getDict(locale).cert;
   return (
-    <section className="cert half" id="certified" data-tone="dark">
-      <div className="cert__media">
-        <video className="cert__video" autoPlay muted loop playsInline preload="metadata" poster="/media/earth-poster.jpg">
-          <source src="/media/earth.mp4" type="video/mp4" />
-        </video>
-        <div className="cert__shade" />
-        <div className="grain" />
-      </div>
+    <section className={`cert half${plain ? " cert--plain" : ""}`} id="certified" data-tone={plain ? "light" : "dark"}>
+      {!plain && (
+        <div className="cert__media">
+          <video className="cert__video" autoPlay muted loop playsInline preload="metadata" poster="/media/earth-poster.jpg">
+            <source src="/media/earth.mp4" type="video/mp4" />
+          </video>
+          <div className="cert__shade" />
+          <div className="grain" />
+        </div>
+      )}
 
       <div className="cert__inner">
         <div className="cert__head" data-reveal>
-          <p className="eyebrow eyebrow--light">{c.eyebrow}</p>
+          <p className={`eyebrow${plain ? "" : " eyebrow--light"}`}>{c.eyebrow}</p>
           <p className="cert__lead">
             {c.lead[0]}
             <em>{c.lead[1]}</em>
           </p>
-          <a href={`/${locale}/certifications`} className="link link--light cert__more">
+          <a href={`/${locale}/certifications`} className={`link${plain ? "" : " link--light"} cert__more`}>
             {c.more}
             <ArrowIcon className="link__arrow" />
           </a>

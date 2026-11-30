@@ -5860,3 +5860,78 @@ a.wcard__link:hover .link__arrow {
     grid-column: span 2;
   }
 }
+
+.duo--mist {
+  position: relative;
+  isolation: isolate;
+  background: #ece3d5;
+}
+
+.duo__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(250, 248, 243, 0.82) 0%, rgba(250, 248, 243, 0.5) 38%, rgba(250, 248, 243, 0.18) 62%, rgba(250, 248, 243, 0.42) 100%),
+    url("/media/philo-mist.jpg") center 62% / cover no-repeat;
+}
+
+@media (min-width: 1024px) and (min-height: 640px) {
+  .duo--mist {
+    grid-template-rows: auto auto;
+    align-content: center;
+    row-gap: 0;
+  }
+
+  .duo .philo,
+  .duo .cert {
+    min-height: 0;
+  }
+}
+
+.duo--mist .philo,
+.duo--mist .cert {
+  background: none;
+  color: var(--ink);
+}
+
+.duo--mist .cert__lead {
+  color: var(--bark);
+}
+
+.duo--mist .cert__head {
+  padding-top: clamp(18px, 3vh, 36px);
+  border-top: 1px solid rgba(30, 25, 22, 0.14);
+}
+
+.duo--mist .badge-card {
+  background: rgba(250, 248, 243, 0.66);
+  -webkit-backdrop-filter: blur(14px) saturate(1.05);
+  backdrop-filter: blur(14px) saturate(1.05);
+  border-top: 2px solid var(--gold);
+  box-shadow: 0 24px 60px -44px rgba(30, 25, 22, 0.55);
+}
+
+.duo--mist .sketch__wash {
+  background: radial-gradient(circle at 50% 46%, rgba(250, 248, 243, 0.85), rgba(250, 248, 243, 0.4) 52%, transparent 72%);
+}
+
+.duo--mist .cert__inner {
+  max-width: calc(var(--max) + var(--gutter) * 2);
+}
+
+.duo--mist .pillar + .pillar {
+  border-left-color: rgba(30, 25, 22, 0.14);
+}
+
+.duo--mist .cert__lead em,
+.duo--mist .philo__statement em,
+.duo--mist .title em,
+.duo--mist .pillar__num {
+  color: #8a6539;
+}
+
+.duo--mist .pillar__text,
+.duo--mist .badge-card__text {
+  color: #5c5148;
+}

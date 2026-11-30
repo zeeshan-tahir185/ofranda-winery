@@ -37,9 +37,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         }}
       />
       <Hero locale={locale} />
-      <div className="duo">
+      <div className="duo duo--mist">
+        <div className="duo__bg" aria-hidden="true" />
         <Philosophy locale={locale} />
-        <Certifications locale={locale} />
+        <Certifications locale={locale} plain />
       </div>
       <Wines locale={locale} />
       <People locale={locale} />
