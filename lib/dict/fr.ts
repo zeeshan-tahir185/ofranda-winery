@@ -165,6 +165,11 @@ const fr: Dict = {
     railLabel: "vins",
     others: ["D’autres vins", "qui pourraient vous plaire"],
   },
+  collectionPage: {
+    pageTitle: "Tous les vins",
+    description: "La collection complète des vins OFRANDA, classée par millésime, du plus récent au plus ancien.",
+    vintage: "Millésime",
+  },
   eLabel: {
     title: "Étiquette électronique UE – Informations sur le produit",
     grapes: "Cépages",
@@ -198,6 +203,10 @@ const fr: Dict = {
     discover: "Découvrir",
     soon: "Page du vin bientôt disponible",
     vinification: "Vinification",
+    allWines: "Découvrir tous les vins",
+    skip: "Passer la collection",
+    next: "Vin suivant",
+    prev: "Vin précédent",
     tbc: "À confirmer",
     labels: {
       alcohol: "Alcool",
@@ -227,7 +236,7 @@ const fr: Dict = {
       per100: "Valeurs nutritionnelles pour 100 ml",
       analytics: "Paramètres de laboratoire",
       responsible: "Consommation responsable",
-      collection: "La collection OFRANDA",
+      collection: ["La collection", "OFRANDA"],
       open: "Ouvrir",
       close: "Fermer",
     },
@@ -410,9 +419,9 @@ const fr: Dict = {
       "Nous ne faisons pas le vin. Nous l’accompagnons dans son voyage, de la terre jusqu’à la bouteille, en essayant de préserver son authenticité et son âme.",
     owner: "Roman Stefirta",
     role: "Propriétaire",
-    link: "Découvrez notre histoire",
+    link: "En savoir plus",
     photoAlt: "Raisins récoltés à la main",
-    storyTitle: "L’histoire du Domaine Ofranda",
+    storyTitle: "L’histoire",
     more: "OFRANDA continue de surprendre...",
     timeline: [
       {
@@ -451,6 +460,10 @@ const fr: Dict = {
     ],
     gallery: ["La vigne", "Le fruit", "Le terroir", "Le sol"],
     alt: "Lever du soleil sur la vigne Ofranda",
+  },
+  process: {
+    title: "Le chemin du vin",
+    alts: ["Raisins cueillis à la main", "Un panier de raisins récoltés", "Vendanges dans la vigne", "Les rangs de vigne", "Coucher de soleil sur la vigne", "Raisins sur la vigne"],
   },
   news: {
     eyebrow: "La vie au domaine",

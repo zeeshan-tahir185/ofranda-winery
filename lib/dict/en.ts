@@ -160,6 +160,11 @@ const en = {
     railLabel: "wines",
     others: ["Other wines", "you may like"],
   },
+  collectionPage: {
+    pageTitle: "All wines",
+    description: "The complete OFRANDA wine collection, organised by vintage from the newest to the oldest.",
+    vintage: "Vintage",
+  },
   eLabel: {
     title: "EU e-label – Product information",
     grapes: "Grape varieties",
@@ -193,6 +198,10 @@ const en = {
     discover: "Discover more",
     soon: "Wine page coming soon",
     vinification: "Vinification",
+    allWines: "Discover all wines",
+    skip: "Skip the collection",
+    next: "Next wine",
+    prev: "Previous wine",
     tbc: "To be confirmed",
     labels: {
       alcohol: "Alcohol",
@@ -222,7 +231,7 @@ const en = {
       per100: "Nutritional values per 100 ml",
       analytics: "Laboratory parameters",
       responsible: "Responsible consumption",
-      collection: "The OFRANDA collection",
+      collection: ["The OFRANDA", "collection"],
       open: "Open",
       close: "Close",
     },
@@ -400,9 +409,9 @@ const en = {
       "We do not make the wine. We accompany it on its journey, from the soil to the bottle, striving to preserve its authenticity and soul.",
     owner: "Roman Stefirta",
     role: "Owner",
-    link: "Discover our story",
+    link: "Discover more",
     photoAlt: "Grapes harvested by hand",
-    storyTitle: "The story of Ofranda winery",
+    storyTitle: "The story",
     more: "Ofranda continues to amaze.",
     timeline: [
       {
@@ -441,6 +450,10 @@ const en = {
     ],
     gallery: ["Vineyard", "Fruit", "Terroir", "Soil"],
     alt: "Sunrise over the Ofranda vineyard",
+  },
+  process: {
+    title: "The wine process",
+    alts: ["Grapes picked by hand", "A basket of harvested grapes", "Harvest in the vineyard", "Vineyard rows", "Sunset over the vineyard", "Grapes on the vine"],
   },
   news: {
     eyebrow: "Life at the winery",

@@ -1,24 +1,18 @@
-import Image from "next/image";
-import { timelinePhoto } from "@/lib/content";
+import { peoplePhotos } from "@/lib/content";
 import { getDict } from "@/lib/i18n";
 import Title from "./Title";
+import PeopleSlides from "./PeopleSlides";
 import { ArrowIcon } from "./Icons";
 
 export default function People({ locale }: { locale: string }) {
   const p = getDict(locale).people;
   return (
     <section className="people" id="people" data-tone="dark">
-      <div className="people__grid">
-        <figure className="people__photo" data-reveal>
-          <div className="people__img" data-parallax="0.1">
-            <Image src={timelinePhoto} alt={p.photoAlt} fill sizes="(max-width: 1180px) 92vw, 46vw" />
-          </div>
-          <figcaption className="people__quote">
-            <span className="people__mark">“</span>
-            {p.quote}
-          </figcaption>
-        </figure>
+      <PeopleSlides photos={peoplePhotos} alt={p.photoAlt} />
+      <div className="people__shade" />
+      <div className="grain" />
 
+      <div className="people__grid">
         <div className="people__text">
           <p className="eyebrow eyebrow--light" data-reveal>
             {p.eyebrow}
@@ -30,7 +24,8 @@ export default function People({ locale }: { locale: string }) {
           <div className="signature" data-reveal>
             <img src="/media/signature.png" alt="" width={983} height={548} />
             <span>
-              <strong>{p.owner}</strong> · {p.role}
+              <strong>{p.owner}</strong>
+              <em>{p.role}</em>
             </span>
           </div>
           <a href={`/${locale}/our-story`} className="link link--light" data-reveal>

@@ -32,3 +32,26 @@ export function EuLeaf({ className = "", code }: { className?: string; code?: st
 export function BiodyvinMark({ className = "" }: { className?: string }) {
   return <img src="/media/logos/biodyvin.svg" alt="BIODYVIN" width={1401} height={1449} className={className} />;
 }
+
+export function CertBadge({ kind }: { kind: "bio" | "biodyvin" }) {
+  return kind === "bio" ? (
+    <img src="/media/logos/bio-eu.png" alt="EU organic" width={400} height={300} className="cert-img" />
+  ) : (
+    <img src="/media/logos/biodyvin-badge.png" alt="BIODYVIN" width={400} height={300} className="cert-img" />
+  );
+}
+
+export function CertBadges({ biodynamic, code, className = "" }: { biodynamic?: boolean; code?: string; className?: string }) {
+  if (!biodynamic && !code) return null;
+  return (
+    <div className={`badges ${className}`}>
+      {biodynamic && <CertBadge kind="biodyvin" />}
+      {code && (
+        <span className="badges__bio">
+          <CertBadge kind="bio" />
+          <small>{code}</small>
+        </span>
+      )}
+    </div>
+  );
+}

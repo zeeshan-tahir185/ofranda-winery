@@ -44,12 +44,9 @@ export default function Hero({ locale }: { locale: string }) {
       </div>
 
       <div className="hero__foot intro" style={{ ["--d" as string]: "1.2s" }}>
-        <span className="hero__since">{h.since}</span>
         <a href="#philosophy" className="scroll-cue" aria-label={t.ui.scrollDown}>
-          <span>{t.ui.discover}</span>
           <i />
         </a>
-        <span className="hero__coords">{h.coords.replace(" · ", "\u00a0\u00a0·\u00a0\u00a0")}</span>
       </div>
     </section>
   );

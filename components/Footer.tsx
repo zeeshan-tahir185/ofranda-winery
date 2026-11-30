@@ -1,7 +1,7 @@
 import { company, contact, social } from "@/lib/content";
 import { getDict } from "@/lib/i18n";
 import LangMenu from "./LangMenu";
-import { BiodyvinMark, EuLeaf, Logo } from "./Logo";
+import { CertBadge, Logo } from "./Logo";
 import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, YoutubeIcon } from "./Icons";
 
 const icons = { Instagram: InstagramIcon, Facebook: FacebookIcon, YouTube: YoutubeIcon };
@@ -67,14 +67,16 @@ export default function Footer({ locale }: { locale: string }) {
           <div className="footer__certs">
             <h4>{t.wine.page.certification}</h4>
             <div className="footer__cert">
-              <EuLeaf className="footer__leaf" />
+              <CertBadge kind="bio" />
               <span>
                 {f.certs[0][0]}
-                <b>{f.certs[0][1].replace(/-/g, "\u2011")}</b>
+                {f.certs[0][1].split(" \u00b7 ").map((part) => (
+                  <b key={part}>{part.replace(/-/g, "\u2011")}</b>
+                ))}
               </span>
             </div>
             <div className="footer__cert">
-              <BiodyvinMark className="footer__bdv" />
+              <CertBadge kind="biodyvin" />
               <span>
                 {f.certs[1][0]}
                 <b>{f.certs[1][1]}</b>

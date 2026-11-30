@@ -165,6 +165,11 @@ const de: Dict = {
     railLabel: "Weine",
     others: ["Weitere Weine,", "die Ihnen gefallen könnten"],
   },
+  collectionPage: {
+    pageTitle: "Alle Weine",
+    description: "Die vollständige OFRANDA Weinkollektion, nach Jahrgängen geordnet, vom jüngsten bis zum ältesten.",
+    vintage: "Jahrgang",
+  },
   eLabel: {
     title: "EU-E-Label – Produktinformationen",
     grapes: "Rebsorten",
@@ -198,6 +203,10 @@ const de: Dict = {
     discover: "Mehr entdecken",
     soon: "Weinseite folgt in Kürze",
     vinification: "Vinifikation",
+    allWines: "Alle Weine entdecken",
+    skip: "Kollektion überspringen",
+    next: "Nächster Wein",
+    prev: "Vorheriger Wein",
     tbc: "Wird noch bestätigt",
     labels: {
       alcohol: "Alkohol",
@@ -227,7 +236,7 @@ const de: Dict = {
       per100: "Nährwerte pro 100 ml",
       analytics: "Laborparameter",
       responsible: "Verantwortungsvoller Genuss",
-      collection: "Die OFRANDA Kollektion",
+      collection: ["Die OFRANDA", "Kollektion"],
       open: "Öffnen",
       close: "Schließen",
     },
@@ -410,9 +419,9 @@ const de: Dict = {
       "Wir machen den Wein nicht. Wir begleiten ihn auf seinem Weg, von der Erde bis in die Flasche, und versuchen, seine Authentizität und Seele zu bewahren.",
     owner: "Roman Stefirta",
     role: "Eigentümer",
-    link: "Entdecken Sie unsere Geschichte",
+    link: "Mehr entdecken",
     photoAlt: "Von Hand gelesene Trauben",
-    storyTitle: "Die Geschichte des Weinguts Ofranda",
+    storyTitle: "Die Geschichte",
     more: "OFRANDA überrascht weiterhin...",
     timeline: [
       {
@@ -451,6 +460,10 @@ const de: Dict = {
     ],
     gallery: ["Weinberg", "Frucht", "Terroir", "Boden"],
     alt: "Sonnenaufgang über dem Weinberg von Ofranda",
+  },
+  process: {
+    title: "Der Weg des Weins",
+    alts: ["Von Hand gelesene Trauben", "Ein Korb mit geernteten Trauben", "Lese im Weinberg", "Rebzeilen", "Sonnenuntergang über dem Weinberg", "Trauben am Rebstock"],
   },
   news: {
     eyebrow: "Leben auf dem Weingut",

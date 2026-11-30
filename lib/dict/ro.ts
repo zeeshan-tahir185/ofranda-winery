@@ -161,6 +161,11 @@ const ro: Dict = {
     railLabel: "vinuri",
     others: ["Alte vinuri", "care v-ar putea plăcea"],
   },
+  collectionPage: {
+    pageTitle: "Toate vinurile",
+    description: "Colecția completă de vinuri OFRANDA, organizată pe ani de recoltă, de la cea mai nouă la cea mai veche.",
+    vintage: "Recolta",
+  },
   eLabel: {
     title: "Etichetă electronică UE – Informații despre produs",
     grapes: "Soiuri de struguri",
@@ -194,6 +199,10 @@ const ro: Dict = {
     discover: "Descoperă mai mult",
     soon: "Pagina vinului în curând",
     vinification: "Vinificație",
+    allWines: "Descoperă toate vinurile",
+    skip: "Treci peste colecție",
+    next: "Vinul următor",
+    prev: "Vinul anterior",
     tbc: "Urmează a fi confirmat",
     labels: {
       alcohol: "Alcool",
@@ -223,7 +232,7 @@ const ro: Dict = {
       per100: "Valori nutriționale per 100 ml",
       analytics: "Parametri de laborator",
       responsible: "Consum responsabil",
-      collection: "Colecția OFRANDA",
+      collection: ["Colecția", "OFRANDA"],
       open: "Deschide",
       close: "Închide",
     },
@@ -406,9 +415,9 @@ const ro: Dict = {
       "Nu noi facem vinul. Îl însoțim în călătoria sa, de la pământ până în sticlă, încercând să-i păstrăm autenticitatea și sufletul.",
     owner: "Roman Stefirta",
     role: "Proprietar",
-    link: "Descoperă povestea noastră",
+    link: "Descoperă mai mult",
     photoAlt: "Struguri culeși manual",
-    storyTitle: "Povestea Cramei Ofranda",
+    storyTitle: "Povestea",
     more: "OFRANDA continuă să uimească...",
     timeline: [
       {
@@ -447,6 +456,10 @@ const ro: Dict = {
     ],
     gallery: ["Via", "Rodul", "Terroir", "Solul"],
     alt: "Răsărit deasupra viei Ofranda",
+  },
+  process: {
+    title: "Procesul vinului",
+    alts: ["Culesul manual al strugurilor", "Coș cu struguri culeși", "Recoltarea în vie", "Rândurile viei", "Apus peste vie", "Struguri pe vița-de-vie"],
   },
   news: {
     eyebrow: "Viața la cramă",

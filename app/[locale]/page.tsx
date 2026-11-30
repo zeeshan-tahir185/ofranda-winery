@@ -4,8 +4,10 @@ import Certifications from "@/components/Certifications";
 import Wines from "@/components/Wines";
 import People from "@/components/People";
 import Land from "@/components/Land";
+import Process from "@/components/Process";
 import News from "@/components/News";
 import JsonLd from "@/components/JsonLd";
+import ChapterRail from "@/components/ChapterRail";
 import { contact, site } from "@/lib/content";
 import { getDict } from "@/lib/i18n";
 
@@ -40,7 +42,19 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Wines locale={locale} />
       <People locale={locale} />
       <Land locale={locale} />
+      <Process locale={locale} />
       <News locale={locale} />
+      <ChapterRail
+        chapters={[
+          { id: "philosophy", label: t.nav.philosophy },
+          { id: "certified", label: t.nav.certifications },
+          { id: "wines", label: t.nav.wines },
+          { id: "people", label: t.nav.story },
+          { id: "land", label: t.nav.land },
+          { id: "process", label: t.process.title, tone: "dark" },
+          { id: "news", label: t.nav.news },
+        ]}
+      />
     </>
   );
 }

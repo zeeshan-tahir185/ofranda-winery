@@ -1,5 +1,5 @@
 import type { WineView } from "@/lib/data";
-import { alcoholOf, certificates } from "@/lib/content";
+import { certificates, mainAlcohol } from "@/lib/content";
 import { formatAlcohol, getDict } from "@/lib/i18n";
 import Cellar, { type CellarItem } from "./Cellar";
 
@@ -8,7 +8,8 @@ export default function Collection({ items, locale }: { items: WineView[]; local
   const t = d.wine;
 
   const data: CellarItem[] = items.map((wine) => {
-    const specs = [{ label: t.labels.alcohol, value: alcoholOf(wine).map((a) => formatAlcohol(locale, a)).join(" · ") }];
+    const alcohol = mainAlcohol(wine);
+    const specs = alcohol === undefined ? [] : [{ label: t.labels.alcohol, value: formatAlcohol(locale, alcohol) }];
     return {
       slug: wine.slug,
       name: wine.name,
@@ -27,5 +28,5 @@ export default function Collection({ items, locale }: { items: WineView[]; local
     };
   });
 
-  return <Cellar items={data} label={d.winesSection.railLabel} discover={t.discover} soon={t.soon} notesTitle={t.vinification} />;
+  return <Cellar items={data} label={d.winesSection.railLabel} discover={t.discover} soon={t.soon} notesTitle={t.vinification} skip={t.skip} next={t.next} />;
 }

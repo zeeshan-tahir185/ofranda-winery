@@ -8,7 +8,9 @@ import BottleTilt from "@/components/BottleTilt";
 import Dossier, { type DossierTab } from "@/components/Dossier";
 import TechIcon, { WarningIcon } from "@/components/TechIcon";
 import { alternates, formatAlcohol, formatLitres, formatNumber, getDict } from "@/lib/i18n";
-import { alcoholOf, certificates, locales, site } from "@/lib/content";
+import { alcoholOf, certificates, locales, mainAlcohol, site } from "@/lib/content";
+import { CertBadges } from "@/components/Logo";
+import { ArrowIcon } from "@/components/Icons";
 import { getWine, getWines } from "@/lib/data";
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
@@ -57,10 +59,11 @@ export default async function WinePage({ params }: Params) {
   const lastYear = Math.max(harvest + 6, ageing ? ageing[1] : 0);
   const years = Array.from({ length: lastYear - harvest + 1 }, (_, i) => harvest + i);
   const step = years.length > 9 ? 2 : 1;
-  const span = years.length - 1;
   const windowStyle = ageing
-    ? { top: `${((lastYear - ageing[1]) / span) * 100}%`, height: `${((ageing[1] - ageing[0]) / span) * 100}%` }
+    ? { top: `${((lastYear - ageing[1] + 0.5) / years.length) * 100}%`, height: `${((ageing[1] - ageing[0]) / years.length) * 100}%` }
     : undefined;
+  const stage = (y: number) =>
+    y === harvest ? "is-harvest" : y === bottledYear ? "is-bottled" : bottledYear && y < bottledYear ? "is-cellar" : "is-ahead";
   const others = (await getWines(locale)).filter((o) => o.slug !== wine.slug);
 
   const rows = (pairs: string[][], icons: string[]) =>
@@ -117,20 +120,20 @@ export default async function WinePage({ params }: Params) {
           <div className="vp__age" aria-label={p.ageing}>
             <p className="vp__age-title">{p.ageing}</p>
             <div className="vp__age-scale">
-              <span className={`vp__age-window ${ageing ? "is-set" : ""}`} style={windowStyle}>
-                {ageing && (
+              {ageing && (
+                <span className="vp__age-window" style={windowStyle}>
                   <span className="vp__age-note">
                     <span>{p.window}</span>
                     <b>{`${ageing[0]}–${ageing[1]}`}</b>
                   </span>
-                )}
-              </span>
+                </span>
+              )}
               <ol>
                 {years
                   .slice()
                   .reverse()
                   .map((y) => (
-                    <li key={y} className={y === harvest ? "is-harvest" : y === bottledYear ? "is-bottled" : undefined}>
+                    <li key={y} className={stage(y)}>
                       <span className="vp__age-year">{(y - harvest) % step === 0 || y === bottledYear ? y : ""}</span>
                       {y === harvest && <span className="vp__age-tag">{p.harvest}</span>}
                       {y === bottledYear && <span className="vp__age-tag">{p.bottled}</span>}
@@ -144,7 +147,7 @@ export default async function WinePage({ params }: Params) {
             <p className="vp__kicker">{t.style}</p>
             <p className="vp__grapes">{wine.grapes}</p>
             <p className="vp__summary">{page.summary}</p>
-            <p className="vp__note">{page.vintageNote}</p>
+            {page.vintageNote && <p className="vp__note">{page.vintageNote}</p>}
           </div>
 
           <div className="vp__character">
@@ -189,13 +192,7 @@ export default async function WinePage({ params }: Params) {
             ))}
             {(wine.organic || wine.biodynamic) && (
               <li className="vp__leaf">
-                {wine.biodynamic && <img src="/media/logos/biodyvin-badge.png" alt="BIODYVIN" width={400} height={300} className="vp__cert" />}
-                {wine.organic && (
-                  <span className="vp__cert-bio">
-                    <img src="/media/logos/bio-eu.png" alt="EU organic" width={400} height={300} className="vp__cert" />
-                    <small>{certificates.ecocert.code}</small>
-                  </span>
-                )}
+                <CertBadges biodynamic={wine.biodynamic} code={wine.organic ? certificates.ecocert.code : undefined} />
               </li>
             )}
           </ul>
@@ -283,15 +280,17 @@ export default async function WinePage({ params }: Params) {
         </div>
       </section>
 
-      <section className="vp-shelf" data-tone="dark" aria-label={p.collection}>
-        <p className="vp__label">{p.collection}</p>
+      <section className="vp-shelf" data-tone="dark" aria-labelledby="vp-shelf-title">
+        <h2 className="vp-shelf__title" id="vp-shelf-title">
+          {p.collection[0]} <em>{p.collection[1]}</em>
+        </h2>
         <ul className="vp-shelf__row">
           {others.map((o) => {
             const inner = (
               <>
                 <Image src={o.image} alt={`${o.name} ${o.vintage}`} width={380} height={1400} sizes="120px" className="vp-shelf__img" />
                 <span className="vp-shelf__name">{o.name}</span>
-                <span className="vp-shelf__meta">{`${o.vintage} · ${alcoholOf(o).map((a) => formatAlcohol(locale, a)).join(" · ")}`}</span>
+                <span className="vp-shelf__meta">{[o.vintage, mainAlcohol(o) !== undefined ? formatAlcohol(locale, mainAlcohol(o)!) : ""].filter(Boolean).join(" · ")}</span>
               </>
             );
             return (
@@ -301,6 +300,12 @@ export default async function WinePage({ params }: Params) {
             );
           })}
         </ul>
+        <div className="vp-shelf__foot">
+          <a href={`/${locale}/wines`} className="link link--light">
+            {t.allWines}
+            <ArrowIcon className="link__arrow" />
+          </a>
+        </div>
       </section>
     </>
   );

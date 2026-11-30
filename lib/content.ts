@@ -154,9 +154,13 @@ export const wines: Wine[] = [
 
 export const alcoholOf = (wine: Wine) => Array.from(new Set(wine.formats.map((f) => f.alcohol)));
 
-export const timelinePhoto = "/media/harvest.jpg";
+export const mainAlcohol = (wine: Wine) => (wine.formats.find((f) => f.litres === 0.75) ?? wine.formats[0])?.alcohol;
 
-export const landGallery = ["/media/vineyard.jpg", "/media/clusters.jpg", "/media/aerial.jpg", "/media/land-rows.jpg"];
+export const peoplePhotos = ["/media/harvest.jpg", "/media/hands-grapes.jpg", "/media/basket.jpg", "/media/vineyard.jpg", "/media/clusters.jpg"];
+
+export const landMedia = { video: "", poster: "/media/land-rows.jpg" };
+
+export const processPhotos = ["/media/hands-grapes.jpg", "/media/basket.jpg", "/media/harvest.jpg", "/media/aerial.jpg", "/media/sunrise.jpg", "/media/clusters.jpg"];
 
 export type NewsCategory = "winery" | "certification" | "events" | "press";
 

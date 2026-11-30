@@ -24,7 +24,7 @@ export const formatNumber = (locale: string, value: number) =>
     .map((p) => (p.type === "group" ? " " : p.value))
     .join("");
 
-export const formatLitres = (locale: string, litres: number) => `${new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 2 }).format(litres)} L`;
+export const formatLitres = (locale: string, litres: number) => `${new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 2 }).format(litres)} ${locale === "ru" ? "л" : "L"}`;
 
 export const formatAlcohol = (locale: string, alcohol: number) =>
   `${new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }).format(alcohol / 100)} ${locale === "ru" ? "об." : "vol."}`;

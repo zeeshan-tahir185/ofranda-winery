@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { BiodyvinMark, EuLeaf } from "./Logo";
-import { ArrowIcon } from "./Icons";
+import { CertBadges } from "./Logo";
+import { ArrowIcon, ChevronIcon } from "./Icons";
 
 export type CellarItem = {
   slug: string;
@@ -28,6 +28,8 @@ type Props = {
   discover: string;
   soon: string;
   notesTitle: string;
+  skip: string;
+  next: string;
 };
 
 const lines = (name: string) => {
@@ -43,7 +45,7 @@ const lines = (name: string) => {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export default function Cellar({ items, label, discover, soon, notesTitle }: Props) {
+export default function Cellar({ items, label, discover, soon, notesTitle, skip, next }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -97,6 +99,15 @@ export default function Cellar({ items, label, discover, soon, notesTitle }: Pro
     else window.scrollTo({ top, behavior: "smooth" });
   };
 
+  const leave = () => {
+    const el = track.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().bottom + window.scrollY;
+    const lenis = (window as unknown as { lenis?: { scrollTo(y: number, o?: object): void } | null }).lenis;
+    if (lenis) lenis.scrollTo(top, { duration: 1.6 });
+    else window.scrollTo({ top, behavior: "smooth" });
+  };
+
   return (
     <div className="cellar" ref={track} style={{ ["--count" as string]: n }}>
       <div className="cellar__frame">
@@ -111,10 +122,10 @@ export default function Cellar({ items, label, discover, soon, notesTitle }: Pro
                   {pad(i + 1)}
                   <span>{pad(n)}</span>
                 </p>
-                <h3 className="cellar__name" style={{ ["--fs" as string]: `${Math.min(16, 68 / (longest * 0.74)).toFixed(2)}vw` }}>
+                <h3 className="cellar__name" data-lines={name.length} style={{ ["--fs" as string]: `${Math.min(16, 68 / (longest * 0.74)).toFixed(2)}vw` }}>
                   {name.map((l, k) => (
                     <span key={l} className="cellar__line">
-                      <span style={{ transitionDelay: `${0.08 * k}s` }}>{l}</span>
+                      <span style={{ ["--d" as string]: `${0.08 * k}s` }}>{l}</span>
                     </span>
                   ))}
                 </h3>
@@ -128,7 +139,6 @@ export default function Cellar({ items, label, discover, soon, notesTitle }: Pro
                   <p className="cellar__type">
                     {w.type} <i>{w.vintage}</i>
                   </p>
-                  {w.edition && <p className="cellar__edition">{w.edition}</p>}
                   <p className="cellar__grapes">{w.grapes}</p>
                   {w.summary && <p className="cellar__summary">{w.summary}</p>}
                   {w.href ? (
@@ -142,6 +152,13 @@ export default function Cellar({ items, label, discover, soon, notesTitle }: Pro
                 </div>
 
                 <div className="cellar__side">
+                  {w.edition && (
+                    <p className="cellar__edition">
+                      {w.edition.split(" · ").map((part) => (
+                        <span key={part}>{part}</span>
+                      ))}
+                    </p>
+                  )}
                   {w.specs.length > 0 && (
                     <dl className="cellar__specs">
                       {w.specs.map((s) => (
@@ -160,12 +177,7 @@ export default function Cellar({ items, label, discover, soon, notesTitle }: Pro
                       ))}
                     </ul>
                   )}
-                  {(w.organic || w.biodynamic) && (
-                    <div className="cellar__certs">
-                      {w.biodynamic && <BiodyvinMark className="cellar__bdv" />}
-                      {w.organic && <EuLeaf className="cellar__leaf" code={w.organic} />}
-                    </div>
-                  )}
+                  <CertBadges biodynamic={w.biodynamic} code={w.organic} className="cellar__certs" />
                 </div>
               </article>
             );
@@ -179,7 +191,17 @@ export default function Cellar({ items, label, discover, soon, notesTitle }: Pro
               <span className="cellar__nav-name">{w.name}</span>
             </button>
           ))}
+          <span className="cellar__skip-row">
+            <button type="button" className="cellar__skip" onClick={leave}>
+              <span>{skip}</span>
+              <ArrowIcon className="cellar__skip-icon" />
+            </button>
+          </span>
         </nav>
+
+        <button type="button" className="cellar__next" aria-label={next} onClick={() => go(active + 1)} hidden={active >= n - 1}>
+          <ChevronIcon />
+        </button>
       </div>
     </div>
   );

@@ -2,7 +2,6 @@ import { pillarArt } from "@/lib/content";
 import { getDict } from "@/lib/i18n";
 import Title from "./Title";
 import Sketch, { SketchDefs } from "./Sketch";
-import { ArrowIcon } from "./Icons";
 
 export default function Philosophy({ locale }: { locale: string }) {
   const p = getDict(locale).philosophy;
@@ -19,10 +18,6 @@ export default function Philosophy({ locale }: { locale: string }) {
             {p.statement[0]}
             <em>{p.statement[1]}</em>
           </p>
-          <a href={`/${locale}/our-story`} className="link" data-reveal>
-            {p.link}
-            <ArrowIcon className="link__arrow" />
-          </a>
         </div>
 
         <ul className="pillars">
