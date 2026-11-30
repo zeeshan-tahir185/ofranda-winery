@@ -13,6 +13,8 @@ import { Users } from "./cms/collections/Users";
 import { Media } from "./cms/collections/Media";
 import { Wines } from "./cms/collections/Wines";
 import { Posts } from "./cms/collections/Posts";
+import { Terms } from "./cms/collections/Terms";
+import { SiteTexts, ensureTextSections } from "./cms/collections/SiteTexts";
 import { migrations } from "./cms/migrations";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -40,7 +42,10 @@ export default buildConfig({
     defaultLocale: "en",
     fallback: true,
   },
-  collections: [Wines, Posts, Media, Users],
+  collections: [SiteTexts, Wines, Terms, Posts, Media, Users],
+  onInit: async (payload) => {
+    await ensureTextSections(payload);
+  },
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || "" },
     migrationDir: path.resolve(dirname, "cms/migrations"),

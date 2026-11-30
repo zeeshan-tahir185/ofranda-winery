@@ -1,5 +1,5 @@
-import type { CollectionConfig } from "payload";
-import { hidden, l, lines, pairs } from "../fields";
+import type { CollectionConfig, Field } from "payload";
+import { hidden, l, lines, measureRows, pairs, specRows, term, tx } from "../fields";
 import { refreshSite } from "../revalidate";
 
 export const Wines: CollectionConfig = {
@@ -22,6 +22,7 @@ export const Wines: CollectionConfig = {
         {
           label: l("Wine", "Vin"),
           fields: [
+            { name: "preview", type: "ui", admin: { components: { Field: "/cms/admin/WinePreview#WinePreview" } } },
             {
               type: "row",
               fields: [
@@ -80,41 +81,32 @@ export const Wines: CollectionConfig = {
         {
           label: l("Main page banner", "Banner pagina principală"),
           fields: [
-            { name: "summary", type: "textarea", localized: true, label: l("Text", "Text") },
-            lines("notes", l("Vinification points", "Puncte vinificație")),
+            tx("bannerText", l("Text", "Text"), true),
+            term("noteTerms", l("Vinification points (from the dictionary)", "Puncte vinificație (din dicționar)"), "value", { hasMany: true }),
+            hidden({ name: "summary", type: "textarea", localized: true }),
+            hidden(lines("notes", l("Vinification points", "Puncte vinificație"))),
           ],
         },
         {
           label: l("Wine page", "Pagina vinului"),
           fields: [
-            { name: "pageSummary", type: "textarea", localized: true, label: l("Intro text", "Text introductiv") },
-            { name: "vintageNote", type: "textarea", localized: true, label: l("Vintage note", "Despre recoltă") },
+            tx("introText", l("Intro text", "Text introductiv"), true),
+            tx("vintageText", l("Vintage note", "Despre recoltă"), true),
             {
               type: "collapsible",
               label: l("Character", "Caracter"),
               fields: [
+                tx("segmentText", l("Collection", "Colecție")),
+                term("profileTerms", l("Profile words", "Profil"), "value", { hasMany: true }),
+                tx("bodyText", l("Body", "Corpolență")),
                 {
-                  type: "row",
-                  fields: [
-                    { name: "style", type: "text", localized: true, admin: { hidden: true } },
-                    { name: "segment", type: "text", localized: true, label: l("Collection", "Colecție") },
-                  ],
-                },
-                lines("profile", l("Profile words", "Profil")),
-                {
-                  type: "row",
-                  fields: [
-                    { name: "bodyLabel", type: "text", localized: true, label: l("Body", "Corpolență") },
-                    {
-                      name: "body",
-                      type: "select",
-                      label: l("Body level", "Nivel corpolență"),
-                      options: [
-                        { label: l("Light", "Ușor"), value: "1" },
-                        { label: l("Medium", "Mediu"), value: "2" },
-                        { label: l("Full", "Corpulent"), value: "3" },
-                      ],
-                    },
+                  name: "body",
+                  type: "select",
+                  label: l("Body level", "Nivel corpolență"),
+                  options: [
+                    { label: l("Light", "Ușor"), value: "1" },
+                    { label: l("Medium", "Mediu"), value: "2" },
+                    { label: l("Full", "Corpulent"), value: "3" },
                   ],
                 },
               ],
@@ -134,28 +126,37 @@ export const Wines: CollectionConfig = {
                 },
               ],
             },
-            pairs("vinification", l("Vinification", "Vinificație")),
-            pairs("terroir", l("Terroir", "Terroir")),
-            hidden(pairs("characteristics", l("Characteristics", "Caracteristici"))),
-            hidden(pairs("certification", l("Certification", "Certificare"))),
-            pairs("serving", l("Serving", "Servire")),
-            lines("pairing", l("Food pairing", "Asociere culinară")),
+            specRows("vinificationRows", l("Vinification", "Vinificație")),
+            specRows("terroirRows", l("Terroir", "Terroir")),
+            specRows("servingRows", l("Serving", "Servire")),
+            term("pairingTerms", l("Food pairing", "Asociere culinară"), "value", { hasMany: true }),
             {
               type: "collapsible",
               label: l("Ingredients & nutrition", "Ingrediente și valori nutriționale"),
               fields: [
-                { name: "ingredients", type: "text", localized: true, label: l("Ingredients", "Ingrediente") },
-                {
-                  type: "row",
-                  fields: [
-                    { name: "so2Label", type: "text", localized: true, label: l("Sulphur dioxide label", "Etichetă dioxid de sulf") },
-                    { name: "so2Value", type: "text", localized: true, label: l("Sulphur dioxide value", "Valoare dioxid de sulf") },
-                  ],
-                },
-                pairs("nutrition", l("Nutritional values per 100 ml", "Valori nutriționale per 100 ml")),
+                tx("ingredientsText", l("Ingredients", "Ingrediente")),
+                { ...measureRows("so2Rows", l("Sulphur dioxide", "Dioxid de sulf")), maxRows: 1 } as Field,
+                measureRows("nutritionRows", l("Nutritional values per 100 ml", "Valori nutriționale per 100 ml"), true),
               ],
             },
-            pairs("analytics", l("Laboratory parameters", "Parametri de laborator")),
+            measureRows("labRows", l("Laboratory parameters", "Parametri de laborator")),
+            hidden({ name: "pageSummary", type: "textarea", localized: true }),
+            hidden({ name: "vintageNote", type: "textarea", localized: true }),
+            hidden({ name: "style", type: "text", localized: true }),
+            hidden({ name: "segment", type: "text", localized: true }),
+            hidden({ name: "bodyLabel", type: "text", localized: true }),
+            hidden(lines("profile", l("Profile words", "Profil"))),
+            hidden(pairs("vinification", l("Vinification", "Vinificație"))),
+            hidden(pairs("terroir", l("Terroir", "Terroir"))),
+            hidden(pairs("characteristics", l("Characteristics", "Caracteristici"))),
+            hidden(pairs("certification", l("Certification", "Certificare"))),
+            hidden(pairs("serving", l("Serving", "Servire"))),
+            hidden(lines("pairing", l("Food pairing", "Asociere culinară"))),
+            hidden({ name: "ingredients", type: "text", localized: true }),
+            hidden({ name: "so2Label", type: "text", localized: true }),
+            hidden({ name: "so2Value", type: "text", localized: true }),
+            hidden(pairs("nutrition", l("Nutritional values per 100 ml", "Valori nutriționale per 100 ml"))),
+            hidden(pairs("analytics", l("Laboratory parameters", "Parametri de laborator"))),
             hidden(lines("producer", l("Producer address", "Adresa producătorului"))),
             hidden(pairs("bottling", l("Bottling", "Îmbuteliere"))),
           ],
@@ -174,8 +175,8 @@ export const Wines: CollectionConfig = {
                 { name: "ean", type: "text", label: l("Barcode (EAN-13)", "Cod de bare (EAN-13)"), admin: { width: "50%" } },
               ],
             },
-            { name: "labelIngredients", type: "text", localized: true, label: l("Ingredients", "Ingrediente") },
-            { name: "labelAllergens", type: "text", localized: true, label: l("Allergens", "Alergeni") },
+            tx("eIngredients", l("Ingredients", "Ingrediente")),
+            tx("eAllergens", l("Allergens", "Alergeni")),
             {
               name: "recycling",
               type: "array",
@@ -191,7 +192,10 @@ export const Wines: CollectionConfig = {
                 },
               ],
             },
-            { name: "labelExtra", type: "textarea", localized: true, label: l("Extra info", "Informații suplimentare") },
+            tx("eExtra", l("Extra info", "Informații suplimentare"), true),
+            hidden({ name: "labelIngredients", type: "text", localized: true }),
+            hidden({ name: "labelAllergens", type: "text", localized: true }),
+            hidden({ name: "labelExtra", type: "textarea", localized: true }),
           ],
         },
       ],

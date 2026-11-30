@@ -30,3 +30,81 @@ export const lines = (name: string, label: { en: string; ro: string }): Field =>
 });
 
 export const hidden = (field: Field): Field => ({ ...field, admin: { ...("admin" in field ? field.admin : {}), hidden: true } }) as Field;
+
+export const langCodes = ["ro", "en", "fr", "de", "ru"] as const;
+
+export const tx = (name: string, label: { en: string; ro: string }, textarea = false): Field => ({
+  name,
+  type: "group",
+  label,
+  admin: { className: "ms-group" },
+  fields: [
+    {
+      type: "row",
+      fields: langCodes.map((code) => ({
+        name: code,
+        type: textarea ? "textarea" : "text",
+        label: code.toUpperCase(),
+        admin: { width: "20%", placeholder: "—" },
+      })) as Field[],
+    },
+  ],
+});
+
+type TermOpts = { hasMany?: boolean; required?: boolean; width?: string };
+
+export const term = (name: string, label: { en: string; ro: string }, group: string, opts: TermOpts = {}): Field =>
+  ({
+    name,
+    type: "relationship",
+    relationTo: "terms",
+    hasMany: Boolean(opts.hasMany),
+    required: Boolean(opts.required),
+    label,
+    filterOptions: { group: { equals: group } },
+    admin: { allowCreate: true, ...(opts.width ? { width: opts.width } : {}) },
+  }) as Field;
+
+export const specRows = (name: string, label: { en: string; ro: string }): Field => ({
+  name,
+  type: "array",
+  label,
+  labels: { singular: l("Row", "Rând"), plural: l("Rows", "Rânduri") },
+  admin: { initCollapsed: false },
+  fields: [
+    {
+      type: "row",
+      fields: [
+        term("attribute", l("Attribute", "Atribut"), "label", { required: true, width: "30%" }),
+        { name: "value", type: "text", label: l("Value (numbers)", "Valoare (cifre)"), admin: { width: "16%" } },
+        term("unit", l("Unit / text after the value", "Unitate / text după valoare"), "unit", { width: "27%" }),
+        term("word", l("Or a value in words", "Sau valoare în cuvinte"), "value", { width: "27%" }),
+      ],
+    },
+  ],
+});
+
+export const measureRows = (name: string, label: { en: string; ro: string }, second = false): Field => ({
+  name,
+  type: "array",
+  label,
+  labels: { singular: l("Row", "Rând"), plural: l("Rows", "Rânduri") },
+  admin: { initCollapsed: false },
+  fields: [
+    {
+      type: "row",
+      fields: [
+        term("parameter", l("Parameter", "Parametru"), "label", { required: true, width: second ? "28%" : "36%" }),
+        { name: "value", type: "text", label: l("Value", "Valoare"), admin: { width: second ? "12%" : "18%" } },
+        { name: "uncertainty", type: "text", label: l("± Uncertainty", "± Incertitudine"), admin: { width: second ? "12%" : "18%" } },
+        term("unit", l("Unit", "Unitate"), "unit", { width: second ? "16%" : "28%" }),
+        ...(second
+          ? [
+              { name: "value2", type: "text", label: l("Second value", "A doua valoare"), admin: { width: "14%" } } as Field,
+              term("unit2", l("Second unit", "A doua unitate"), "unit", { width: "18%" }),
+            ]
+          : []),
+      ],
+    },
+  ],
+});

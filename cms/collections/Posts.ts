@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { l, lines } from "../fields";
+import { hidden, l, lines, tx } from "../fields";
 import { refreshSite } from "../revalidate";
 
 export const Posts: CollectionConfig = {
@@ -7,16 +7,23 @@ export const Posts: CollectionConfig = {
   labels: { singular: l("News article", "Articol"), plural: l("News & events", "Noutăți și evenimente") },
   defaultSort: "-date",
   admin: {
-    useAsTitle: "title",
-    defaultColumns: ["title", "category", "date"],
+    useAsTitle: "listTitle",
+    defaultColumns: ["listTitle", "category", "date"],
   },
   access: { read: () => true },
   hooks: {
+    beforeChange: [
+      ({ data }) => {
+        const t = (data?.titleText ?? {}) as Record<string, string | undefined>;
+        return { ...data, listTitle: t.en || t.ro || data?.listTitle || "—" };
+      },
+    ],
     afterChange: [() => refreshSite()],
     afterDelete: [() => refreshSite()],
   },
   fields: [
-    { name: "title", type: "text", required: true, localized: true, label: l("Title", "Titlu") },
+    tx("titleText", l("Title", "Titlu")),
+    { name: "listTitle", type: "text", label: l("Title", "Titlu"), admin: { hidden: true } },
     {
       type: "row",
       fields: [
@@ -38,7 +45,10 @@ export const Posts: CollectionConfig = {
       ],
     },
     { name: "image", type: "upload", relationTo: "media", required: true, label: l("Photo", "Fotografie") },
-    { name: "text", type: "textarea", required: true, localized: true, label: l("Short text", "Text scurt") },
-    lines("body", l("Paragraphs", "Paragrafe")),
+    tx("introText", l("Short text", "Text scurt"), true),
+    tx("bodyText", l("Article text (leave an empty line between paragraphs)", "Textul articolului (lăsați un rând gol între paragrafe)"), true),
+    hidden({ name: "title", type: "text", localized: true }),
+    hidden({ name: "text", type: "textarea", localized: true }),
+    hidden(lines("body", l("Paragraphs", "Paragrafe"))),
   ],
 };

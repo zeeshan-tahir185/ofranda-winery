@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { news, wines, type NewsCategory, type Wine, type WineFormat } from "./content";
 import { getDict, isLocale } from "./i18n";
+import { cms, useCms } from "./cms";
 
 export type Pair = [string, string];
 
@@ -32,12 +33,6 @@ export type WineView = Wine & { summary?: string; notes: string[]; page?: WinePa
 
 export type PostView = { slug: string; category: NewsCategory; iso: string; image: string; title: string; text: string; body: string[] };
 
-const useCms = Boolean(process.env.DATABASE_URL);
-
-const cms = cache(async () => {
-  const [{ getPayload }, { default: config }] = await Promise.all([import("payload"), import("@payload-config")]);
-  return getPayload({ config });
-});
 
 const staticWines = (locale: string): WineView[] => {
   const d = getDict(locale);
@@ -72,6 +67,33 @@ type Line = { text?: string | null };
 type Media = { url?: string | null } | number | null | undefined;
 
 const toPairs = (rows?: Row[] | null): Pair[] => (rows ?? []).map((r) => [r.label ?? "", r.value ?? ""]);
+
+type Lang = "ro" | "en" | "fr" | "de" | "ru";
+type Term = (Partial<Record<Lang, string | null>> & { id?: number }) | number | null | undefined;
+type Tx = Partial<Record<Lang, string | null>> | null | undefined;
+type SpecRow = { attribute?: Term; value?: string | null; unit?: Term; word?: Term };
+type MeasureRow = { parameter?: Term; value?: string | null; uncertainty?: string | null; unit?: Term; value2?: string | null; unit2?: Term };
+
+const tr = (t: Term, lang: Lang) => (t && typeof t === "object" ? (t[lang] || t.en || "").trim() : "");
+const txt = (g: Tx, lang: Lang) => (g ? (g[lang] || g.en || "").trim() : "");
+const hasTx = (g: Tx) => Boolean(g && Object.values(g).some((v) => typeof v === "string" && v.trim()));
+const num = (value: string, lang: Lang) => (lang === "en" ? value.trim() : value.trim().replace(/(\d)\.(\d)/g, "$1,$2"));
+const join = (...parts: string[]) => parts.filter(Boolean).join(" ");
+
+const specPairs = (rows: SpecRow[] | null | undefined, lang: Lang): Pair[] =>
+  (rows ?? []).map((r) => [tr(r.attribute, lang), join(r.value ? num(r.value, lang) : "", tr(r.unit, lang), tr(r.word, lang))]);
+
+const measure = (r: MeasureRow, lang: Lang) => {
+  const first = r.value ? join(num(r.value, lang) + (r.uncertainty ? ` ± ${num(r.uncertainty, lang)}` : ""), tr(r.unit, lang)) : "";
+  const second = r.value2 ? join(num(r.value2, lang), tr(r.unit2, lang)) : "";
+  return [first, second].filter(Boolean).join(" / ");
+};
+
+const measurePairs = (rows: MeasureRow[] | null | undefined, lang: Lang): Pair[] => (rows ?? []).map((r) => [tr(r.parameter, lang), measure(r, lang)]);
+
+const termList = (terms: Term[] | null | undefined, lang: Lang) => (terms ?? []).map((t) => tr(t, lang)).filter(Boolean);
+
+const pick = <T,>(fresh: T[], old: T[]) => (fresh.length ? fresh : old);
 const toLines = (rows?: Line[] | null) => (rows ?? []).map((r) => r.text ?? "").filter(Boolean);
 const mediaUrl = (m: Media) => (m && typeof m === "object" && m.url ? m.url.replace(/^https?:\/\/[^/]+(?=\/api\/media\/)/, "") : "");
 
@@ -113,11 +135,33 @@ type CmsWine = {
   labelAllergens?: string | null;
   recycling?: { code?: string | null; material?: string | null }[] | null;
   labelExtra?: string | null;
+  bannerText?: Tx;
+  noteTerms?: Term[] | null;
+  introText?: Tx;
+  vintageText?: Tx;
+  segmentText?: Tx;
+  profileTerms?: Term[] | null;
+  bodyText?: Tx;
+  vinificationRows?: SpecRow[] | null;
+  terroirRows?: SpecRow[] | null;
+  servingRows?: SpecRow[] | null;
+  pairingTerms?: Term[] | null;
+  ingredientsText?: Tx;
+  so2Rows?: MeasureRow[] | null;
+  nutritionRows?: MeasureRow[] | null;
+  labRows?: MeasureRow[] | null;
+  eIngredients?: Tx;
+  eAllergens?: Tx;
+  eExtra?: Tx;
 };
 
-const fromCms = (w: CmsWine): WineView => {
+const fromCms = (w: CmsWine, lang: Lang): WineView => {
   const formats: WineFormat[] = (w.formats ?? []).map((f) => ({ litres: f.litres, alcohol: f.alcohol, bottles: f.bottles, lot: f.lot }));
   const live = Boolean(w.pageLive);
+  const either = (g: Tx, old?: string | null) => (hasTx(g) ? txt(g, lang) : (old ?? ""));
+  const so2 = w.so2Rows?.[0];
+  const nutrition = pick(measurePairs(w.nutritionRows, lang), toPairs(w.nutrition));
+  const summary = either(w.bannerText, w.summary);
   return {
     slug: w.slug,
     name: w.name,
@@ -132,32 +176,36 @@ const fromCms = (w: CmsWine): WineView => {
     bottled: w.bottled ? w.bottled.slice(0, 10) : undefined,
     body: w.body ? Number(w.body) : undefined,
     soon: !live,
-    summary: w.summary ?? undefined,
-    notes: toLines(w.notes),
+    summary: summary || undefined,
+    notes: pick(termList(w.noteTerms, lang), toLines(w.notes)),
     page: live
       ? {
-          summary: w.pageSummary ?? w.summary ?? "",
-          vintageNote: w.vintageNote ?? "",
-          character: { profile: toLines(w.profile), body: w.bodyLabel ?? "", segment: w.segment ?? "" },
-          vinification: toPairs(w.vinification),
-          terroir: toPairs(w.terroir),
-          serving: toPairs(w.serving),
-          pairing: toLines(w.pairing),
-          ingredients: w.ingredients ?? "",
-          so2: [w.so2Label ?? "", w.so2Value ?? ""],
-          nutrition: toPairs(w.nutrition),
-          analytics: toPairs(w.analytics),
+          summary: either(w.introText, w.pageSummary) || summary,
+          vintageNote: either(w.vintageText, w.vintageNote),
+          character: {
+            profile: pick(termList(w.profileTerms, lang), toLines(w.profile)),
+            body: either(w.bodyText, w.bodyLabel),
+            segment: either(w.segmentText, w.segment),
+          },
+          vinification: pick(specPairs(w.vinificationRows, lang), toPairs(w.vinification)),
+          terroir: pick(specPairs(w.terroirRows, lang), toPairs(w.terroir)),
+          serving: pick(specPairs(w.servingRows, lang), toPairs(w.serving)),
+          pairing: pick(termList(w.pairingTerms, lang), toLines(w.pairing)),
+          ingredients: either(w.ingredientsText, w.ingredients),
+          so2: so2 ? [tr(so2.parameter, lang), measure(so2, lang)] : [w.so2Label ?? "", w.so2Value ?? ""],
+          nutrition,
+          analytics: pick(measurePairs(w.labRows, lang), toPairs(w.analytics)),
           ageing: w.ageingFrom && w.ageingTo ? [w.ageingFrom, w.ageingTo] : undefined,
         }
       : undefined,
     label: w.labelLive
       ? {
           ean: w.ean ?? "",
-          ingredients: w.labelIngredients ?? "",
-          allergens: w.labelAllergens ?? "",
-          nutrition: toPairs(w.nutrition),
+          ingredients: either(w.eIngredients, w.labelIngredients),
+          allergens: either(w.eAllergens, w.labelAllergens),
+          nutrition,
           recycling: (w.recycling ?? []).map((r) => ({ code: r.code ?? "", material: r.material ?? "" })),
-          extra: w.labelExtra ?? "",
+          extra: either(w.eExtra, w.labelExtra),
         }
       : undefined,
   };
@@ -168,7 +216,7 @@ export const getWines = cache(async (locale: string): Promise<WineView[]> => {
   if (!useCms) return staticWines(lang);
   const payload = await cms();
   const res = await payload.find({ collection: "wines", locale: lang, sort: "order", depth: 1, limit: 100 });
-  return (res.docs as unknown as CmsWine[]).map(fromCms);
+  return (res.docs as unknown as CmsWine[]).map((w) => fromCms(w, lang));
 });
 
 export const getWine = async (locale: string, slug: string) => (await getWines(locale)).find((w) => w.slug === slug && w.page);
@@ -183,7 +231,18 @@ const staticPosts = (locale: string): PostView[] => {
   });
 };
 
-type CmsPost = { slug: string; category: NewsCategory; date: string; image: Media; title: string; text: string; body?: Line[] | null };
+type CmsPost = {
+  slug: string;
+  category: NewsCategory;
+  date: string;
+  image: Media;
+  title?: string | null;
+  text?: string | null;
+  body?: Line[] | null;
+  titleText?: Tx;
+  introText?: Tx;
+  bodyText?: Tx;
+};
 
 export const getPosts = cache(async (locale: string): Promise<PostView[]> => {
   const lang = isLocale(locale) ? locale : "en";
@@ -195,9 +254,14 @@ export const getPosts = cache(async (locale: string): Promise<PostView[]> => {
     category: p.category,
     iso: p.date.slice(0, 10),
     image: mediaUrl(p.image),
-    title: p.title,
-    text: p.text,
-    body: toLines(p.body),
+    title: hasTx(p.titleText) ? txt(p.titleText, lang) : (p.title ?? ""),
+    text: hasTx(p.introText) ? txt(p.introText, lang) : (p.text ?? ""),
+    body: hasTx(p.bodyText)
+      ? txt(p.bodyText, lang)
+          .split(/\n\s*\n/)
+          .map((x) => x.trim())
+          .filter(Boolean)
+      : toLines(p.body),
   }));
 });
 

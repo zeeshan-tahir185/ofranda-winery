@@ -1,7 +1,11 @@
+import { TextsTable as TextsTable_fd6402c965fc130f317e3bbe72ba8752 } from '../../../cms/admin/TextsTable'
+import { WinePreview as WinePreview_966adc580c9bae466bad6034a448935e } from '../../../cms/admin/WinePreview'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 
 export const importMap = {
+  "/cms/admin/TextsTable#TextsTable": TextsTable_fd6402c965fc130f317e3bbe72ba8752,
+  "/cms/admin/WinePreview#WinePreview": WinePreview_966adc580c9bae466bad6034a448935e,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e
 }

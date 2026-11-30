@@ -4,6 +4,8 @@ import ro from "./dict/ro";
 import fr from "./dict/fr";
 import de from "./dict/de";
 import ru from "./dict/ru";
+import { applyTexts } from "./textmap";
+import { loadTexts, textStore } from "./texts";
 
 const dicts: Record<Locale, Dict> = { ro, en, fr, de, ru };
 
@@ -11,7 +13,20 @@ export type { Dict };
 
 export const isLocale = (value: string): value is Locale => (locales as readonly string[]).includes(value);
 
-export const getDict = (locale: string): Dict => (isLocale(locale) ? dicts[locale] : en);
+if (!textStore()) await loadTexts();
+
+const merged = new Map<Locale, { version: number; dict: Dict }>();
+
+export const getDict = (locale: string): Dict => {
+  const lang: Locale = isLocale(locale) ? locale : "en";
+  const store = textStore();
+  if (!store) return dicts[lang];
+  const hit = merged.get(lang);
+  if (hit && hit.version === store.version) return hit.dict;
+  const dict = applyTexts(dicts[lang], store.content, lang);
+  merged.set(lang, { version: store.version, dict });
+  return dict;
+};
 
 export const alternates = (locale: string, path = "") => ({
   canonical: `/${locale}${path}`,
