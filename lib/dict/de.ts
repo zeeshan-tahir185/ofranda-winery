@@ -134,7 +134,7 @@ const de: Dict = {
     bdvStage: "3. Jahr",
     bdvText:
       "der Umstellung auf die biodynamische BIODYVIN-Zertifizierung – ein Weg, der unsere Werte und unseren tiefen Respekt vor der Erde und den Rhythmen der Natur widerspiegelt.",
-    bdvLink: "BIODYVIN-Bescheinigung ansehen (PDF)",
+    bdvLink: "BIODYVIN-Bescheinigung ansehen",
   },
   certPage: {
     title: "Unsere Zertifizierungen",
@@ -153,7 +153,7 @@ const de: Dict = {
       issued: "Ausgestellt am",
       valid: "Gültig",
       no: "Nr.",
-      pdf: "PDF ansehen",
+      pdf: "Ansehen",
     },
   },
   winesSection: {
@@ -444,6 +444,7 @@ const de: Dict = {
     description:
       "Die Geschichte des Weinguts Ofranda und der Menschen dahinter, von den ersten Reben 2017 bis zum ersten Wein auf dem moldauischen Markt.",
     chronicle: ["Von den ersten Reben", "zur ersten Flasche"],
+    team: ["Die Menschen", "hinter jedem Wein"],
     role: "Gründer von OFRANDA",
     quotes: [
       "Bei OFRANDA lassen wir den Wein er selbst sein. Wir arbeiten mit einheimischen Hefen, mit Zeit und mit Geduld, damit jeder Wein den wahren Charakter unseres Terroirs ausdrücken kann.",

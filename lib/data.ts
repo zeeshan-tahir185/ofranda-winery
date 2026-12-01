@@ -287,6 +287,20 @@ export const getPosts = cache(async (locale: string): Promise<PostView[]> => {
   }));
 });
 
+export type PersonView = { name: string; role: string; quote: string; photo: string };
+
+type CmsPerson = { name: string; photo: Media; roleText?: Tx; quoteText?: Tx };
+
+export const getPeople = cache(async (locale: string): Promise<PersonView[]> => {
+  const lang = isLocale(locale) ? locale : "en";
+  if (!useCms) return [];
+  const payload = await cms();
+  const res = await payload.find({ collection: "people", sort: "order", depth: 1, limit: 50 });
+  return (res.docs as unknown as CmsPerson[])
+    .map((p) => ({ name: p.name, role: txt(p.roleText, lang), quote: txt(p.quoteText, lang), photo: mediaUrl(p.photo) }))
+    .filter((p) => p.photo);
+});
+
 export const newsPageSize = 10;
 
 export const newsPages = (posts: PostView[]) => 1 + Math.ceil(Math.max(posts.length - 1, 0) / newsPageSize);

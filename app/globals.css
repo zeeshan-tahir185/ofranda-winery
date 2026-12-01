@@ -3869,6 +3869,121 @@ a.pager__step--prev:hover .pager__icon {
   padding: clamp(40px, 6vh, 70px) var(--gutter) clamp(40px, 6vh, 70px) 0;
 }
 
+.crew {
+  padding: clamp(80px, 12vh, 140px) 0;
+}
+
+.crew__inner {
+  width: 100%;
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.crew__title {
+  margin-bottom: clamp(36px, 6vh, 64px);
+}
+
+.crew__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(40px, 6vh, 64px) clamp(24px, 3vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crew__photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.crew__photo img {
+  object-fit: cover;
+}
+
+.crew__quote {
+  margin: clamp(22px, 3vh, 30px) 0 0;
+}
+
+.crew__quote::before {
+  content: "\201C";
+  display: block;
+  height: 0.45em;
+  font-family: var(--serif);
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.crew__quote p {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 0.4vw + 0.95rem, 1.35rem);
+  line-height: 1.45;
+  color: var(--bark);
+}
+
+.crew__name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: clamp(18px, 2.6vh, 26px) 0 0;
+  padding-top: clamp(16px, 2.4vh, 22px);
+  background: linear-gradient(var(--gold), var(--gold)) 0 0 / 48px 2px no-repeat;
+}
+
+.crew__name strong {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cellar);
+}
+
+.crew__name em {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--earth);
+}
+
+@media (max-width: 1023px) {
+  .crew__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .crew {
+    padding: 64px 0;
+  }
+
+  .crew__grid {
+    gap: 36px 16px;
+  }
+
+  .crew__quote::before {
+    font-size: 2.4rem;
+  }
+
+  .crew__quote p {
+    font-size: 0.98rem;
+    line-height: 1.4;
+  }
+
+  .crew__name strong {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+
+  .crew__name em {
+    font-size: 0.95rem;
+  }
+}
+
 .voice__logo {
   display: block;
   width: clamp(120px, 10vw, 160px);
@@ -6574,6 +6689,149 @@ a.wcard__link:hover .link__arrow {
 
   .duo--mist .cert__more {
     margin-top: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .duo--mist {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding: 76px 0 0;
+  }
+
+  .duo--mist .philo,
+  .duo--mist .cert {
+    min-height: 0;
+  }
+
+  .duo--mist .philo {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .duo--mist .philo .eyebrow {
+    margin-bottom: clamp(8px, 1.4svh, 14px);
+  }
+
+  .duo--mist .philo .title--xl {
+    font-size: clamp(1.55rem, 3.6svh, 2rem);
+  }
+
+  .duo--mist .philo__statement {
+    margin-top: clamp(8px, 1.4svh, 14px);
+    font-size: clamp(0.98rem, 2.1svh, 1.15rem);
+    line-height: 1.4;
+  }
+
+  .duo--mist .philo__inner {
+    gap: 0;
+  }
+
+  .duo--mist .pillars {
+    margin-top: clamp(12px, 2.2svh, 22px);
+  }
+
+  .duo--mist .picon-wrap {
+    height: clamp(38px, 6svh, 56px);
+  }
+
+  .duo--mist .pillar__title {
+    margin-top: 0.45rem;
+    font-size: 9px;
+  }
+
+  .duo--mist .pillar__text {
+    margin-top: 0.25rem;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .duo--mist .cert__inner {
+    padding-top: clamp(14px, 2.6svh, 26px);
+    padding-bottom: 24px;
+  }
+
+  .duo--mist .cert__rule {
+    margin-bottom: clamp(10px, 1.8svh, 18px);
+    font-size: 11px;
+  }
+
+  .duo--mist .cert__cards {
+    row-gap: clamp(10px, 1.8svh, 18px);
+  }
+
+  .duo--mist .badge-card {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .duo--mist .badge-card__logo {
+    gap: 0.4rem;
+    padding-right: 10px;
+  }
+
+  .duo--mist .eco-mark,
+  .duo--mist .bdv-mark {
+    width: 52px;
+  }
+
+  .duo--mist .eu-mark {
+    width: 38px;
+  }
+
+  .duo--mist .badge-card__body {
+    padding-left: 12px;
+  }
+
+  .duo--mist .badge-card__kicker {
+    margin-bottom: 0.2rem;
+    font-size: 9px;
+  }
+
+  .duo--mist .badge-card__big {
+    font-size: 1.3rem;
+    line-height: 1.15;
+  }
+
+  .duo--mist .badge-card__text {
+    margin-top: 0.3rem;
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+
+  .duo--mist .badge-card__link {
+    margin-top: 0.4rem;
+    font-size: 10px;
+  }
+
+  .duo--mist .cert__more {
+    margin-top: clamp(12px, 2svh, 20px);
+    font-size: 10px;
+  }
+
+  .duo--mist .cert__more[data-reveal] {
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 900px) {
+  .duo--mist .badge-card__text {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 720px) {
+  .duo--mist .pillar__text {
+    display: none;
+  }
+
+  .duo--mist .philo__statement {
+    font-size: 0.95rem;
+  }
+
+  .duo--mist .picon-wrap {
+    height: 34px;
   }
 }
 

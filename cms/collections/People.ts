@@ -1,0 +1,34 @@
+import type { CollectionConfig } from "payload";
+import { l, tx } from "../fields";
+import { refreshSite } from "../revalidate";
+
+export const People: CollectionConfig = {
+  slug: "people",
+  labels: { singular: l("Person", "Persoană"), plural: l("Our people (story page)", "Oamenii noștri (pagina povestea)") },
+  defaultSort: "order",
+  admin: {
+    useAsTitle: "name",
+    defaultColumns: ["name", "order"],
+    description: l(
+      "People shown on the Our story page, under the founder's words. Lower numbers appear first.",
+      "Persoanele afișate pe pagina Povestea noastră, sub cuvintele fondatorului. Numerele mai mici apar primele.",
+    ),
+  },
+  access: { read: () => true },
+  hooks: {
+    afterChange: [() => refreshSite()],
+    afterDelete: [() => refreshSite()],
+  },
+  fields: [
+    {
+      type: "row",
+      fields: [
+        { name: "name", type: "text", required: true, label: l("Name", "Nume"), admin: { width: "60%" } },
+        { name: "order", type: "number", defaultValue: 1, label: l("Order", "Ordine"), admin: { width: "40%" } },
+      ],
+    },
+    { name: "photo", type: "upload", relationTo: "media", required: true, label: l("Photo", "Fotografie") },
+    tx("roleText", l("Role", "Rol")),
+    tx("quoteText", l("Quote", "Citat"), true),
+  ],
+};

@@ -134,7 +134,7 @@ const fr: Dict = {
     bdvStage: "3ᵉ année",
     bdvText:
       "de conversion vers la certification biodynamique BIODYVIN, un parcours qui reflète nos valeurs et notre profond respect pour la Terre et les rythmes de la nature.",
-    bdvLink: "Voir notre attestation BIODYVIN (PDF)",
+    bdvLink: "Voir notre attestation BIODYVIN",
   },
   certPage: {
     title: "Nos certifications",
@@ -153,7 +153,7 @@ const fr: Dict = {
       issued: "Délivrée le",
       valid: "Valable",
       no: "N°",
-      pdf: "Voir le PDF",
+      pdf: "Voir",
     },
   },
   winesSection: {
@@ -444,6 +444,7 @@ const fr: Dict = {
     description:
       "L’histoire du Domaine Ofranda et des personnes qui le font vivre, des premières vignes en 2017 au premier vin sur le marché moldave.",
     chronicle: ["Des premières vignes", "à la première bouteille"],
+    team: ["Les personnes", "derrière chaque vin"],
     role: "Fondateur d’OFRANDA",
     quotes: [
       "Chez OFRANDA, nous laissons le vin être lui-même. Nous travaillons avec des levures indigènes, avec le temps et avec patience, pour que chaque vin puisse exprimer le vrai caractère de notre terroir.",

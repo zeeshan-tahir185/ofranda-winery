@@ -131,7 +131,7 @@ const ro: Dict = {
     bdvStage: "Anul 3",
     bdvText:
       "de conversie către certificarea biodinamică BIODYVIN, un parcurs care reflectă valorile noastre și respectul profund pentru Pământ și ritmurile naturii.",
-    bdvLink: "Vezi atestarea BIODYVIN (PDF)",
+    bdvLink: "Vezi atestarea BIODYVIN",
   },
   certPage: {
     title: "Certificările noastre",
@@ -150,7 +150,7 @@ const ro: Dict = {
       issued: "Emis la",
       valid: "Valabil",
       no: "Nr.",
-      pdf: "Vezi PDF",
+      pdf: "Vezi",
     },
   },
   winesSection: {
@@ -441,6 +441,7 @@ const ro: Dict = {
     description:
       "Povestea Cramei Ofranda și a oamenilor din spatele ei, de la primele vițe plantate în 2017 până la primul vin pe piața Moldovei.",
     chronicle: ["De la primele vițe", "la prima sticlă"],
+    team: ["Oamenii", "din spatele fiecărui vin"],
     role: "Fondatorul OFRANDA",
     quotes: [
       "La OFRANDA lăsăm vinul să fie el însuși. Lucrăm cu levuri indigene, cu timp și cu răbdare, pentru ca fiecare vin să poată exprima adevăratul caracter al terroir-ului nostru.",

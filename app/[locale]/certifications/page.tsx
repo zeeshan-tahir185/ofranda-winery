@@ -46,7 +46,7 @@ export default async function CertificationsPage({ params }: Params) {
                 </div>
                 <div>
                   <p className="cert-row__kicker">{g.type === "bdv" ? t.cert.bdvKicker : `${t.cert.organic} · ${t.cert.since}`}</p>
-                  <h2 className="cert-row__title">{g.type === "bdv" ? t.cert.bdvStage : certificates.ecocert.code}</h2>
+                  {g.type !== "bdv" && <h2 className="cert-row__title">{certificates.ecocert.code}</h2>}
                   <p className="body">{g.type === "bdv" ? c.biodyvin : c.ecocert}</p>
                 </div>
               </header>

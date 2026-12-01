@@ -4,6 +4,7 @@ import * as migration_20261127_021328_elabel from './20261127_021328_elabel';
 import * as migration_20261128_142047_admin_structure from './20261128_142047_admin_structure';
 import * as migration_20261130_202035_e_labels from './20261130_202035_e_labels';
 import * as migration_20261201_020254_posts_gallery from './20261201_020254_posts_gallery';
+import * as migration_20261201_122650_people from './20261201_122650_people';
 
 export const migrations = [
   {
@@ -35,5 +36,10 @@ export const migrations = [
     up: migration_20261201_020254_posts_gallery.up,
     down: migration_20261201_020254_posts_gallery.down,
     name: '20261201_020254_posts_gallery',
+  },
+  {
+    up: migration_20261201_122650_people.up,
+    down: migration_20261201_122650_people.down,
+    name: '20261201_122650_people'
   },
 ];

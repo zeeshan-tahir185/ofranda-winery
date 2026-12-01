@@ -129,7 +129,7 @@ const en = {
     bdvStage: "3rd year",
     bdvText:
       "of conversion towards BIODYVIN biodynamic certification, a journey that reflects our values and our profound respect for the Earth and the rhythms of nature.",
-    bdvLink: "View our BIODYVIN attestation (PDF)",
+    bdvLink: "View our BIODYVIN attestation",
   },
   certPage: {
     title: "Our certifications",
@@ -148,7 +148,7 @@ const en = {
       issued: "Issued",
       valid: "Valid",
       no: "No.",
-      pdf: "View PDF",
+      pdf: "View",
     },
   },
   winesSection: {
@@ -434,6 +434,7 @@ const en = {
     description:
       "The story of Ofranda Winery and the people behind it, from the first vines in 2017 to the first wine on the Moldovan market.",
     chronicle: ["From the first vines", "to the first bottle"],
+    team: ["The people", "behind every wine"],
     role: "Founder of OFRANDA",
     quotes: [
       "At OFRANDA, we let the wine be itself. We work with indigenous yeasts, with time and with patience, so that each wine can express the true character of our terroir.",

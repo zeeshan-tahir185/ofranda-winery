@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 import Title from "@/components/Title";
 import { Logo } from "@/components/Logo";
 import { alternates, getDict } from "@/lib/i18n";
+import { getPeople } from "@/lib/data";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -19,6 +20,7 @@ export default async function OurStory({ params }: Params) {
   const { locale } = await params;
   const t = getDict(locale);
   const p = t.people;
+  const people = await getPeople(locale);
   return (
     <>
       <PageHero locale={locale} eyebrow={p.eyebrow} title={p.title} image="/media/harvest.jpg" crumbs={[{ label: t.story.title }]} />
@@ -40,6 +42,32 @@ export default async function OurStory({ params }: Params) {
           </figure>
         </section>
       ))}
+
+      {people.length > 0 && (
+        <section className="crew paper" data-tone="light">
+          <div className="crew__inner">
+            <Title lines={t.story.team} className="title--xl crew__title" />
+            <ul className="crew__grid">
+              {people.map((person, i) => (
+                <li key={person.name + i} className="crew__card" data-reveal style={{ transitionDelay: `${(i % 3) * 0.1}s` }}>
+                  <div className="crew__photo">
+                    <Image src={person.photo} alt={person.name} fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw" />
+                  </div>
+                  {person.quote && (
+                    <blockquote className="crew__quote">
+                      <p>{person.quote}</p>
+                    </blockquote>
+                  )}
+                  <p className="crew__name">
+                    <strong>{person.name}</strong>
+                    {person.role && <em>{person.role}</em>}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section className="chronicle" data-tone="dark">
         <div className="chronicle__inner">
