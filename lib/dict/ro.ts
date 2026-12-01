@@ -34,6 +34,7 @@ const ro: Dict = {
     categories: "Categorii",
     lastUpdated: "Ultima actualizare",
     breadcrumb: "Navigare",
+    pages: "Pagini",
   },
   gate: {
     title: ["Ai vârsta legală pentru consumul de alcool", "în țara ta?"],
@@ -66,6 +67,7 @@ const ro: Dict = {
     useful: "Linkuri utile",
     about: "Despre noi",
     certifications: "Certificările noastre",
+    wines: "Vinurile noastre",
     news: "Noutăți și evenimente",
     privacy: "Politica de confidențialitate",
     cookies: "Politica cookie",
@@ -135,25 +137,21 @@ const ro: Dict = {
     title: "Certificările noastre",
     description:
       "Certificat ecologic ECOCERT din 5 decembrie 2024, cu codul MD-BIO-154, și în al treilea an de conversie către certificarea biodinamică BIODYVIN.",
-    heading: ["Crescut fără compromisuri,", "certificat cu grijă"],
     ecocert:
       "Suntem certificați ecologic de ECOCERT din 5 decembrie 2024, cu codul MD-BIO-154, o recunoaștere a angajamentului nostru față de viticultura ecologică și autentică.",
-    bdvTitle: "Anul 3 de conversie",
     biodyvin:
       "Al treilea an de conversie către certificarea biodinamică BIODYVIN, un parcurs care reflectă valorile noastre și respectul profund pentru Pământ și ritmurile naturii.",
-    bdvSoon: "Vezi atestarea BIODYVIN – anul 3 de conversie biodinamică (PDF)",
-    chapters: [
-      {
-        title: ["De ce am ales", "calea ecologică"],
-        body: "Am vrut să facem vin dintr-o vie vie. Dintr-un sol sănătos se nasc struguri cu mai multă vitalitate, mai bogați în minerale și mai adânc legați de propriul terroir. Acesta este gustul pe care îl căutăm.",
-        coda: "Angajamentul nostru este unul pe termen lung. O facem pentru oamenii care vor lucra acest pământ mult după noi.",
-      },
-      {
-        title: ["Spre", "vinificația biodinamică"],
-        body: "Biodinamica privește via ca pe un organism viu și complet, în care solul, plantele, animalele și ritmurile naturii sunt legate între ele. Suntem în procesul de obținere a certificării biodinamice și am parcurs deja primele etape.",
-        coda: "Sănătatea solului, biodiversitatea viei și calitatea vinului sunt inseparabile. Acolo unde pământul este viu, vinul este autentic.",
-      },
-    ],
+    archive: {
+      label: "Anul",
+      bdv: "Atestat BIODYVIN",
+      eco: "Certificat ecologic ECOCERT",
+      ecoTitle: "Certificat ecologic",
+      stages: ["Anul 1 de conversie", "Anul 2 de conversie", "Anul 3 de conversie"],
+      issued: "Emis la",
+      valid: "Valabil",
+      no: "Nr.",
+      pdf: "Vezi PDF",
+    },
   },
   winesSection: {
     eyebrow: "Colecția",
@@ -406,7 +404,7 @@ const ro: Dict = {
     },
   },
   people: {
-    eyebrow: "Istoria și oamenii noștri",
+    eyebrow: "Povestea și oamenii noștri",
     title: ["Oamenii", "din spatele OFRANDA"],
     text: "În spatele fiecărui vin OFRANDA se află oameni, experiență și o legătură profundă cu pământul. Un vinificator care și-a dedicat ani întregi artei vinului și oameni ai locului, care cunosc aceste dealuri, ritmurile naturii și fiecare anotimp al viței-de-vie.",
     text2:
@@ -416,7 +414,6 @@ const ro: Dict = {
     owner: "Roman Stefirta",
     role: "Proprietar",
     link: "Descoperă mai mult",
-    photoAlt: "Struguri culeși manual",
     storyTitle: "Povestea",
     more: "OFRANDA continuă să uimească...",
     timeline: [
@@ -442,8 +439,13 @@ const ro: Dict = {
   story: {
     title: "Povestea noastră",
     description:
-      "Istoria Cramei Ofranda și a oamenilor din spatele ei, de la primele vițe plantate în 2017 până la primul vin pe piața Moldovei.",
+      "Povestea Cramei Ofranda și a oamenilor din spatele ei, de la primele vițe plantate în 2017 până la primul vin pe piața Moldovei.",
     chronicle: ["De la primele vițe", "la prima sticlă"],
+    role: "Fondatorul OFRANDA",
+    quotes: [
+      "La OFRANDA lăsăm vinul să fie el însuși. Lucrăm cu levuri indigene, cu timp și cu răbdare, pentru ca fiecare vin să poată exprima adevăratul caracter al terroir-ului nostru.",
+      "Via ne învață răbdarea, respectul și echilibrul. Aici, printre vițe, învățăm să ascultăm natura și să lucrăm împreună cu ea.",
+    ],
   },
   land: {
     eyebrow: "Pământ și terroir",
@@ -452,7 +454,7 @@ const ro: Dict = {
     facts: [
       { label: "Altitudine", value: "190 m" },
       { label: "Expunere", value: "Sud-Vest" },
-      { label: "Locație", value: "Stăuceni, la 11 km de Chișinău" },
+      { label: "Locație", value: "R. Moldova · Stăuceni", note: "11 km de mun. Chișinău" },
     ],
     gallery: ["Via", "Rodul", "Terroir", "Solul"],
     alt: "Răsărit deasupra viei Ofranda",
@@ -465,6 +467,7 @@ const ro: Dict = {
     eyebrow: "Viața la cramă",
     title: ["Noutăți", "și evenimente"],
     pageTitle: "Noutăți și evenimente",
+    intro: "Povești din vie, din cramă și despre oamenii din spatele fiecărei recolte.",
     description:
       "Noutăți, expoziții, degustări, premii și presă de la Crama Ofranda.",
     categories: {

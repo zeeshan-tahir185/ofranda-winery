@@ -10,7 +10,7 @@ export default function People({ locale }: { locale: string }) {
   const p = d.people;
   return (
     <section className="people" id="people" data-tone="dark">
-      <PeopleSlides photos={peoplePhotos} alt={p.photoAlt} />
+      <PeopleSlides photos={peoplePhotos} />
       <div className="people__shade" />
       <div className="grain" />
 
@@ -38,30 +38,30 @@ export default function People({ locale }: { locale: string }) {
       </div>
 
       <div className="story">
-        <div className="story__head">
-          <p className="story__title" data-reveal>
-            {p.storyTitle}
-          </p>
+        <p className="story__title" data-reveal>
+          {p.storyTitle}
+        </p>
+        <div className="story__rail">
+          <ol className="story__track">
+            {p.timeline.map((t, i) => (
+              <li key={t.year} data-reveal style={{ transitionDelay: `${i * 0.1}s` }}>
+                <span className="story__year">{t.year}</span>
+                <i className="story__dot" />
+                <p>{t.text}</p>
+              </li>
+            ))}
+            <li className="story__more" data-reveal style={{ transitionDelay: "0.5s" }}>
+              <span className="story__year">
+                <em>…</em>
+              </span>
+              <i className="story__dot" />
+              <p>
+                <em>{p.more}</em>
+              </p>
+            </li>
+          </ol>
           <StoryNext label={d.ui.next} />
         </div>
-        <ol className="story__track">
-          {p.timeline.map((t, i) => (
-            <li key={t.year} data-reveal style={{ transitionDelay: `${i * 0.1}s` }}>
-              <span className="story__year">{t.year}</span>
-              <i className="story__dot" />
-              <p>{t.text}</p>
-            </li>
-          ))}
-          <li className="story__more" data-reveal style={{ transitionDelay: "0.5s" }}>
-            <span className="story__year">
-              <em>…</em>
-            </span>
-            <i className="story__dot" />
-            <p>
-              <em>{p.more}</em>
-            </p>
-          </li>
-        </ol>
       </div>
     </section>
   );

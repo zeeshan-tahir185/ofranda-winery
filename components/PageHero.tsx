@@ -39,7 +39,7 @@ export function Breadcrumbs({ locale, items, light = false }: { locale: string; 
 type Props = {
   locale: string;
   eyebrow: string;
-  title: readonly string[];
+  title?: readonly string[];
   image: string;
   crumbs: Crumb[];
   intro?: string;
@@ -55,10 +55,18 @@ export default function PageHero({ locale, eyebrow, title, image, crumbs, intro 
       <div className="grain" />
       <div className="page-hero__inner">
         <Breadcrumbs locale={locale} items={crumbs} light />
-        <p className="eyebrow eyebrow--light" data-reveal>
-          {eyebrow}
-        </p>
-        <Title lines={title} as="h1" className="title--xl title--light" />
+        {title ? (
+          <>
+            <p className="eyebrow eyebrow--light" data-reveal>
+              {eyebrow}
+            </p>
+            <Title lines={title} as="h1" className="title--xl title--light" />
+          </>
+        ) : (
+          <h1 className="eyebrow eyebrow--light" data-reveal>
+            {eyebrow}
+          </h1>
+        )}
         {intro && (
           <p className="body body--light page-hero__intro" data-reveal>
             {intro}

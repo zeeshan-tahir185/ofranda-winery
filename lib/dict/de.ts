@@ -34,6 +34,7 @@ const de: Dict = {
     categories: "Kategorien",
     lastUpdated: "Zuletzt aktualisiert",
     breadcrumb: "Brotkrumen-Navigation",
+    pages: "Seiten",
   },
   gate: {
     title: [
@@ -69,6 +70,7 @@ const de: Dict = {
     useful: "Nützliche Links",
     about: "Über uns",
     certifications: "Unsere Zertifizierungen",
+    wines: "Unsere Weine",
     news: "Neuigkeiten und Veranstaltungen",
     privacy: "Datenschutzerklärung",
     cookies: "Cookie-Richtlinie",
@@ -138,26 +140,21 @@ const de: Dict = {
     title: "Unsere Zertifizierungen",
     description:
       "Seit dem 5. Dezember 2024 ökologisch zertifiziert durch ECOCERT unter der Nummer MD-BIO-154 und im dritten Jahr der Umstellung auf die biodynamische BIODYVIN-Zertifizierung.",
-    heading: ["Ohne Kompromisse angebaut,", "mit Sorgfalt zertifiziert"],
     ecocert:
       "Seit dem 5. Dezember 2024 sind wir von ECOCERT unter der Zertifizierungsnummer MD-BIO-154 ökologisch zertifiziert – eine Anerkennung unseres Engagements für einen ökologischen und authentischen Weinbau.",
-    bdvTitle: "3. Jahr der Umstellung",
     biodyvin:
       "Wir befinden uns im dritten Jahr der Umstellung auf die biodynamische BIODYVIN-Zertifizierung – ein Weg, der unsere Werte und unseren tiefen Respekt vor der Erde und den Rhythmen der Natur widerspiegelt.",
-    bdvSoon:
-      "BIODYVIN-Bescheinigung ansehen – 3. Jahr der biodynamischen Umstellung (PDF)",
-    chapters: [
-      {
-        title: ["Warum wir den", "ökologischen Weg gewählt haben"],
-        body: "Wir wollten Wein aus einem lebendigen Weinberg machen. Aus gesundem Boden wachsen Trauben mit mehr Vitalität, reicher an Mineralien und tiefer in ihrem Terroir verwurzelt. Genau das wollen wir schmecken.",
-        coda: "Unser Engagement ist langfristig. Wir tun es für die Menschen, die dieses Land noch lange nach uns bearbeiten werden.",
-      },
-      {
-        title: ["Auf dem Weg", "zum biodynamischen Weinbau"],
-        body: "Die Biodynamik betrachtet den Weinberg als vollständigen, lebendigen Organismus, in dem Boden, Pflanzen, Tiere und natürliche Rhythmen miteinander verbunden sind. Wir befinden uns im Zertifizierungsprozess und haben die ersten Etappen bereits abgeschlossen.",
-        coda: "Die Gesundheit des Bodens, die Artenvielfalt im Weinberg und die Qualität des Weins sind untrennbar. Wo die Erde lebt, ist der Wein authentisch.",
-      },
-    ],
+    archive: {
+      label: "Jahr",
+      bdv: "BIODYVIN-Bescheinigung",
+      eco: "ECOCERT-Biozertifikat",
+      ecoTitle: "Bio-zertifiziert",
+      stages: ["1. Jahr der Umstellung", "2. Jahr der Umstellung", "3. Jahr der Umstellung"],
+      issued: "Ausgestellt am",
+      valid: "Gültig",
+      no: "Nr.",
+      pdf: "PDF ansehen",
+    },
   },
   winesSection: {
     eyebrow: "Die Kollektion",
@@ -420,7 +417,6 @@ const de: Dict = {
     owner: "Roman Stefirta",
     role: "Eigentümer",
     link: "Mehr entdecken",
-    photoAlt: "Von Hand gelesene Trauben",
     storyTitle: "Die Geschichte",
     more: "OFRANDA überrascht weiterhin...",
     timeline: [
@@ -448,6 +444,11 @@ const de: Dict = {
     description:
       "Die Geschichte des Weinguts Ofranda und der Menschen dahinter, von den ersten Reben 2017 bis zum ersten Wein auf dem moldauischen Markt.",
     chronicle: ["Von den ersten Reben", "zur ersten Flasche"],
+    role: "Gründer von OFRANDA",
+    quotes: [
+      "Bei OFRANDA lassen wir den Wein er selbst sein. Wir arbeiten mit einheimischen Hefen, mit Zeit und mit Geduld, damit jeder Wein den wahren Charakter unseres Terroirs ausdrücken kann.",
+      "Der Weinberg lehrt Geduld, Respekt und Gleichgewicht. Hier, zwischen den Reben, lernen wir, der Natur zuzuhören und mit ihr zusammenzuarbeiten.",
+    ],
   },
   land: {
     eyebrow: "Land und Terroir",
@@ -456,7 +457,7 @@ const de: Dict = {
     facts: [
       { label: "Höhe", value: "190 m" },
       { label: "Ausrichtung", value: "Südwesten" },
-      { label: "Lage", value: "Stăuceni, 11 km von Chișinău" },
+      { label: "Lage", value: "R. Moldau · Stăuceni", note: "11 km von Chișinău entfernt" },
     ],
     gallery: ["Weinberg", "Frucht", "Terroir", "Boden"],
     alt: "Sonnenaufgang über dem Weinberg von Ofranda",
@@ -469,6 +470,7 @@ const de: Dict = {
     eyebrow: "Leben auf dem Weingut",
     title: ["Neuigkeiten", "und Veranstaltungen"],
     pageTitle: "Neuigkeiten und Veranstaltungen",
+    intro: "Geschichten aus unserem Weinberg, unserem Keller und von den Menschen hinter jedem Jahrgang.",
     description:
       "Neuigkeiten, Messen, Verkostungen, Auszeichnungen und Presse vom Weingut Ofranda.",
     categories: {

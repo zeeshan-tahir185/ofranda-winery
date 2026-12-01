@@ -32,6 +32,7 @@ const en = {
     categories: "Categories",
     lastUpdated: "Last updated",
     breadcrumb: "Breadcrumb",
+    pages: "Pages",
   },
   gate: {
     title: ["Are you of legal drinking age", "in your country?"],
@@ -64,6 +65,7 @@ const en = {
     useful: "Useful links",
     about: "About us",
     certifications: "Our certifications",
+    wines: "Our wines",
     news: "News & events",
     privacy: "Privacy policy",
     cookies: "Cookie policy",
@@ -133,26 +135,21 @@ const en = {
     title: "Our certifications",
     description:
       "Certified organic by ECOCERT since 5 December 2024 under code MD-BIO-154, and in the third year of conversion to BIODYVIN biodynamic certification.",
-    heading: ["Grown without compromise,", "certified with care"],
     ecocert:
       "We have been certified organic by ECOCERT since December 5, 2024, under certification code MD-BIO-154, a recognition of our commitment to organic and authentic viticulture.",
-    bdvTitle: "3rd year of conversion",
     biodyvin:
       "We are in our third year of conversion towards BIODYVIN biodynamic certification, a journey that reflects our values and our profound respect for the Earth and the rhythms of nature.",
-    bdvSoon:
-      "View our BIODYVIN attestation, 3rd year of biodynamic conversion (PDF)",
-    chapters: [
-      {
-        title: ["Why we chose", "the ecological path"],
-        body: "We wanted to make wine from a living vineyard. From healthy soil comes fruit of greater vitality, richer in minerals and more deeply rooted in its own terroir. This is what we want to taste.",
-        coda: "Our commitment is a long-term one. We do this for the people who will work this land long after us.",
-      },
-      {
-        title: ["Towards", "biodynamic winemaking"],
-        body: "Biodynamics views the vineyard as a complete, living organism, where soil, plants, animals and natural rhythms are interconnected. We are now in the process of achieving biodynamic certification and have already completed the first stages.",
-        coda: "The health of the soil, the vineyard's biodiversity and the quality of the wine are inseparable. Where the land is alive, the wine is authentic.",
-      },
-    ],
+    archive: {
+      label: "Year",
+      bdv: "BIODYVIN attestation",
+      eco: "ECOCERT organic certificate",
+      ecoTitle: "Certified organic",
+      stages: ["1st year of conversion", "2nd year of conversion", "3rd year of conversion"],
+      issued: "Issued",
+      valid: "Valid",
+      no: "No.",
+      pdf: "View PDF",
+    },
   },
   winesSection: {
     eyebrow: "The collection",
@@ -400,7 +397,7 @@ const en = {
     },
   },
   people: {
-    eyebrow: "The history and our people",
+    eyebrow: "The story and our people",
     title: ["The people", "behind Ofranda"],
     text: "Behind every OFRANDA wine are people, experience and a deep connection to the land. A winemaker who has devoted years to the art of wine, and local people who know these hills, the rhythms of nature and every season of the vine.",
     text2:
@@ -410,7 +407,6 @@ const en = {
     owner: "Roman Stefirta",
     role: "Owner",
     link: "Discover more",
-    photoAlt: "Grapes harvested by hand",
     storyTitle: "The story",
     more: "Ofranda continues to amaze.",
     timeline: [
@@ -436,8 +432,13 @@ const en = {
   story: {
     title: "Our story",
     description:
-      "The history of Ofranda Winery and the people behind it, from the first vines in 2017 to the first wine on the Moldovan market.",
+      "The story of Ofranda Winery and the people behind it, from the first vines in 2017 to the first wine on the Moldovan market.",
     chronicle: ["From the first vines", "to the first bottle"],
+    role: "Founder of OFRANDA",
+    quotes: [
+      "At OFRANDA, we let the wine be itself. We work with indigenous yeasts, with time and with patience, so that each wine can express the true character of our terroir.",
+      "The vineyard teaches patience, respect and balance. Here, among the vines, we learn to listen to nature and to work together with it.",
+    ],
   },
   land: {
     eyebrow: "Land & terroir",
@@ -446,7 +447,7 @@ const en = {
     facts: [
       { label: "Altitude", value: "190 m" },
       { label: "Exposure", value: "South-West" },
-      { label: "Location", value: "Stăuceni, 11 km from Chișinău" },
+      { label: "Location", value: "R. Moldova · Stăuceni", note: "11 km from Chișinău" },
     ],
     gallery: ["Vineyard", "Fruit", "Terroir", "Soil"],
     alt: "Sunrise over the Ofranda vineyard",
@@ -459,6 +460,7 @@ const en = {
     eyebrow: "Life at the winery",
     title: ["News", "& events"],
     pageTitle: "News & events",
+    intro: "Stories from our vineyard, winery and the people behind every vintage.",
     description:
       "News, exhibitions, tastings, awards and press from Ofranda Winery.",
     categories: {

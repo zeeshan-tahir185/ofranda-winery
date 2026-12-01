@@ -40,7 +40,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <div className="duo duo--mist">
         <div className="duo__bg" aria-hidden="true" />
         <Philosophy locale={locale} />
-        <Certifications locale={locale} plain />
+        <Certifications locale={locale} />
       </div>
       <Wines locale={locale} />
       <People locale={locale} />

@@ -34,6 +34,7 @@ const fr: Dict = {
     categories: "Catégories",
     lastUpdated: "Dernière mise à jour",
     breadcrumb: "Fil d’Ariane",
+    pages: "Pages",
   },
   gate: {
     title: [
@@ -69,6 +70,7 @@ const fr: Dict = {
     useful: "Liens utiles",
     about: "À propos",
     certifications: "Nos certifications",
+    wines: "Nos vins",
     news: "Actualités et événements",
     privacy: "Politique de confidentialité",
     cookies: "Politique relative aux cookies",
@@ -138,26 +140,21 @@ const fr: Dict = {
     title: "Nos certifications",
     description:
       "Certifié biologique par ECOCERT depuis le 5 décembre 2024 sous le code MD-BIO-154, et en troisième année de conversion vers la certification biodynamique BIODYVIN.",
-    heading: ["Cultivé sans compromis,", "certifié avec soin"],
     ecocert:
       "Nous sommes certifiés en agriculture biologique par ECOCERT depuis le 5 décembre 2024, sous le code MD-BIO-154, une reconnaissance de notre engagement en faveur d’une viticulture biologique et authentique.",
-    bdvTitle: "3ᵉ année de conversion",
     biodyvin:
       "Nous sommes dans notre troisième année de conversion vers la certification biodynamique BIODYVIN, un parcours qui reflète nos valeurs et notre profond respect pour la Terre et les rythmes de la nature.",
-    bdvSoon:
-      "Voir notre attestation BIODYVIN – 3ᵉ année de conversion biodynamique (PDF)",
-    chapters: [
-      {
-        title: ["Pourquoi nous avons choisi", "la voie écologique"],
-        body: "Nous voulions faire du vin à partir d’une vigne vivante. D’un sol sain naissent des raisins plus vigoureux, plus riches en minéraux et plus profondément ancrés dans leur terroir. C’est ce que nous voulons goûter.",
-        coda: "Notre engagement est un engagement à long terme. Nous le faisons pour ceux qui travailleront cette terre bien après nous.",
-      },
-      {
-        title: ["Vers", "une viticulture biodynamique"],
-        body: "La biodynamie considère la vigne comme un organisme vivant et complet, où le sol, les plantes, les animaux et les rythmes naturels sont liés. Nous sommes en cours de certification biodynamique et avons déjà franchi les premières étapes.",
-        coda: "La santé du sol, la biodiversité de la vigne et la qualité du vin sont indissociables. Là où la terre est vivante, le vin est authentique.",
-      },
-    ],
+    archive: {
+      label: "Année",
+      bdv: "Attestation BIODYVIN",
+      eco: "Certificat biologique ECOCERT",
+      ecoTitle: "Certifié biologique",
+      stages: ["1ʳᵉ année de conversion", "2ᵉ année de conversion", "3ᵉ année de conversion"],
+      issued: "Délivrée le",
+      valid: "Valable",
+      no: "N°",
+      pdf: "Voir le PDF",
+    },
   },
   winesSection: {
     eyebrow: "La collection",
@@ -420,7 +417,6 @@ const fr: Dict = {
     owner: "Roman Stefirta",
     role: "Propriétaire",
     link: "En savoir plus",
-    photoAlt: "Raisins récoltés à la main",
     storyTitle: "L’histoire",
     more: "OFRANDA continue de surprendre...",
     timeline: [
@@ -448,6 +444,11 @@ const fr: Dict = {
     description:
       "L’histoire du Domaine Ofranda et des personnes qui le font vivre, des premières vignes en 2017 au premier vin sur le marché moldave.",
     chronicle: ["Des premières vignes", "à la première bouteille"],
+    role: "Fondateur d’OFRANDA",
+    quotes: [
+      "Chez OFRANDA, nous laissons le vin être lui-même. Nous travaillons avec des levures indigènes, avec le temps et avec patience, pour que chaque vin puisse exprimer le vrai caractère de notre terroir.",
+      "La vigne enseigne la patience, le respect et l’équilibre. Ici, parmi les vignes, nous apprenons à écouter la nature et à travailler avec elle.",
+    ],
   },
   land: {
     eyebrow: "Terre et terroir",
@@ -456,7 +457,7 @@ const fr: Dict = {
     facts: [
       { label: "Altitude", value: "190 m" },
       { label: "Exposition", value: "Sud-Ouest" },
-      { label: "Situation", value: "Stăuceni, à 11 km de Chișinău" },
+      { label: "Situation", value: "R. Moldova · Stăuceni", note: "À 11 km de Chișinău" },
     ],
     gallery: ["La vigne", "Le fruit", "Le terroir", "Le sol"],
     alt: "Lever du soleil sur la vigne Ofranda",
@@ -469,6 +470,7 @@ const fr: Dict = {
     eyebrow: "La vie au domaine",
     title: ["Actualités", "et événements"],
     pageTitle: "Actualités et événements",
+    intro: "Des histoires de nos vignes, de notre chai et des personnes derrière chaque millésime.",
     description:
       "Actualités, salons, dégustations, distinctions et presse du Domaine Ofranda.",
     categories: {

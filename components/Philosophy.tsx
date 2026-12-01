@@ -1,13 +1,12 @@
 import { pillarArt } from "@/lib/content";
 import { getDict } from "@/lib/i18n";
 import Title from "./Title";
-import Sketch, { SketchDefs } from "./Sketch";
+import PillarIcon from "./PillarIcon";
 
 export default function Philosophy({ locale }: { locale: string }) {
   const p = getDict(locale).philosophy;
   return (
     <section className="philo paper screen" id="philosophy" data-tone="light">
-      <SketchDefs />
       <div className="philo__inner">
         <div className="philo__text">
           <p className="eyebrow" data-reveal>
@@ -23,8 +22,7 @@ export default function Philosophy({ locale }: { locale: string }) {
         <ul className="pillars">
           {pillarArt.map((a, i) => (
             <li key={a.numeral} className="pillar" data-reveal style={{ transitionDelay: `${0.1 + i * 0.14}s` }}>
-              <Sketch kind={a.art} />
-              <span className="pillar__num">{a.numeral}</span>
+              <PillarIcon kind={a.art} />
               <h3 className="pillar__title">{p.pillars[i].title}</h3>
               <p className="pillar__text">{p.pillars[i].text}</p>
             </li>

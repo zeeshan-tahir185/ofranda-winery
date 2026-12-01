@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
-import Title from "@/components/Title";
-import Sketch, { SketchDefs } from "@/components/Sketch";
 import { BiodyvinMark, EcocertMark, EuLeaf } from "@/components/Logo";
 import { ArrowIcon } from "@/components/Icons";
 import { alternates, getDict } from "@/lib/i18n";
-import { certificates, chapterArt } from "@/lib/content";
+import { certDocs, certificates } from "@/lib/content";
 
 type Params = { params: Promise<{ locale: string }> };
+
+const formatDate = (locale: string, iso: string) =>
+  new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+
+const formatHa = (locale: string, ha: number) =>
+  `${new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(ha)} ${locale === "ru" ? "га" : "ha"}`;
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
@@ -19,62 +23,59 @@ export default async function CertificationsPage({ params }: Params) {
   const { locale } = await params;
   const t = getDict(locale);
   const c = t.certPage;
+  const a = c.archive;
+  const groups = (["bdv", "eco"] as const).map((type) => ({ type, docs: certDocs.filter((d) => d.type === type).sort((x, y) => Number(y.year) - Number(x.year)) }));
   return (
     <>
-      <PageHero locale={locale} eyebrow={t.cert.eyebrow} title={c.heading} image="/media/earth-poster.jpg" crumbs={[{ label: c.title }]} />
+      <PageHero locale={locale} eyebrow={t.cert.eyebrow} image="/media/earth-poster.jpg" crumbs={[{ label: c.title }]} />
 
       <section className="certs paper" data-tone="light">
-        <SketchDefs />
         <div className="certs__inner">
-          <article className="cert-row cert-row--eco" data-reveal>
-            <div className="cert-row__logo">
-              <EcocertMark className="eco-mark" />
-              <EuLeaf className="eu-mark" code={certificates.ecocert.code} />
-            </div>
-            <div>
-              <p className="cert-row__kicker">
-                {t.cert.organic} · {t.cert.since}
-              </p>
-              <h2 className="cert-row__title">{certificates.ecocert.code}</h2>
-              <p className="body">{c.ecocert}</p>
-              <a className="cert-row__link" href={certificates.ecocert.link} target="_blank" rel="noreferrer">
-                {t.cert.ecoLink}
-                <ArrowIcon className="link__arrow" />
-              </a>
-            </div>
-          </article>
-
-          <article className="cert-row cert-row--bdv" data-reveal>
-            <div className="cert-row__logo">
-              <BiodyvinMark className="bdv-mark" />
-            </div>
-            <div>
-              <p className="cert-row__kicker">{t.cert.bdvKicker}</p>
-              <h2 className="cert-row__title">{c.bdvTitle}</h2>
-              <p className="body">{c.biodyvin}</p>
-              <span className="cert-row__link cert-row__link--soon">{c.bdvSoon}</span>
-            </div>
-          </article>
-
-          {chapterArt.map((a, i) => (
-            <article key={a.numeral} className="chapter-row">
-              <div className="chapter-row__art" data-reveal>
-                <Sketch kind={a.art} />
-              </div>
-              <div>
-                <p className="numeral" data-reveal>
-                  <span>{a.numeral}.</span>
-                  <i />
-                </p>
-                <Title lines={c.chapters[i].title} as="h2" className="title--lg" />
-                <p className="body" data-reveal>
-                  {c.chapters[i].body}
-                </p>
-                <p className="chapter-row__coda" data-reveal>
-                  {c.chapters[i].coda}
-                </p>
-              </div>
-            </article>
+          {groups.map((g) => (
+            <section key={g.type} className={`cdocs cdocs--${g.type}`} aria-label={g.type === "bdv" ? a.bdv : a.eco}>
+              <header className="cdocs__head" data-reveal>
+                <div className="cdocs__logo">
+                  {g.type === "bdv" ? (
+                    <BiodyvinMark className="bdv-mark" />
+                  ) : (
+                    <>
+                      <EcocertMark className="eco-mark" />
+                      <EuLeaf className="eu-mark" code={certificates.ecocert.code} />
+                    </>
+                  )}
+                </div>
+                <div>
+                  <p className="cert-row__kicker">{g.type === "bdv" ? t.cert.bdvKicker : `${t.cert.organic} · ${t.cert.since}`}</p>
+                  <h2 className="cert-row__title">{g.type === "bdv" ? t.cert.bdvStage : certificates.ecocert.code}</h2>
+                  <p className="body">{g.type === "bdv" ? c.biodyvin : c.ecocert}</p>
+                </div>
+              </header>
+              <ul className="cdocs__list">
+                {g.docs.map((d) => (
+                  <li key={d.file} className="cdoc" data-reveal>
+                    <div className="cdoc__year">
+                      <p className="allw__ylabel">{a.label}</p>
+                      <p className="allw__y">{d.year}</p>
+                    </div>
+                    <div className="cdoc__body">
+                      <p className="cdoc__kicker">
+                        {d.type === "bdv" ? a.bdv : a.eco} · {a.no} {d.number}
+                      </p>
+                      <h3 className="cdoc__title">{d.type === "bdv" ? a.stages[d.stage - 1] : a.ecoTitle}</h3>
+                      <p className="cdoc__meta">
+                        {d.type === "bdv"
+                          ? `${formatHa(locale, d.hectares)} · ${a.issued} ${formatDate(locale, d.issued)}`
+                          : `${a.valid} ${formatDate(locale, d.from)} – ${formatDate(locale, d.to)}`}
+                      </p>
+                    </div>
+                    <a className="cert-row__link cdoc__pdf" href={d.file} target="_blank" rel="noreferrer">
+                      {a.pdf}
+                      <ArrowIcon className="link__arrow" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
         </div>
       </section>

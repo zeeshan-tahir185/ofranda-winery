@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-export default function PeopleSlides({ photos, alt, interval = 2500 }: { photos: string[]; alt: string; interval?: number }) {
+export default function PeopleSlides({ photos, interval = 2500 }: { photos: string[]; interval?: number }) {
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [seen, setSeen] = useState(1);
@@ -38,7 +38,7 @@ export default function PeopleSlides({ photos, alt, interval = 2500 }: { photos:
     <div className="pslides" ref={root} aria-hidden="true">
       {photos.map((src, i) => (
         <div key={src} className={`pslides__item ${i === active ? "is-on" : ""}`}>
-          {i < Math.max(seen + 1, 2) && <Image src={src} alt={i === 0 ? alt : ""} fill sizes="100vw" />}
+          {i < Math.max(seen + 1, 2) && <Image src={src} alt="" fill sizes="100vw" />}
         </div>
       ))}
     </div>

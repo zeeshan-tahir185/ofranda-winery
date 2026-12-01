@@ -164,17 +164,41 @@ export const Wines: CollectionConfig = {
         {
           label: l("E-label", "Etichetă electronică"),
           description: l(
-            "EU e-label page for the QR code on the bottle: ofranda.com/<language>/e-label/<link name>. Alcohol comes from the bottle formats and the nutrition table from the Wine page tab.",
-            "Pagina etichetei electronice UE pentru codul QR de pe sticlă: ofranda.com/<limbă>/e-label/<nume link>. Alcoolul este preluat din formatele de sticlă, iar tabelul nutrițional din fila Pagina vinului.",
+            "EU e-labels for the QR codes on the bottles. Add one e-label per lot: each has its own barcode and its own link, ofranda.com/<language>/e-label/<link name>/<lot>, for example /ro/e-label/cabernet-sauvignon/l003. Volume, bottles and alcohol come from the bottle format with the same lot, the nutrition table from the Wine page tab. The short link ofranda.com/<language>/e-label/<link name> opens E-label 1.",
+            "Etichete electronice UE pentru codurile QR de pe sticle. Adăugați câte o etichetă pentru fiecare lot: fiecare are propriul cod de bare și propriul link, ofranda.com/<limbă>/e-label/<nume link>/<lot>, de exemplu /ro/e-label/cabernet-sauvignon/l003. Volumul, numărul de sticle și alcoolul sunt preluate din formatul de sticlă cu același lot, iar tabelul nutrițional din fila Pagina vinului. Linkul scurt ofranda.com/<limbă>/e-label/<nume link> deschide Eticheta 1.",
           ),
           fields: [
             {
-              type: "row",
+              name: "labels",
+              type: "array",
+              label: l("E-labels", "Etichete electronice"),
+              labels: { singular: l("E-label", "Etichetă electronică"), plural: l("E-labels", "Etichete electronice") },
+              admin: { components: { RowLabel: "/cms/admin/LabelRow#LabelRow" } },
               fields: [
-                { name: "labelLive", type: "checkbox", label: l("E-label page is live", "Pagina etichetei electronice este publicată"), admin: { width: "50%" } },
-                { name: "ean", type: "text", label: l("Barcode (EAN-13)", "Cod de bare (EAN-13)"), admin: { width: "50%" } },
+                {
+                  type: "row",
+                  fields: [
+                    {
+                      name: "lot",
+                      type: "text",
+                      required: true,
+                      label: l("Lot (as in Bottle formats)", "Lot (ca în Formate de sticlă)"),
+                      admin: { width: "34%" },
+                      validate: (value: unknown, { data }: { data: unknown }) => {
+                        const key = (v: unknown) => String(v ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+                        const formats = ((data as { formats?: { lot?: string }[] })?.formats ?? []).map((f) => key(f.lot));
+                        if (!key(value)) return "Required / Obligatoriu";
+                        return formats.includes(key(value)) || "This lot is not in Bottle formats / Acest lot nu există în Formate de sticlă";
+                      },
+                    },
+                    { name: "ean", type: "text", label: l("Barcode (EAN-13)", "Cod de bare (EAN-13)"), admin: { width: "33%" } },
+                    { name: "live", type: "checkbox", label: l("E-label page is live", "Pagina etichetei electronice este publicată"), admin: { width: "33%" } },
+                  ],
+                },
               ],
             },
+            hidden({ name: "labelLive", type: "checkbox" }),
+            hidden({ name: "ean", type: "text" }),
             tx("eIngredients", l("Ingredients", "Ingrediente")),
             tx("eAllergens", l("Allergens", "Alergeni")),
             {

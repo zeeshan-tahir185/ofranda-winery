@@ -13,7 +13,17 @@ const preferredLocale = (request: NextRequest) => {
 };
 
 export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
+
+  if ((request.headers.get("host") ?? "").endsWith(".vercel.app")) {
+    return NextResponse.redirect(`https://ofranda.com${pathname}${search}`, 308);
+  }
+
+  if (/[A-Z]/.test(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.toLowerCase();
+    return NextResponse.redirect(url, 308);
+  }
 
   const qr = pathname.match(/^\/w\/([a-z0-9-]+)\/?$/);
   if (qr) {

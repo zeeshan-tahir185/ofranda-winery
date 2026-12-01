@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { locales, site } from "@/lib/content";
-import { getPosts, getWines } from "@/lib/data";
+import { getPosts, getWines, newsPages } from "@/lib/data";
 import { legalSlugs } from "@/lib/legal";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/certifications",
     "/wines",
     "/news",
+    ...Array.from({ length: newsPages(posts) - 1 }, (_, i) => `/news/page/${i + 2}`),
     ...posts.map((n) => `/news/${n.slug}`),
     ...items.filter((w) => w.page).map((w) => `/wines/${w.slug}`),
     ...legalSlugs.map((s) => `/${s}`),

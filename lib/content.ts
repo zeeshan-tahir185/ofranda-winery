@@ -48,17 +48,28 @@ export const pillarArt = [
   { numeral: "III", art: "terroir" },
 ] as const;
 
-export const chapterArt = [
-  { numeral: "I", art: "earth" },
-  { numeral: "II", art: "cycles" },
-] as const;
 
 export const certificates = {
   ecocert: {
     code: "MD-BIO-154",
     link: "https://certificat.ecocert.com/company/18E60EAC-B05D-4F41-BD73-B86CE0BF7DB5",
   },
+  biodyvin: {
+    pdf: "/docs/biodyvin-attestation-2025.pdf",
+  },
 };
+
+export type CertDoc =
+  | { year: string; type: "bdv"; stage: 1 | 2 | 3; hectares: number; number: string; issued: string; file: string }
+  | { year: string; type: "eco"; number: string; from: string; to: string; file: string };
+
+export const certDocs: CertDoc[] = [
+  { year: "2027", type: "eco", number: "MD-BIO-154.498-0007735.2026.002", from: "2025-12-29", to: "2027-03-31", file: "/docs/ecocert-certificate-2025-2027.pdf" },
+  { year: "2025", type: "bdv", stage: 3, hectares: 9.8, number: "2025/253", issued: "2026-03-30", file: "/docs/biodyvin-attestation-2025.pdf" },
+  { year: "2026", type: "eco", number: "MD-BIO-154.498-0007735.2025.002", from: "2024-12-05", to: "2026-03-31", file: "/docs/ecocert-certificate-2024-2026.pdf" },
+  { year: "2024", type: "bdv", stage: 2, hectares: 9.8, number: "2024/253", issued: "2025-05-30", file: "/docs/biodyvin-attestation-2024.pdf" },
+  { year: "2023", type: "bdv", stage: 1, hectares: 12.35, number: "2023/253", issued: "2024-03-01", file: "/docs/biodyvin-attestation-2023.pdf" },
+];
 
 export type WineFormat = { litres: number; bottles: number; lot: string; alcohol: number };
 
@@ -151,6 +162,8 @@ export const wines: Wine[] = [
     soon: true,
   },
 ];
+
+export const lotKey = (lot: string) => lot.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 export const alcoholOf = (wine: Wine) => Array.from(new Set(wine.formats.map((f) => f.alcohol)));
 

@@ -26,7 +26,10 @@ export default function Land({ locale }: { locale: string }) {
           {l.facts.map((f) => (
             <div key={f.label}>
               <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
+              <dd>
+                <span className="land__value">{f.value}</span>
+                {"note" in f && f.note ? <span className="land__note">{f.note}</span> : null}
+              </dd>
             </div>
           ))}
         </dl>

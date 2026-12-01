@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { news, wines, type NewsCategory, type Wine, type WineFormat } from "./content";
+import { lotKey, news, wines, type NewsCategory, type Wine, type WineFormat } from "./content";
 import { getDict, isLocale } from "./i18n";
 import { cms, useCms } from "./cms";
 
@@ -21,6 +21,10 @@ export type WinePage = {
 };
 
 export type WineLabel = {
+  key: string;
+  lot: string;
+  litres: number;
+  alcohol: number;
   ean: string;
   ingredients: string;
   allergens: string;
@@ -29,9 +33,9 @@ export type WineLabel = {
   extra: string;
 };
 
-export type WineView = Wine & { summary?: string; notes: string[]; page?: WinePage; label?: WineLabel };
+export type WineView = Wine & { summary?: string; notes: string[]; page?: WinePage; labels: WineLabel[] };
 
-export type PostView = { slug: string; category: NewsCategory; iso: string; image: string; title: string; text: string; body: string[] };
+export type PostView = { slug: string; category: NewsCategory; iso: string; image: string; gallery: string[]; title: string; text: string; body: string[] };
 
 
 const staticWines = (locale: string): WineView[] => {
@@ -41,6 +45,7 @@ const staticWines = (locale: string): WineView[] => {
     const page = d.winePage[w.slug as keyof typeof d.winePage];
     return {
       ...w,
+      labels: [],
       summary: banner?.summary,
       notes: banner?.notes ?? [],
       page: page && !w.soon
@@ -131,6 +136,7 @@ type CmsWine = {
   analytics?: Row[] | null;
   labelLive?: boolean | null;
   ean?: string | null;
+  labels?: { lot?: string | null; ean?: string | null; live?: boolean | null }[] | null;
   labelIngredients?: string | null;
   labelAllergens?: string | null;
   recycling?: { code?: string | null; material?: string | null }[] | null;
@@ -198,16 +204,26 @@ const fromCms = (w: CmsWine, lang: Lang): WineView => {
           ageing: w.ageingFrom && w.ageingTo ? [w.ageingFrom, w.ageingTo] : undefined,
         }
       : undefined,
-    label: w.labelLive
-      ? {
-          ean: w.ean ?? "",
-          ingredients: either(w.eIngredients, w.labelIngredients),
-          allergens: either(w.eAllergens, w.labelAllergens),
-          nutrition,
-          recycling: (w.recycling ?? []).map((r) => ({ code: r.code ?? "", material: r.material ?? "" })),
-          extra: either(w.eExtra, w.labelExtra),
-        }
-      : undefined,
+    labels: (w.labels ?? (w.labelLive && formats[0] ? [{ lot: formats[0].lot, ean: w.ean, live: true }] : []))
+      .filter((l) => l.live && l.lot)
+      .flatMap((l) => {
+        const format = formats.find((f) => lotKey(f.lot) === lotKey(l.lot ?? ""));
+        if (!format) return [];
+        return [
+          {
+            key: lotKey(format.lot),
+            lot: format.lot,
+            litres: format.litres,
+            alcohol: format.alcohol,
+            ean: l.ean ?? "",
+            ingredients: either(w.eIngredients, w.labelIngredients),
+            allergens: either(w.eAllergens, w.labelAllergens),
+            nutrition,
+            recycling: (w.recycling ?? []).map((r) => ({ code: r.code ?? "", material: r.material ?? "" })),
+            extra: either(w.eExtra, w.labelExtra),
+          },
+        ];
+      }),
   };
 };
 
@@ -221,13 +237,17 @@ export const getWines = cache(async (locale: string): Promise<WineView[]> => {
 
 export const getWine = async (locale: string, slug: string) => (await getWines(locale)).find((w) => w.slug === slug && w.page);
 
-export const getLabel = async (locale: string, slug: string) => (await getWines(locale)).find((w) => w.slug === slug && w.label);
+export const getLabel = async (locale: string, slug: string, lot?: string) => {
+  const wine = (await getWines(locale)).find((w) => w.slug === slug);
+  const label = wine && (lot ? wine.labels.find((l) => l.key === lotKey(lot)) : wine.labels[0]);
+  return wine && label ? { wine, label } : undefined;
+};
 
 const staticPosts = (locale: string): PostView[] => {
   const posts = getDict(locale).news.posts;
   return news.map((n) => {
     const t = posts[n.slug as keyof typeof posts];
-    return { ...n, title: t.title, text: t.text, body: t.body };
+    return { ...n, gallery: [], title: t.title, text: t.text, body: t.body };
   });
 };
 
@@ -236,6 +256,7 @@ type CmsPost = {
   category: NewsCategory;
   date: string;
   image: Media;
+  gallery?: Media[] | null;
   title?: string | null;
   text?: string | null;
   body?: Line[] | null;
@@ -254,6 +275,7 @@ export const getPosts = cache(async (locale: string): Promise<PostView[]> => {
     category: p.category,
     iso: p.date.slice(0, 10),
     image: mediaUrl(p.image),
+    gallery: (p.gallery ?? []).map(mediaUrl).filter(Boolean),
     title: hasTx(p.titleText) ? txt(p.titleText, lang) : (p.title ?? ""),
     text: hasTx(p.introText) ? txt(p.introText, lang) : (p.text ?? ""),
     body: hasTx(p.bodyText)
@@ -265,4 +287,6 @@ export const getPosts = cache(async (locale: string): Promise<PostView[]> => {
   }));
 });
 
-export const getPostView = async (locale: string, slug: string) => (await getPosts(locale)).find((p) => p.slug === slug);
+export const newsPageSize = 10;
+
+export const newsPages = (posts: PostView[]) => 1 + Math.ceil(Math.max(posts.length - 1, 0) / newsPageSize);

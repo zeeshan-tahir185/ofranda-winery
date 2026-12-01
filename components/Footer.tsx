@@ -46,6 +46,7 @@ export default function Footer({ locale }: { locale: string }) {
           <h4>{f.useful}</h4>
           <a href={link("/our-story")}>{f.about}</a>
           <a href={link("/certifications")}>{f.certifications}</a>
+          <a href={link("/wines")}>{f.wines}</a>
           <a href={link("/news")}>{f.news}</a>
           <a href={link("/privacy-policy")}>{f.privacy}</a>
           <a href={link("/cookie-policy")}>{f.cookies}</a>

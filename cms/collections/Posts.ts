@@ -45,6 +45,13 @@ export const Posts: CollectionConfig = {
       ],
     },
     { name: "image", type: "upload", relationTo: "media", required: true, label: l("Photo", "Fotografie") },
+    {
+      name: "gallery",
+      type: "upload",
+      relationTo: "media",
+      hasMany: true,
+      label: l("More photos (shown in a slider after the main photo)", "Alte fotografii (apar în galerie după fotografia principală)"),
+    },
     tx("introText", l("Short text", "Text scurt"), true),
     tx("bodyText", l("Article text (leave an empty line between paragraphs)", "Textul articolului (lăsați un rând gol între paragrafe)"), true),
     hidden({ name: "title", type: "text", localized: true }),
