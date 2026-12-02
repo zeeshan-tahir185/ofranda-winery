@@ -15,7 +15,8 @@ const preferredLocale = (request: NextRequest) => {
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
-  if ((request.headers.get("host") ?? "").endsWith(".vercel.app")) {
+  const host = request.headers.get("host") ?? "";
+  if (host.endsWith(".vercel.app") || host.startsWith("www.")) {
     return NextResponse.redirect(`https://ofranda.com${pathname}${search}`, 308);
   }
 

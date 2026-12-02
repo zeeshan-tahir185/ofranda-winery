@@ -1,7 +1,7 @@
 type Kind = "earth" | "cycles" | "terroir";
 
 const Earth = () => (
-  <svg className="picon" viewBox="0 0 200 160" fill="none" aria-hidden="true">
+  <svg className="picon picon--earth" viewBox="24 16 152 124" fill="none" aria-hidden="true">
     <defs>
       <linearGradient id="picon-leaf" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stopColor="#b8925c" />
@@ -26,7 +26,7 @@ const Earth = () => (
 );
 
 const Cycles = () => (
-  <svg className="picon picon--wide" viewBox="0 0 240 120" fill="none" aria-hidden="true">
+  <svg className="picon picon--cycles" viewBox="24 26 192 68" fill="none" aria-hidden="true">
     <defs>
       <radialGradient id="picon-moon" cx="0.4" cy="0.38" r="0.7">
         <stop offset="0" stopColor="#e2c99c" />
@@ -64,7 +64,7 @@ const Cycles = () => (
 );
 
 const Terroir = () => (
-  <svg className="picon picon--wide" viewBox="0 0 240 120" fill="none" aria-hidden="true">
+  <svg className="picon picon--terroir" viewBox="20 20 200 100" fill="none" aria-hidden="true">
     <defs>
       <clipPath id="picon-land">
         <rect x="20" y="0" width="200" height="120" />

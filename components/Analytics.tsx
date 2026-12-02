@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-5V2PK3HR";
 
 type Consent = { analytics: boolean; marketing: boolean };
 
@@ -14,7 +14,7 @@ declare global {
   }
 }
 
-export const isQrPage = (pathname: string | null) => !!pathname && /^\/[a-z]{2}\/wines\//.test(pathname);
+export const isQrPage = (pathname: string | null) => !!pathname && /^\/[a-z]{2}\/e-label(\/|$)/.test(pathname);
 
 const toGoogle = (c: Consent) => ({
   analytics_storage: c.analytics ? "granted" : "denied",

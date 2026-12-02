@@ -53,7 +53,7 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-const gateScript = `try{var a=localStorage.getItem("ofranda-age");if(a&&+a>Date.now())document.documentElement.dataset.age="ok"}catch(e){}`;
+const gateScript = `try{var c=document.cookie.match(/(?:^|; )ofranda-age=([0-9]+)/),a=c?c[1]:null;try{a=a||localStorage.getItem("ofranda-age")}catch(e){}if(a&&+a>Date.now())document.documentElement.dataset.age="ok"}catch(e){}`;
 
 export default async function RootLayout({
   children,

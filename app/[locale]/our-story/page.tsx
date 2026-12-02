@@ -8,8 +8,6 @@ import { getPeople } from "@/lib/data";
 
 type Params = { params: Promise<{ locale: string }> };
 
-const photos = ["/media/story-cellar.jpg", "/media/story-vineyard.jpg"];
-
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const t = getDict(locale);
@@ -21,47 +19,60 @@ export default async function OurStory({ params }: Params) {
   const t = getDict(locale);
   const p = t.people;
   const people = await getPeople(locale);
+  const [lead, ...more] = t.story.quotes;
   return (
     <>
       <PageHero locale={locale} eyebrow={p.eyebrow} title={p.title} image="/media/harvest.jpg" crumbs={[{ label: t.story.title }]} />
 
-      {t.story.quotes.map((quote, i) => (
-        <section key={i} className={`voice${i % 2 ? " voice--right" : ""}`} data-tone="light">
-          <div className="voice__photo">
-            <Image src={photos[i % photos.length]} alt="" fill sizes="(max-width: 767px) 100vw, 70vw" />
+      <section className="founder paper" data-tone="light">
+        <div className="founder__inner">
+          <div className="founder__photos" data-reveal>
+            <div className="founder__photo founder__photo--main">
+              <Image src="/media/story-cellar.jpg" alt={p.owner} fill quality={90} sizes="(max-width: 767px) 92vw, 44vw" />
+            </div>
+            <div className="founder__photo founder__photo--side">
+              <Image src="/media/story-vineyard.jpg" alt="" fill quality={90} sizes="(max-width: 767px) 50vw, 22vw" />
+            </div>
           </div>
-          <figure className="voice__text" data-reveal>
-            <Logo className="voice__logo" />
-            <blockquote className="voice__quote">
-              <p>{quote}</p>
+          <figure className="founder__text" data-reveal>
+            <Logo className="founder__logo" />
+            <blockquote className="founder__quote">
+              <p>{lead}</p>
             </blockquote>
-            <figcaption className="voice__name">
+            {more.map((quote) => (
+              <blockquote key={quote} className="founder__quote founder__quote--more">
+                <p>{quote}</p>
+              </blockquote>
+            ))}
+            <figcaption className="founder__name">
               <strong>{p.owner}</strong>
               <em>{t.story.role}</em>
             </figcaption>
           </figure>
-        </section>
-      ))}
+        </div>
+      </section>
 
       {people.length > 0 && (
         <section className="crew paper" data-tone="light">
           <div className="crew__inner">
             <Title lines={t.story.team} className="title--xl crew__title" />
-            <ul className="crew__grid">
+            <ul className={`crew__grid${people.length < 3 ? " crew__grid--few" : ""}`}>
               {people.map((person, i) => (
                 <li key={person.name + i} className="crew__card" data-reveal style={{ transitionDelay: `${(i % 3) * 0.1}s` }}>
                   <div className="crew__photo">
-                    <Image src={person.photo} alt={person.name} fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw" />
+                    <Image src={person.photo} alt={person.name} fill quality={90} sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 380px" />
                   </div>
-                  {person.quote && (
-                    <blockquote className="crew__quote">
-                      <p>{person.quote}</p>
-                    </blockquote>
-                  )}
-                  <p className="crew__name">
-                    <strong>{person.name}</strong>
-                    {person.role && <em>{person.role}</em>}
-                  </p>
+                  <div className="crew__body">
+                    {person.quote && (
+                      <blockquote className="crew__quote">
+                        <p>{person.quote}</p>
+                      </blockquote>
+                    )}
+                    <p className="crew__name">
+                      <strong>{person.name}</strong>
+                      {person.role && person.role !== person.name && <em>{person.role}</em>}
+                    </p>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -71,10 +82,12 @@ export default async function OurStory({ params }: Params) {
 
       <section className="chronicle" data-tone="dark">
         <div className="chronicle__inner">
-          <p className="eyebrow eyebrow--light" data-reveal>
-            {p.storyTitle}
-          </p>
-          <Title lines={t.story.chronicle} className="title--xl title--light" />
+          <div className="chronicle__head">
+            <p className="eyebrow eyebrow--light" data-reveal>
+              {p.storyTitle}
+            </p>
+            <Title lines={t.story.chronicle} className="title--xl title--light" />
+          </div>
           <ol className="chronicle__list">
             {p.timeline.map((item, i) => (
               <li key={item.year} data-reveal style={{ transitionDelay: `${i * 0.08}s` }}>

@@ -28,6 +28,7 @@ export default function AgeGate({ locale, t, langLabel }: { locale: string; t: D
     try {
       localStorage.setItem("ofranda-age", String(Date.now() + VALID_DAYS * 864e5));
     } catch {}
+    document.cookie = `ofranda-age=${Date.now() + VALID_DAYS * 864e5}; Max-Age=${VALID_DAYS * 86400}; Path=/; SameSite=Lax; Secure`;
     setStage("leaving");
     const root = document.documentElement;
     root.dataset.age = "ok";
