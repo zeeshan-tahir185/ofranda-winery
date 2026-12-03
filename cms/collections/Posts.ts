@@ -8,7 +8,7 @@ export const Posts: CollectionConfig = {
   defaultSort: "-date",
   admin: {
     useAsTitle: "listTitle",
-    defaultColumns: ["listTitle", "category", "date"],
+    defaultColumns: ["listTitle", "tag", "date"],
   },
   access: { read: () => true },
   hooks: {
@@ -29,11 +29,18 @@ export const Posts: CollectionConfig = {
       fields: [
         { name: "slug", type: "text", required: true, unique: true, index: true, label: l("Link name", "Nume link") },
         {
+          name: "tag",
+          type: "relationship",
+          relationTo: "news-categories",
+          required: true,
+          label: l("Category", "Categorie"),
+          admin: { allowCreate: true },
+        },
+        {
           name: "category",
           type: "select",
-          required: true,
-          defaultValue: "winery",
           label: l("Category", "Categorie"),
+          admin: { hidden: true },
           options: [
             { label: l("Winery", "Crama"), value: "winery" },
             { label: l("Certification", "Certificare"), value: "certification" },

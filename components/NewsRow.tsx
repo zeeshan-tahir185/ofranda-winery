@@ -8,7 +8,7 @@ export default function NewsRow({ post, locale, heading = "h2" }: { post: PostVi
   return (
     <a href={`/${locale}/news/${post.slug}`} className="nrow">
       <span className="nrow__meta">
-        <span>{t.news.categories[post.category]}</span>
+        <span>{post.categoryLabel}</span>
         <time dateTime={post.iso}>{formatDate(locale, post.iso)}</time>
       </span>
       <Heading className="nrow__title">{post.title}</Heading>

@@ -15,6 +15,7 @@ import { Wines } from "./cms/collections/Wines";
 import { Posts } from "./cms/collections/Posts";
 import { Terms } from "./cms/collections/Terms";
 import { People } from "./cms/collections/People";
+import { NewsCategories } from "./cms/collections/NewsCategories";
 import { SiteTexts, ensureTextSections } from "./cms/collections/SiteTexts";
 import { migrations } from "./cms/migrations";
 
@@ -43,7 +44,7 @@ export default buildConfig({
     defaultLocale: "en",
     fallback: true,
   },
-  collections: [SiteTexts, Wines, Terms, Posts, People, Media, Users],
+  collections: [SiteTexts, Wines, Terms, Posts, NewsCategories, People, Media, Users],
   onInit: async (payload) => {
     await ensureTextSections(payload);
   },

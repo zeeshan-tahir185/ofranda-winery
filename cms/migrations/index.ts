@@ -5,6 +5,9 @@ import * as migration_20261128_142047_admin_structure from './20261128_142047_ad
 import * as migration_20261130_202035_e_labels from './20261130_202035_e_labels';
 import * as migration_20261201_020254_posts_gallery from './20261201_020254_posts_gallery';
 import * as migration_20261201_122650_people from './20261201_122650_people';
+import * as migration_20261202_173758_site_photos_categories from './20261202_173758_site_photos_categories';
+import * as migration_20261202_175458_people_show_name from './20261202_175458_people_show_name';
+import * as migration_20261203_021931_social_links from './20261203_021931_social_links';
 
 export const migrations = [
   {
@@ -40,6 +43,21 @@ export const migrations = [
   {
     up: migration_20261201_122650_people.up,
     down: migration_20261201_122650_people.down,
-    name: '20261201_122650_people'
+    name: '20261201_122650_people',
+  },
+  {
+    up: migration_20261202_173758_site_photos_categories.up,
+    down: migration_20261202_173758_site_photos_categories.down,
+    name: '20261202_173758_site_photos_categories',
+  },
+  {
+    up: migration_20261202_175458_people_show_name.up,
+    down: migration_20261202_175458_people_show_name.down,
+    name: '20261202_175458_people_show_name',
+  },
+  {
+    up: migration_20261203_021931_social_links.up,
+    down: migration_20261203_021931_social_links.down,
+    name: '20261203_021931_social_links'
   },
 ];

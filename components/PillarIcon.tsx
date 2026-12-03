@@ -1,7 +1,7 @@
 type Kind = "earth" | "cycles" | "terroir";
 
 const Earth = () => (
-  <svg className="picon picon--earth" viewBox="24 16 152 124" fill="none" aria-hidden="true">
+  <svg className="picon" viewBox="16 14 168 126" fill="none" aria-hidden="true">
     <defs>
       <linearGradient id="picon-leaf" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stopColor="#b8925c" />
@@ -26,7 +26,7 @@ const Earth = () => (
 );
 
 const Cycles = () => (
-  <svg className="picon picon--cycles" viewBox="24 26 192 68" fill="none" aria-hidden="true">
+  <svg className="picon" viewBox="0 0 160 120" fill="none" aria-hidden="true">
     <defs>
       <radialGradient id="picon-moon" cx="0.4" cy="0.38" r="0.7">
         <stop offset="0" stopColor="#e2c99c" />
@@ -34,49 +34,50 @@ const Cycles = () => (
         <stop offset="1" stopColor="#8d6a3e" />
       </radialGradient>
       <clipPath id="picon-disc">
-        <circle cx="120" cy="60" r="30" />
+        <circle cx="80" cy="74" r="34" />
       </clipPath>
       <mask id="picon-cres-l">
-        <rect width="240" height="120" fill="#fff" />
-        <circle cx="64" cy="56" r="23" fill="#000" />
+        <rect width="160" height="120" fill="#fff" />
+        <circle cx="35" cy="34" r="15.5" fill="#000" />
       </mask>
       <mask id="picon-cres-r">
-        <rect width="240" height="120" fill="#fff" />
-        <circle cx="176" cy="56" r="23" fill="#000" />
+        <rect width="160" height="120" fill="#fff" />
+        <circle cx="125" cy="34" r="15.5" fill="#000" />
       </mask>
     </defs>
-    <circle className="picon__crescent picon__crescent--l" cx="52" cy="60" r="25" mask="url(#picon-cres-l)" />
+    <path className="picon__orbit" d="M10 70C24 22 136 22 150 70" />
+    <circle className="picon__crescent picon__crescent--l" cx="27" cy="38" r="17" mask="url(#picon-cres-l)" />
     <g className="picon__full">
-      <circle cx="120" cy="60" r="30" fill="url(#picon-moon)" />
-      <circle cx="110" cy="52" r="5" className="picon__crater" />
-      <circle cx="129" cy="68" r="7" className="picon__crater" />
-      <circle cx="126" cy="47" r="3" className="picon__crater" />
-      <circle cx="112" cy="72" r="3.5" className="picon__crater" />
+      <circle cx="80" cy="74" r="34" fill="url(#picon-moon)" />
+      <circle cx="68.7" cy="64.9" r="5.7" className="picon__crater" />
+      <circle cx="90.2" cy="83.1" r="7.9" className="picon__crater" />
+      <circle cx="86.8" cy="59.3" r="3.4" className="picon__crater" />
+      <circle cx="70.9" cy="87.6" r="4" className="picon__crater" />
       <g clipPath="url(#picon-disc)">
-        <circle cy="60" r="31" className="picon__shadow">
-          <animate attributeName="cx" values="52;84;52" dur="10s" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" repeatCount="indefinite" />
+        <circle cy="74" r="35" className="picon__shadow">
+          <animate attributeName="cx" values="3;39;3" dur="10s" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" repeatCount="indefinite" />
         </circle>
       </g>
-      <circle cx="120" cy="60" r="30" className="picon__rim" />
+      <circle cx="80" cy="74" r="34" className="picon__rim" />
     </g>
-    <circle className="picon__crescent picon__crescent--r" cx="188" cy="60" r="25" mask="url(#picon-cres-r)" />
+    <circle className="picon__crescent picon__crescent--r" cx="133" cy="38" r="17" mask="url(#picon-cres-r)" />
   </svg>
 );
 
 const Terroir = () => (
-  <svg className="picon picon--terroir" viewBox="20 20 200 100" fill="none" aria-hidden="true">
+  <svg className="picon" viewBox="50 18 140 105" fill="none" aria-hidden="true">
     <defs>
       <clipPath id="picon-land">
-        <rect x="20" y="0" width="200" height="120" />
+        <rect x="50" y="0" width="140" height="125" />
       </clipPath>
       <linearGradient id="picon-fade" x1="0" x2="1">
         <stop offset="0" stopColor="#fff" stopOpacity="0" />
-        <stop offset="0.18" stopColor="#fff" />
-        <stop offset="0.82" stopColor="#fff" />
+        <stop offset="0.07" stopColor="#fff" />
+        <stop offset="0.93" stopColor="#fff" />
         <stop offset="1" stopColor="#fff" stopOpacity="0" />
       </linearGradient>
       <mask id="picon-edge">
-        <rect x="0" y="0" width="240" height="120" fill="url(#picon-fade)" />
+        <rect x="50" y="0" width="140" height="125" fill="url(#picon-fade)" />
       </mask>
     </defs>
     <g className="picon__sun">

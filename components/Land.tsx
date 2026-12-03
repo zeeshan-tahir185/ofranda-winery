@@ -1,18 +1,19 @@
 import Image from "next/image";
-import { landMedia } from "@/lib/content";
+import { getSiteMedia } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
 
-export default function Land({ locale }: { locale: string }) {
+export default async function Land({ locale }: { locale: string }) {
   const l = getDict(locale).land;
+  const media = await getSiteMedia();
   return (
     <section className="land screen" id="land" data-tone="dark" aria-labelledby="land-title">
       <div className="land__bg">
-        {landMedia.video ? (
-          <video className="land__video" autoPlay muted loop playsInline preload="metadata" poster={landMedia.poster}>
-            <source src={landMedia.video} type="video/mp4" />
+        {media.landVideo ? (
+          <video className="land__video" autoPlay muted loop playsInline preload="metadata" poster={media.landPhoto}>
+            <source src={media.landVideo} type="video/mp4" />
           </video>
         ) : (
-          <Image src={landMedia.poster} alt={l.alt} fill sizes="100vw" className="land__still" />
+          <Image src={media.landPhoto} alt={l.alt} fill sizes="100vw" className="land__still" />
         )}
       </div>
       <div className="land__shade" />

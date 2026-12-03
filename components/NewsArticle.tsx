@@ -41,7 +41,7 @@ export default function NewsArticle({
           <header className="article__head">
             <Breadcrumbs locale={locale} items={[{ label: t.news.pageTitle, href: `/${locale}/news` }, { label: post.title }]} />
             <p className="post__meta">
-              <span>{t.news.categories[post.category]}</span>
+              <span>{post.categoryLabel}</span>
               <time dateTime={post.iso}>{formatDate(locale, post.iso)}</time>
             </p>
             <h1 className="title article__title">{post.title}</h1>

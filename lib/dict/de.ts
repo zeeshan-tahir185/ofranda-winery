@@ -464,7 +464,7 @@ const de: Dict = {
     alt: "Sonnenaufgang über dem Weinberg von Ofranda",
   },
   process: {
-    title: "Der Weg des Weins",
+    title: "OFRANDA in Bildern",
     alts: ["Von Hand gelesene Trauben", "Ein Korb mit geernteten Trauben", "Lese im Weinberg", "Rebzeilen", "Sonnenuntergang über dem Weinberg", "Trauben am Rebstock"],
   },
   news: {

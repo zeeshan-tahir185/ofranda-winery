@@ -4,6 +4,7 @@ import { BiodyvinMark, EcocertMark, EuLeaf } from "@/components/Logo";
 import { ArrowIcon } from "@/components/Icons";
 import { alternates, getDict } from "@/lib/i18n";
 import { certDocs, certificates } from "@/lib/content";
+import { getSiteMedia } from "@/lib/data";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -23,11 +24,12 @@ export default async function CertificationsPage({ params }: Params) {
   const { locale } = await params;
   const t = getDict(locale);
   const c = t.certPage;
+  const media = await getSiteMedia();
   const a = c.archive;
   const groups = (["bdv", "eco"] as const).map((type) => ({ type, docs: certDocs.filter((d) => d.type === type).sort((x, y) => Number(y.year) - Number(x.year)) }));
   return (
     <>
-      <PageHero locale={locale} eyebrow={t.cert.eyebrow} image="/media/earth-poster.jpg" crumbs={[{ label: c.title }]} />
+      <PageHero locale={locale} eyebrow={t.cert.eyebrow} image={media.certPageHero} crumbs={[{ label: c.title }]} />
 
       <section className="certs paper" data-tone="light">
         <div className="certs__inner">

@@ -1,12 +1,14 @@
-import { company, contact, social } from "@/lib/content";
+import { company, contact } from "@/lib/content";
+import { getSocialLinks } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
 import LangMenu from "./LangMenu";
 import { CertBadge, Logo } from "./Logo";
-import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, YoutubeIcon } from "./Icons";
+import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, TiktokIcon, YoutubeIcon } from "./Icons";
 
-const icons = { Instagram: InstagramIcon, Facebook: FacebookIcon, YouTube: YoutubeIcon };
+const icons = { Instagram: InstagramIcon, Facebook: FacebookIcon, YouTube: YoutubeIcon, TikTok: TiktokIcon };
 
-export default function Footer({ locale }: { locale: string }) {
+export default async function Footer({ locale }: { locale: string }) {
+  const social = await getSocialLinks();
   const link = (path: string) => `/${locale}${path}`;
   const t = getDict(locale);
   const f = t.footer;

@@ -33,7 +33,7 @@ export default function PostCard({
         <Image src={post.image} alt="" fill sizes={sizes} />
       </div>
       <p className="post__meta">
-        <span>{t.news.categories[post.category]}</span>
+        <span>{post.categoryLabel}</span>
         <time dateTime={post.iso}>{formatDate(locale, post.iso)}</time>
       </p>
       <Heading className="post__title">{post.title}</Heading>

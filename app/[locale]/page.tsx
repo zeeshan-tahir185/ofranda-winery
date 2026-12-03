@@ -10,10 +10,12 @@ import JsonLd from "@/components/JsonLd";
 import ChapterRail from "@/components/ChapterRail";
 import { contact, site } from "@/lib/content";
 import { getDict } from "@/lib/i18n";
+import { getSiteMedia } from "@/lib/data";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = getDict(locale);
+  const media = await getSiteMedia();
   return (
     <>
       <JsonLd
@@ -38,7 +40,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       />
       <Hero locale={locale} />
       <div className="duo duo--mist">
-        <div className="duo__bg" aria-hidden="true" />
+        <div className="duo__bg" aria-hidden="true" style={{ ["--duo-photo" as string]: `url("${media.philosophyPhoto}")` }} />
         <Philosophy locale={locale} />
         <Certifications locale={locale} />
       </div>

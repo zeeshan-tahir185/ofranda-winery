@@ -464,7 +464,7 @@ const fr: Dict = {
     alt: "Lever du soleil sur la vigne Ofranda",
   },
   process: {
-    title: "Le chemin du vin",
+    title: "OFRANDA en images",
     alts: ["Raisins cueillis à la main", "Un panier de raisins récoltés", "Vendanges dans la vigne", "Les rangs de vigne", "Coucher de soleil sur la vigne", "Raisins sur la vigne"],
   },
   news: {

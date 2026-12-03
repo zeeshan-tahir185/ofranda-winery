@@ -1,4 +1,4 @@
-import type { CollectionConfig, Payload } from "payload";
+import type { CollectionConfig, Field, Payload } from "payload";
 import en from "../../lib/dict/en";
 import ro from "../../lib/dict/ro";
 import fr from "../../lib/dict/fr";
@@ -11,6 +11,50 @@ import { l } from "../fields";
 import { refreshSite } from "../revalidate";
 
 const dicts = { ro, en, fr, de, ru };
+
+type Slot = { name: string; section: string; label: [string, string]; hint: [string, string]; video?: boolean; many?: boolean };
+
+const slots: Slot[] = [
+  { name: "heroVideo", section: "hero", video: true, label: ["Video (computer)", "Video (calculator)"], hint: ["MP4 video at the top of the home page.", "Video MP4 în partea de sus a paginii principale."] },
+  { name: "heroMobileVideo", section: "hero", video: true, label: ["Video (phone)", "Video (telefon)"], hint: ["MP4 video for phones. If empty, the computer video is used.", "Video MP4 pentru telefoane. Dacă lipsește, se folosește video-ul pentru calculator."] },
+  { name: "heroPhoto", section: "hero", label: ["Cover photo", "Fotografie de copertă"], hint: ["Shown while the video loads.", "Afișată cât se încarcă video-ul."] },
+  { name: "philosophyPhoto", section: "philosophy", label: ["Background photo", "Fotografie de fundal"], hint: ["Shown on the right of the philosophy and certifications screen.", "Afișată în dreapta ecranului filosofie și certificări."] },
+  { name: "slides", section: "people", many: true, label: ["Slideshow photos", "Fotografii slideshow"], hint: ["Photos that change behind this section. Add, remove or drag to reorder.", "Fotografiile care se schimbă în fundalul secțiunii. Adăugați, ștergeți sau trageți pentru a schimba ordinea."] },
+  { name: "landVideo", section: "land", video: true, label: ["Video", "Video"], hint: ["If added, the video plays instead of the photo.", "Dacă este adăugat, video-ul rulează în locul fotografiei."] },
+  { name: "landPhoto", section: "land", label: ["Background photo", "Fotografie de fundal"], hint: ["Background of the land section.", "Fundalul secțiunii pământ."] },
+  { name: "mosaic", section: "process", many: true, label: ["Mosaic photos", "Fotografii mozaic"], hint: ["The first 6 photos are shown, in this order. Drag to reorder.", "Se afișează primele 6 fotografii, în această ordine. Trageți pentru a schimba ordinea."] },
+  { name: "storyHero", section: "story", label: ["Top banner photo", "Fotografia din banner"], hint: ["Photo at the top of the Our story page.", "Fotografia din partea de sus a paginii Povestea noastră."] },
+  { name: "founderPhoto", section: "story", label: ["Founder photo (large)", "Fotografia fondatorului (mare)"], hint: ["Large photo next to the founder's words.", "Fotografia mare de lângă cuvintele fondatorului."] },
+  { name: "founderPhotoSmall", section: "story", label: ["Founder photo (small)", "Fotografia fondatorului (mică)"], hint: ["Small photo over the corner of the large one.", "Fotografia mică peste colțul celei mari."] },
+  { name: "certPageHero", section: "certPage", label: ["Top banner photo", "Fotografia din banner"], hint: ["Photo at the top of the certifications page.", "Fotografia din partea de sus a paginii certificări."] },
+];
+
+const socialFields: Field[] = [
+  ["instagramUrl", "Instagram"],
+  ["facebookUrl", "Facebook"],
+  ["youtubeUrl", "YouTube"],
+  ["tiktokUrl", "TikTok"],
+].map(([name, label]) => ({
+  name,
+  type: "text",
+  label: `${label} link`,
+  admin: {
+    condition: (data) => data?.section === "footer",
+    placeholder: "https://",
+    description: l("Leave empty to hide this icon.", "Lăsați gol pentru a ascunde această pictogramă."),
+  },
+})) as Field[];
+
+const mediaFields: Field[] = slots.map((s) => ({
+  name: s.name,
+  type: "upload",
+  relationTo: "media",
+  hasMany: Boolean(s.many),
+  label: l(...s.label),
+  filterOptions: { mimeType: { contains: s.video ? "video" : "image" } },
+  admin: { condition: (data) => data?.section === s.section, description: l(...s.hint) },
+})) as Field[];
+
 
 export const countMissing = (sectionId: string, content: TextContent) => {
   const section = textSections.find((s) => s.id === sectionId);
@@ -66,6 +110,8 @@ export const SiteTexts: CollectionConfig = {
     { name: "section", type: "text", required: true, unique: true, admin: { hidden: true } },
     { name: "order", type: "number", admin: { hidden: true } },
     { name: "missing", type: "number", defaultValue: 0, label: l("Missing translations", "Traduceri lipsă"), admin: { readOnly: true, condition: () => false } },
+    ...socialFields,
+    ...mediaFields,
     {
       name: "content",
       type: "json",

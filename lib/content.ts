@@ -33,12 +33,12 @@ export const nav: { left: { key: NavKey; href: string }[]; right: { key: NavKey;
   left: [
     { key: "philosophy", href: "#philosophy" },
     { key: "certifications", href: "/certifications" },
-    { key: "wines", href: "#wines" },
+    { key: "wines", href: "/wines" },
   ],
   right: [
     { key: "story", href: "/our-story" },
     { key: "land", href: "#land" },
-    { key: "news", href: "/news" },
+    { key: "news", href: "#news" },
   ],
 };
 
@@ -64,9 +64,9 @@ export type CertDoc =
   | { year: string; type: "eco"; number: string; from: string; to: string; file: string };
 
 export const certDocs: CertDoc[] = [
-  { year: "2027", type: "eco", number: "MD-BIO-154.498-0007735.2026.002", from: "2025-12-29", to: "2027-03-31", file: "/docs/ecocert-certificate-2025-2027.pdf" },
+  { year: "2027", type: "eco", number: "MD-BIO-154", from: "2025-12-29", to: "2027-03-31", file: "/docs/ecocert-certificate-2025-2027.pdf" },
   { year: "2025", type: "bdv", stage: 3, hectares: 9.8, number: "2025/253", issued: "2026-03-30", file: "/docs/biodyvin-attestation-2025.pdf" },
-  { year: "2026", type: "eco", number: "MD-BIO-154.498-0007735.2025.002", from: "2024-12-05", to: "2026-03-31", file: "/docs/ecocert-certificate-2024-2026.pdf" },
+  { year: "2024", type: "eco", number: "MD-BIO-154", from: "2024-12-05", to: "2026-03-31", file: "/docs/ecocert-certificate-2024-2026.pdf" },
   { year: "2024", type: "bdv", stage: 2, hectares: 9.8, number: "2024/253", issued: "2025-05-30", file: "/docs/biodyvin-attestation-2024.pdf" },
   { year: "2023", type: "bdv", stage: 1, hectares: 12.35, number: "2023/253", issued: "2024-03-01", file: "/docs/biodyvin-attestation-2023.pdf" },
 ];
@@ -179,7 +179,6 @@ export type NewsCategory = "winery" | "certification" | "events" | "press";
 
 export type Post = { slug: string; category: NewsCategory; iso: string; image: string };
 
-export const newsCategories: ("all" | NewsCategory)[] = ["all", "winery", "certification", "events", "press"];
 
 export const news: Post[] = [
   { slug: "harvest-2026-picked-by-hand", category: "winery", iso: "2026-10-14", image: "/media/basket.jpg" },
@@ -189,7 +188,8 @@ export const news: Post[] = [
 ];
 
 export const social = [
-  { label: "Instagram", href: "https://instagram.com" },
-  { label: "Facebook", href: "https://facebook.com" },
-  { label: "YouTube", href: "https://youtube.com" },
+  { label: "Instagram", href: "" },
+  { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61596181416108" },
+  { label: "YouTube", href: "https://www.youtube.com/@Crama_Ofranda" },
+  { label: "TikTok", href: "https://www.tiktok.com/@crama_ofranda" },
 ];

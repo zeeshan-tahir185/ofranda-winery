@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { lotKey, news, wines, type NewsCategory, type Wine, type WineFormat } from "./content";
+import { landMedia, lotKey, news, peoplePhotos, processPhotos, social, wines, type NewsCategory, type Wine, type WineFormat } from "./content";
 import { getDict, isLocale } from "./i18n";
 import { cms, useCms } from "./cms";
 
@@ -35,7 +35,7 @@ export type WineLabel = {
 
 export type WineView = Wine & { summary?: string; notes: string[]; page?: WinePage; labels: WineLabel[] };
 
-export type PostView = { slug: string; category: NewsCategory; iso: string; image: string; gallery: string[]; title: string; text: string; body: string[] };
+export type PostView = { slug: string; category: string; categoryLabel: string; iso: string; image: string; gallery: string[]; title: string; text: string; body: string[] };
 
 
 const staticWines = (locale: string): WineView[] => {
@@ -247,13 +247,16 @@ const staticPosts = (locale: string): PostView[] => {
   const posts = getDict(locale).news.posts;
   return news.map((n) => {
     const t = posts[n.slug as keyof typeof posts];
-    return { ...n, gallery: [], title: t.title, text: t.text, body: t.body };
+    return { ...n, categoryLabel: getDict(locale).news.categories[n.category], gallery: [], title: t.title, text: t.text, body: t.body };
   });
 };
 
+type CmsCategory = { id: number; nameText?: Tx };
+
 type CmsPost = {
   slug: string;
-  category: NewsCategory;
+  category?: NewsCategory | null;
+  tag?: CmsCategory | number | null;
   date: string;
   image: Media;
   gallery?: Media[] | null;
@@ -270,9 +273,11 @@ export const getPosts = cache(async (locale: string): Promise<PostView[]> => {
   if (!useCms) return staticPosts(lang);
   const payload = await cms();
   const res = await payload.find({ collection: "posts", locale: lang, sort: "-date", depth: 1, limit: 200 });
+  const fallback = getDict(lang).news.categories;
   return (res.docs as unknown as CmsPost[]).map((p) => ({
     slug: p.slug,
-    category: p.category,
+    category: p.tag && typeof p.tag === "object" ? String(p.tag.id) : (p.category ?? ""),
+    categoryLabel: p.tag && typeof p.tag === "object" ? txt(p.tag.nameText, lang) : p.category ? fallback[p.category] : "",
     iso: p.date.slice(0, 10),
     image: mediaUrl(p.image),
     gallery: (p.gallery ?? []).map(mediaUrl).filter(Boolean),
@@ -287,9 +292,47 @@ export const getPosts = cache(async (locale: string): Promise<PostView[]> => {
   }));
 });
 
-export type PersonView = { name: string; role: string; quote: string; photo: string };
+const singleSlots = ["heroVideo", "heroMobileVideo", "heroPhoto", "philosophyPhoto", "landVideo", "landPhoto", "storyHero", "founderPhoto", "founderPhotoSmall", "certPageHero"] as const;
 
-type CmsPerson = { name: string; photo: Media; roleText?: Tx; quoteText?: Tx };
+type SingleSlot = (typeof singleSlots)[number];
+
+export type SiteMedia = Record<SingleSlot, string> & { slides: string[]; mosaic: string[] };
+
+export const getSiteMedia = cache(async (): Promise<SiteMedia> => {
+  const found: Partial<Record<SingleSlot, string>> & { slides: string[]; mosaic: string[] } = { slides: [], mosaic: [] };
+  if (useCms) {
+    const payload = await cms();
+    const res = await payload.find({ collection: "site-texts", depth: 1, limit: 100, pagination: false });
+    for (const doc of res.docs as unknown as Record<string, unknown>[]) {
+      for (const slot of singleSlots) {
+        const url = mediaUrl(doc[slot] as Media);
+        if (url) found[slot] = url;
+      }
+      for (const list of ["slides", "mosaic"] as const) {
+        const items = (doc[list] as Media[] | null | undefined) ?? [];
+        if (items.length) found[list] = items.map(mediaUrl).filter(Boolean);
+      }
+    }
+  }
+  return {
+    heroVideo: found.heroVideo ?? "/media/hero.mp4",
+    heroMobileVideo: found.heroMobileVideo ?? found.heroVideo ?? "/media/hero-mobile.mp4",
+    heroPhoto: found.heroPhoto ?? "/media/hero-poster.jpg",
+    philosophyPhoto: found.philosophyPhoto ?? "/media/philo-reeds.jpg",
+    landVideo: found.landVideo ?? landMedia.video,
+    landPhoto: found.landPhoto ?? landMedia.poster,
+    storyHero: found.storyHero ?? "/media/harvest.jpg",
+    founderPhoto: found.founderPhoto ?? "/media/story-cellar.jpg",
+    founderPhotoSmall: found.founderPhotoSmall ?? "/media/story-vineyard.jpg",
+    certPageHero: found.certPageHero ?? "/media/earth-poster.jpg",
+    slides: found.slides.length ? found.slides : peoplePhotos,
+    mosaic: processPhotos.map((fallback, i) => found.mosaic[i] ?? fallback),
+  };
+});
+
+export type PersonView = { name: string; alt: string; role: string; quote: string; photo: string };
+
+type CmsPerson = { name: string; showName?: boolean | null; photo: Media; roleText?: Tx; quoteText?: Tx };
 
 export const getPeople = cache(async (locale: string): Promise<PersonView[]> => {
   const lang = isLocale(locale) ? locale : "en";
@@ -297,8 +340,29 @@ export const getPeople = cache(async (locale: string): Promise<PersonView[]> => 
   const payload = await cms();
   const res = await payload.find({ collection: "people", sort: "order", depth: 1, limit: 50 });
   return (res.docs as unknown as CmsPerson[])
-    .map((p) => ({ name: p.name, role: txt(p.roleText, lang), quote: txt(p.quoteText, lang), photo: mediaUrl(p.photo) }))
+    .map((p) => ({ name: p.showName === false ? "" : p.name, alt: p.name, role: txt(p.roleText, lang), quote: txt(p.quoteText, lang), photo: mediaUrl(p.photo) }))
     .filter((p) => p.photo);
+});
+
+const socialFields = { Instagram: "instagramUrl", Facebook: "facebookUrl", YouTube: "youtubeUrl", TikTok: "tiktokUrl" } as const;
+
+export const getSocialLinks = cache(async (): Promise<{ label: string; href: string }[]> => {
+  if (!useCms) return social.filter((s) => s.href);
+  const payload = await cms();
+  const res = await payload.find({ collection: "site-texts", where: { section: { equals: "footer" } }, depth: 0, limit: 1 });
+  const doc = (res.docs[0] ?? {}) as Record<string, unknown>;
+  return social
+    .map((s) => ({ label: s.label, href: String(doc[socialFields[s.label as keyof typeof socialFields]] ?? "").trim() }))
+    .filter((s) => /^https?:\/\//.test(s.href));
+});
+
+export const getNewsCategories = cache(async (locale: string): Promise<{ key: string; label: string }[]> => {
+  const lang = isLocale(locale) ? locale : "en";
+  const names = getDict(lang).news.categories;
+  if (!useCms) return (["winery", "certification", "events", "press"] as const).map((key) => ({ key, label: names[key] }));
+  const payload = await cms();
+  const res = await payload.find({ collection: "news-categories", sort: "order", depth: 0, limit: 100 });
+  return (res.docs as unknown as CmsCategory[]).map((c) => ({ key: String(c.id), label: txt(c.nameText, lang) })).filter((c) => c.label);
 });
 
 export const newsPageSize = 10;

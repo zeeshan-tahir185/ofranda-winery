@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-5V2PK3HR";
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-K48NLX8V";
 
 type Consent = { analytics: boolean; marketing: boolean };
 

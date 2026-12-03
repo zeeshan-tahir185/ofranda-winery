@@ -461,7 +461,7 @@ const ro: Dict = {
     alt: "Răsărit deasupra viei Ofranda",
   },
   process: {
-    title: "Procesul vinului",
+    title: "OFRANDA în imagini",
     alts: ["Culesul manual al strugurilor", "Coș cu struguri culeși", "Recoltarea în vie", "Rândurile viei", "Apus peste vie", "Struguri pe vița-de-vie"],
   },
   news: {

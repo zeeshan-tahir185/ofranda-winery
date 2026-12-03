@@ -46,6 +46,12 @@ export const YoutubeIcon = ({ className }: P) => (
   </svg>
 );
 
+export const TiktokIcon = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" aria-hidden="true">
+    <path d="M13.5 3.5h2.8c.3 2.2 1.7 3.6 3.9 3.9v2.8c-1.5 0-2.8-.4-3.9-1.2v6.3a5.3 5.3 0 1 1-5.3-5.3c.3 0 .6 0 .9.1v2.9a2.5 2.5 0 1 0 1.6 2.3V3.5Z" />
+  </svg>
+);
+
 export const PrivacyIcon = ({ className }: P) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
     <path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6Z" />

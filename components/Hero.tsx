@@ -1,8 +1,10 @@
 import { certificates } from "@/lib/content";
 import { getDict } from "@/lib/i18n";
+import { getSiteMedia } from "@/lib/data";
 
-export default function Hero({ locale }: { locale: string }) {
+export default async function Hero({ locale }: { locale: string }) {
   const t = getDict(locale);
+  const media = await getSiteMedia();
   const h = t.hero;
   return (
     <section className="hero" id="top" data-tone="dark">
@@ -14,10 +16,10 @@ export default function Hero({ locale }: { locale: string }) {
           loop
           playsInline
           preload="auto"
-          poster="/media/hero-poster.jpg"
+          poster={media.heroPhoto}
         >
-          <source src="/media/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-          <source src="/media/hero.mp4" type="video/mp4" />
+          <source src={media.heroMobileVideo} type="video/mp4" media="(max-width: 767px)" />
+          <source src={media.heroVideo} type="video/mp4" />
         </video>
         <div className="hero__shade" />
         <div className="grain" />

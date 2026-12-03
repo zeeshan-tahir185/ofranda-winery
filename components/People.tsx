@@ -1,16 +1,17 @@
-import { peoplePhotos } from "@/lib/content";
 import { getDict } from "@/lib/i18n";
+import { getSiteMedia } from "@/lib/data";
 import Title from "./Title";
 import PeopleSlides from "./PeopleSlides";
 import { ArrowIcon } from "./Icons";
 import StoryNext from "./StoryNext";
 
-export default function People({ locale }: { locale: string }) {
+export default async function People({ locale }: { locale: string }) {
   const d = getDict(locale);
+  const photos = (await getSiteMedia()).slides;
   const p = d.people;
   return (
     <section className="people" id="people" data-tone="dark">
-      <PeopleSlides photos={peoplePhotos} />
+      <PeopleSlides photos={photos} />
       <div className="people__shade" />
       <div className="grain" />
 
@@ -23,13 +24,10 @@ export default function People({ locale }: { locale: string }) {
           <p className="body body--light" data-reveal>
             {p.text}
           </p>
-          <div className="signature" data-reveal>
-            <img src="/media/signature.png" alt="" width={983} height={548} />
-            <span>
-              <strong>{p.owner}</strong>
-              <em>{p.role}</em>
-            </span>
-          </div>
+          <p className="signature" data-reveal>
+            <strong>{p.owner}</strong>
+            <em>{p.role}</em>
+          </p>
           <a href={`/${locale}/our-story`} className="link link--light" data-reveal>
             {p.link}
             <ArrowIcon className="link__arrow" />

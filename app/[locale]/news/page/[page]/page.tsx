@@ -4,8 +4,8 @@ import NewsList from "@/components/NewsList";
 import NewsRow from "@/components/NewsRow";
 import Pager from "@/components/Pager";
 import { alternates, getDict } from "@/lib/i18n";
-import { locales, newsCategories } from "@/lib/content";
-import { getPosts, newsPageSize, newsPages } from "@/lib/data";
+import { locales } from "@/lib/content";
+import { getNewsCategories, getPosts, newsPageSize, newsPages } from "@/lib/data";
 
 type Params = { params: Promise<{ locale: string; page: string }> };
 
@@ -26,6 +26,7 @@ export default async function NewsArchive({ params }: Params) {
   const { locale, page } = await params;
   const t = getDict(locale);
   const posts = await getPosts(locale);
+  const categories = await getNewsCategories(locale);
   const pages = newsPages(posts);
   const current = pageNumber(page);
   if (current < 2 || current > pages) notFound();
@@ -42,7 +43,7 @@ export default async function NewsArchive({ params }: Params) {
         </header>
         <NewsList
           label={t.ui.categories}
-          categories={newsCategories.map((key) => ({ key, label: t.news.categories[key] }))}
+          categories={[{ key: "all", label: t.news.categories.all }, ...categories.filter((c) => posts.some((p) => p.category === c.key))]}
           items={posts.map((p) => ({
             category: p.category,
             onPage: onPage.has(p.slug),

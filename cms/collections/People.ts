@@ -27,6 +27,12 @@ export const People: CollectionConfig = {
         { name: "order", type: "number", defaultValue: 1, label: l("Order", "Ordine"), admin: { width: "40%" } },
       ],
     },
+    {
+      name: "showName",
+      type: "checkbox",
+      defaultValue: true,
+      label: l("Show the name on the website", "Afișați numele pe site"),
+    },
     { name: "photo", type: "upload", relationTo: "media", required: true, label: l("Photo", "Fotografie") },
     tx("roleText", l("Role", "Rol")),
     tx("quoteText", l("Quote", "Citat"), true),

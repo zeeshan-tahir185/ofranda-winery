@@ -454,7 +454,7 @@ const en = {
     alt: "Sunrise over the Ofranda vineyard",
   },
   process: {
-    title: "The wine process",
+    title: "OFRANDA in pictures",
     alts: ["Grapes picked by hand", "A basket of harvested grapes", "Harvest in the vineyard", "Vineyard rows", "Sunset over the vineyard", "Grapes on the vine"],
   },
   news: {

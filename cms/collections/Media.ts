@@ -12,7 +12,7 @@ export const Media: CollectionConfig = {
   },
   upload: {
     staticDir: "uploads",
-    mimeTypes: ["image/*"],
+    mimeTypes: ["image/*", "video/mp4"],
     resizeOptions: { width: 2560, height: 2560, fit: "inside", withoutEnlargement: true },
   },
   fields: [{ name: "alt", type: "text", localized: true, label: l("Description", "Descriere") }],

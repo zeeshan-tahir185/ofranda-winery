@@ -1753,28 +1753,9 @@ html.is-scrolled .header__logo {
 }
 
 .signature {
-  margin-top: clamp(1.4rem, 3vh, 2.2rem);
-  display: flex;
-  align-items: center;
-  gap: 1.4rem;
-}
-
-.signature img {
-  width: clamp(120px, 9vw, 170px);
-  height: auto;
-  filter: invert(1) sepia(0.4) brightness(1.05);
-  opacity: 0.9;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 2.6s var(--ease-soft) 0.4s;
-}
-
-.signature.is-in img {
-  clip-path: inset(0 0 0 0);
-}
-
-.signature span {
   display: grid;
   gap: 0.25rem;
+  margin: clamp(1.4rem, 3vh, 2.2rem) 0 0;
   padding-left: 1.4rem;
   border-left: 1px solid var(--line-light);
   font-weight: 500;
@@ -6004,10 +5985,6 @@ a.wcard__link:hover .link__arrow {
     margin-top: 1.1rem;
   }
 
-  .signature img {
-    width: 120px;
-  }
-
   .people .link {
     margin-top: 1.1rem;
   }
@@ -6049,10 +6026,6 @@ a.wcard__link:hover .link__arrow {
 
   .signature {
     margin-top: 1rem;
-  }
-
-  .signature img {
-    width: 104px;
   }
 
   .people .link {
@@ -6126,14 +6099,17 @@ a.wcard__link:hover .link__arrow {
 
   .story__next {
     position: absolute;
-    top: -8px;
-    right: -4px;
+    top: -14px;
+    right: 0;
     z-index: 2;
     display: grid;
     place-items: center;
-    width: 64px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
     padding: 0;
+    border: 1px solid rgba(201, 164, 106, 0.6);
+    border-radius: 50%;
+    background: rgba(30, 25, 22, 0.9);
     color: var(--gold);
     cursor: pointer;
     animation: cellar-nudge 2.6s var(--ease) infinite;
@@ -6144,8 +6120,8 @@ a.wcard__link:hover .link__arrow {
   }
 
   .story__next svg {
-    width: 54px;
-    height: 20px;
+    width: 22px;
+    height: 12px;
   }
 }
 
@@ -6185,7 +6161,7 @@ a.wcard__link:hover .link__arrow {
   content: "";
   position: absolute;
   inset: 0 0 0 52%;
-  background: url("/media/philo-reeds.jpg") 28% 70% / cover no-repeat;
+  background: var(--duo-photo, url("/media/philo-reeds.jpg")) 28% 70% / cover no-repeat;
   -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.5) 40%, #000 75%);
   mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.5) 40%, #000 75%);
   opacity: 0.85;
@@ -6265,16 +6241,22 @@ a.wcard__link:hover .link__arrow {
   overflow: visible;
 }
 
-.picon--earth {
-  height: 100%;
+.duo--mist .pillar__title,
+.duo--mist .pillar__text,
+.duo--mist .badge-card__kicker,
+.duo--mist .badge-card__big,
+.duo--mist .badge-card__text,
+.duo--mist .badge-card__link,
+.duo--mist .cert__more {
+  text-shadow: 0 0 6px #f3eee5, 0 0 14px #f3eee5, 0 0 22px #f3eee5;
 }
 
-.picon--cycles {
-  height: 50%;
-}
-
-.picon--terroir {
-  height: 72%;
+.picon__orbit {
+  stroke: #a9824f;
+  stroke-width: 1.2;
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
+  opacity: 0.55;
 }
 
 .picon__line path,
@@ -6327,7 +6309,7 @@ a.wcard__link:hover .link__arrow {
 }
 
 .picon__full {
-  transform-origin: 120px 60px;
+  transform-origin: 80px 74px;
   animation: picon-float 6s ease-in-out infinite alternate;
 }
 
@@ -6752,7 +6734,7 @@ a.wcard__link:hover .link__arrow {
   }
 
   .duo--mist .picon-wrap {
-    height: clamp(38px, 6svh, 56px);
+    height: clamp(46px, 7.6svh, 70px);
   }
 
   .duo--mist .pillar__title {
@@ -6849,7 +6831,7 @@ a.wcard__link:hover .link__arrow {
   }
 
   .duo--mist .picon-wrap {
-    height: 34px;
+    height: 42px;
   }
 }
 
