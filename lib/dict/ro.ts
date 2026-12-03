@@ -411,7 +411,7 @@ const ro: Dict = {
       "De la îngrijirea viilor până la recoltarea strugurilor, fiecare gest este făcut cu răbdare, atenție și respect pentru ceea ce ne oferă Pământul. Pentru noi, vinul începe cu mult înainte de a ajunge în cramă — începe în vie, în mâinile oamenilor și în grija pentru fiecare detaliu.",
     quote:
       "Nu noi facem vinul. Îl însoțim în călătoria sa, de la pământ până în sticlă, încercând să-i păstrăm autenticitatea și sufletul.",
-    owner: "Roman Stefirta",
+    owner: "Roman Ștefirță",
     role: "Proprietar",
     link: "Descoperă mai mult",
     storyTitle: "Povestea",

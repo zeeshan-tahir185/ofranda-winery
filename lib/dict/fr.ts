@@ -414,7 +414,7 @@ const fr: Dict = {
       "De l’entretien des vignes jusqu’à la récolte des raisins, chaque geste est accompli avec patience, attention et respect pour ce que la Terre nous offre. Pour nous, le vin commence bien avant son arrivée au domaine — il commence dans les vignes, entre les mains des hommes et dans le soin apporté à chaque détail.",
     quote:
       "Nous ne faisons pas le vin. Nous l’accompagnons dans son voyage, de la terre jusqu’à la bouteille, en essayant de préserver son authenticité et son âme.",
-    owner: "Roman Stefirta",
+    owner: "Roman Ștefirță",
     role: "Propriétaire",
     link: "En savoir plus",
     storyTitle: "L’histoire",

@@ -414,7 +414,7 @@ const de: Dict = {
       "Von der Pflege der Weinberge bis zur Traubenlese wird jeder Handgriff mit Geduld, Sorgfalt und Respekt vor den Gaben der Erde ausgeführt. Für uns beginnt der Wein lange bevor er im Weingut ankommt — er beginnt im Weinberg, in den Händen der Menschen und in der Aufmerksamkeit für jedes Detail.",
     quote:
       "Wir machen den Wein nicht. Wir begleiten ihn auf seinem Weg, von der Erde bis in die Flasche, und versuchen, seine Authentizität und Seele zu bewahren.",
-    owner: "Roman Stefirta",
+    owner: "Roman Ștefirță",
     role: "Eigentümer",
     link: "Mehr entdecken",
     storyTitle: "Die Geschichte",

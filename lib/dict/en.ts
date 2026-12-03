@@ -404,7 +404,7 @@ const en = {
       "From tending the vineyards to harvesting the grapes, every gesture is carried out with patience, care and respect for what the Earth gives us. For us, wine begins long before it reaches the winery. It begins in the vineyard, in the hands of people and in the care given to every detail.",
     quote:
       "We do not make the wine. We accompany it on its journey, from the soil to the bottle, striving to preserve its authenticity and soul.",
-    owner: "Roman Stefirta",
+    owner: "Roman Ștefirță",
     role: "Owner",
     link: "Discover more",
     storyTitle: "The story",
