@@ -71,7 +71,7 @@ export default function Header({ locale, t }: { locale: string; t: HeaderText })
         <div className="menu__foot">
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
           <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a>
-          <LangMenu locale={locale} label={t.language} up />
+          <LangMenu locale={locale} label={t.language} />
         </div>
       </div>
     </header>

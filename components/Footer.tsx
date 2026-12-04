@@ -90,7 +90,7 @@ export default async function Footer({ locale }: { locale: string }) {
       </div>
 
       <div className="footer__bottom">
-        <span>{f.copyright} {new Date().getFullYear()}</span>
+        <span>{/(19|20)\d{2}/.test(f.copyright) ? f.copyright : `${f.copyright} ${new Date().getFullYear()}`}</span>
         <span className="footer__legal">
           <a href={link("/legal-information")}>{f.legal}</a>
           <a href={link("/cookie-policy")} data-cookie-settings>

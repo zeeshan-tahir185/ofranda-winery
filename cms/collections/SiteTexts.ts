@@ -24,8 +24,8 @@ const slots: Slot[] = [
   { name: "landPhoto", section: "land", label: ["Background photo", "Fotografie de fundal"], hint: ["Background of the land section.", "Fundalul secțiunii pământ."] },
   { name: "mosaic", section: "process", many: true, label: ["Mosaic photos", "Fotografii mozaic"], hint: ["The first 6 photos are shown, in this order. Drag to reorder.", "Se afișează primele 6 fotografii, în această ordine. Trageți pentru a schimba ordinea."] },
   { name: "storyHero", section: "story", label: ["Top banner photo", "Fotografia din banner"], hint: ["Photo at the top of the Our story page.", "Fotografia din partea de sus a paginii Povestea noastră."] },
-  { name: "founderPhoto", section: "story", label: ["Founder photo (large)", "Fotografia fondatorului (mare)"], hint: ["Large photo next to the founder's words.", "Fotografia mare de lângă cuvintele fondatorului."] },
-  { name: "founderPhotoSmall", section: "story", label: ["Founder photo (small)", "Fotografia fondatorului (mică)"], hint: ["Small photo over the corner of the large one.", "Fotografia mică peste colțul celei mari."] },
+  { name: "founderPhoto", section: "story", label: ["Founder photo", "Fotografia fondatorului"], hint: ["Tall photo next to the founder's name and words.", "Fotografia înaltă de lângă numele și cuvintele fondatorului."] },
+  { name: "founderPhotoSmall", section: "story", label: ["Photo behind the quote", "Fotografia din spatele citatului"], hint: ["Wide photo shown darkened behind the quote band.", "Fotografie lată, afișată întunecat în spatele citatului."] },
   { name: "certPageHero", section: "certPage", label: ["Top banner photo", "Fotografia din banner"], hint: ["Photo at the top of the certifications page.", "Fotografia din partea de sus a paginii certificări."] },
 ];
 
@@ -52,7 +52,13 @@ const mediaFields: Field[] = slots.map((s) => ({
   hasMany: Boolean(s.many),
   label: l(...s.label),
   filterOptions: { mimeType: { contains: s.video ? "video" : "image" } },
-  admin: { condition: (data) => data?.section === s.section, description: l(...s.hint) },
+  admin: {
+    condition: (data) => data?.section === s.section,
+    description: l(
+      `${s.hint[0]} To put a different photo only here, click ✕ and then Create New. The pencil replaces the photo in every place where it is used.`,
+      `${s.hint[1]} Pentru o altă fotografie doar aici, apăsați ✕ și apoi Create New. Creionul înlocuiește fotografia peste tot unde este folosită.`,
+    ),
+  },
 })) as Field[];
 
 

@@ -9,7 +9,7 @@ import Dossier, { type DossierTab } from "@/components/Dossier";
 import TechIcon, { WarningIcon } from "@/components/TechIcon";
 import { alternates, formatAlcohol, formatLitres, formatNumber, getDict } from "@/lib/i18n";
 import { alcoholOf, certificates, locales, mainAlcohol, site } from "@/lib/content";
-import { CertBadges } from "@/components/Logo";
+import { CertBadges, Logo } from "@/components/Logo";
 import { ArrowIcon } from "@/components/Icons";
 import { getWine, getWines } from "@/lib/data";
 
@@ -286,6 +286,102 @@ export default async function WinePage({ params }: Params) {
             <ShareBar title={`${wine.name} ${wine.vintage}`} t={d.ui} />
           </div>
         </div>
+      </section>
+
+      <section className="vp-print" aria-hidden="true">
+        <header className="vp-print__head">
+          <Logo className="vp-print__logo" />
+          <span>{site.url.replace(/^https?:\/\//, "")}/{locale}/wines/{wine.slug}</span>
+        </header>
+        <div className="vp-print__top">
+          <Image src={wine.image} alt="" width={380} height={1400} sizes="120px" loading="eager" className="vp-print__bottle" />
+          <div>
+            <p className="vp-print__kicker">{t.style}</p>
+            <h2 className="vp-print__name">
+              {wine.name} <em>{wine.vintage}</em>
+            </h2>
+            <p className="vp-print__grapes">{wine.grapes}</p>
+            <p className="vp-print__summary">{page.summary}</p>
+            {page.vintageNote && <p className="vp-print__note">{page.vintageNote}</p>}
+            <dl className="vp-print__facts">
+              {facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+              <div>
+                <dt>{p.profile}</dt>
+                <dd>{page.character.profile.join(" · ")}</dd>
+              </div>
+              <div>
+                <dt>{p.body}</dt>
+                <dd>{p.bodyScale[(wine.body ?? 1) - 1]}</dd>
+              </div>
+              <div>
+                <dt>{p.segment}</dt>
+                <dd>{page.character.segment}</dd>
+              </div>
+              {ageing && (
+                <div>
+                  <dt>{p.ageing}</dt>
+                  <dd>{`${ageing[0]}–${ageing[1]}`}</dd>
+                </div>
+              )}
+            </dl>
+          </div>
+        </div>
+        <div className="vp-print__grid">
+          {[
+            { title: p.tabs[0], rows: tabs[0].rows.map((r) => [r.label, r.value]) },
+            { title: p.tabs[1], rows: tabs[1].rows.map((r) => [r.label, r.value]) },
+            { title: p.serving, rows: page.serving },
+            { title: p.analytics, rows: page.analytics },
+          ].map((block) => (
+            <div key={block.title} className="vp-print__block">
+              <h3>{block.title}</h3>
+              <dl>
+                {block.rows.map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+          <div className="vp-print__block">
+            <h3>{p.pairing}</h3>
+            <p>{page.pairing.join(" · ")}</p>
+          </div>
+          <div className="vp-print__block">
+            <h3>{p.ingredients}</h3>
+            <p>{page.ingredients}</p>
+            <dl>
+              <div>
+                <dt>{page.so2[0]}</dt>
+                <dd>{page.so2[1]}</dd>
+              </div>
+            </dl>
+            <p className="vp-print__sub">{p.per100}</p>
+            <dl>
+              {page.nutrition.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+        <footer className="vp-print__foot">
+          <div>
+            <h3>{p.responsible}</h3>
+            <p>{t.warnings.join(" ")}</p>
+            <p className="vp-print__addict">{t.addiction}</p>
+          </div>
+          {(wine.organic || wine.biodynamic) && <CertBadges biodynamic={wine.biodynamic} code={wine.organic ? certificates.ecocert.code : undefined} />}
+        </footer>
       </section>
 
       <section className="vp-shelf" data-tone="dark" aria-labelledby="vp-shelf-title">

@@ -25,31 +25,74 @@ export default async function OurStory({ params }: Params) {
     <>
       <PageHero locale={locale} eyebrow={p.eyebrow} title={p.title} image={media.storyHero} crumbs={[{ label: t.story.title }]} />
 
+      <section className="sintro paper" data-tone="light">
+        <div className="sintro__inner" data-reveal>
+          <Logo className="sintro__logo" />
+          <p className="sintro__lead">{p.text}</p>
+        </div>
+      </section>
+
       <section className="founder paper" data-tone="light">
         <div className="founder__inner">
-          <div className="founder__photos" data-reveal>
-            <div className="founder__photo founder__photo--main">
-              <Image src={media.founderPhoto} alt={p.owner} fill quality={90} sizes="(max-width: 767px) 92vw, 44vw" />
-            </div>
-            <div className="founder__photo founder__photo--side">
-              <Image src={media.founderPhotoSmall} alt="" fill quality={90} sizes="(max-width: 767px) 50vw, 22vw" />
-            </div>
+          <div className="founder__photo" data-reveal>
+            <Image src={media.founderPhoto} alt={p.owner} fill quality={90} sizes="(max-width: 767px) 92vw, 46vw" />
           </div>
           <figure className="founder__text" data-reveal>
-            <Logo className="founder__logo" />
+            <p className="eyebrow">{t.story.role}</p>
+            <h2 className="founder__name">{p.owner}</h2>
             <blockquote className="founder__quote">
               <p>{lead}</p>
             </blockquote>
             {more.map((quote) => (
-              <blockquote key={quote} className="founder__quote founder__quote--more">
-                <p>{quote}</p>
-              </blockquote>
+              <p key={quote} className="founder__more">
+                {quote}
+              </p>
             ))}
-            <figcaption className="founder__name">
-              <strong>{p.owner}</strong>
-              <em>{t.story.role}</em>
-            </figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section className="statement" data-tone="dark">
+        <div className="statement__bg">
+          <Image src={media.founderPhotoSmall} alt="" fill quality={90} sizes="100vw" />
+        </div>
+        <div className="statement__inner" data-reveal>
+          <blockquote className="statement__quote">
+            <p>{p.quote}</p>
+          </blockquote>
+          <span className="statement__rule" />
+          <p className="statement__text">{p.text2}</p>
+          <p className="statement__sign">
+            <strong>{p.owner}</strong>
+            <em>{t.story.role}</em>
+          </p>
+        </div>
+      </section>
+
+      <section className="journey paper" data-tone="light">
+        <div className="journey__inner">
+          <header className="journey__head">
+            <p className="eyebrow" data-reveal>
+              {p.storyTitle}
+            </p>
+            <Title lines={t.story.chronicle} className="title--xl journey__title" />
+          </header>
+          <ol className="journey__list">
+            {p.timeline.map((item, i) => (
+              <li key={item.year} className="journey__item" data-reveal style={{ transitionDelay: `${(i % 2) * 0.08}s` }}>
+                <span className="journey__year">{item.year}</span>
+                <span className="journey__dot" />
+                <p className="journey__text">{item.text}</p>
+              </li>
+            ))}
+            <li className="journey__item journey__item--more" data-reveal>
+              <span className="journey__year">…</span>
+              <span className="journey__dot" />
+              <p className="journey__text">
+                <em>{p.more}</em>
+              </p>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -80,31 +123,6 @@ export default async function OurStory({ params }: Params) {
           </div>
         </section>
       )}
-
-      <section className="chronicle" data-tone="dark">
-        <div className="chronicle__inner">
-          <div className="chronicle__head">
-            <p className="eyebrow eyebrow--light" data-reveal>
-              {p.storyTitle}
-            </p>
-            <Title lines={t.story.chronicle} className="title--xl title--light" />
-          </div>
-          <ol className="chronicle__list">
-            {p.timeline.map((item, i) => (
-              <li key={item.year} data-reveal style={{ transitionDelay: `${i * 0.08}s` }}>
-                <span className="chronicle__year">{item.year}</span>
-                <p>{item.text}</p>
-              </li>
-            ))}
-            <li data-reveal>
-              <span className="chronicle__year">…</span>
-              <p>
-                <em>{p.more}</em>
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
     </>
   );
 }
