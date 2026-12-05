@@ -1,35 +1,51 @@
-import { flatten } from "./textmap";
+import { flatten, getPath } from "./textmap";
 
 export type TextSection = {
   id: string;
+  page: [string, string];
   en: string;
   ro: string;
   keys: string[];
   skip?: string[];
+  note?: [string, string];
   preview: string;
 };
 
-export const textSections: TextSection[] = [
-  { id: "header", en: "Header, menu and buttons", ro: "Antet, meniu și butoane", keys: ["meta", "nav", "ui"], preview: "" },
-  { id: "hero", en: "Hero", ro: "Banner principal", keys: ["hero"], preview: "" },
-  { id: "philosophy", en: "Philosophy", ro: "Filosofia", keys: ["philosophy"], preview: "#philosophy" },
-  { id: "certifications", en: "Certifications section", ro: "Secțiunea certificări", keys: ["cert"], preview: "#certifications" },
-  { id: "wines", en: "Wines: banner and wine pages", ro: "Vinuri: banner și paginile vinurilor", keys: ["winesSection", "wine"], preview: "#wines" },
-  { id: "collection", en: "All wines page", ro: "Pagina toate vinurile", keys: ["collectionPage"], preview: "/wines" },
-  { id: "people", en: "Story and people", ro: "Povestea și oamenii", keys: ["people"], preview: "#people" },
-  { id: "land", en: "Land and terroir", ro: "Pământ și terroir", keys: ["land"], preview: "#land" },
-  { id: "process", en: "Wine process", ro: "Procesul vinului", keys: ["process"], preview: "#process" },
-  { id: "news", en: "News and events", ro: "Noutăți și evenimente", keys: ["news"], skip: ["news.posts"], preview: "/news" },
-  { id: "footer", en: "Footer", ro: "Subsol", keys: ["footer", "company"], preview: "" },
-  { id: "story", en: "Our story page", ro: "Pagina povestea noastră", keys: ["story"], preview: "/our-story" },
-  { id: "certPage", en: "Certifications page", ro: "Pagina certificări", keys: ["certPage"], preview: "/certifications" },
-  { id: "gate", en: "Age check", ro: "Verificarea vârstei", keys: ["gate"], preview: "" },
-  { id: "consent", en: "Cookie banner", ro: "Bannerul cookie", keys: ["consent"], preview: "" },
-  { id: "elabel", en: "E-label", ro: "Eticheta electronică", keys: ["eLabel"], preview: "" },
-  { id: "legal", en: "Legal pages", ro: "Pagini legale", keys: ["legal"], preview: "/privacy-policy" },
+const home: [string, string] = ["Home page", "Pagina principală"];
+const every: [string, string] = ["Every page", "Toate paginile"];
+const pages: [string, string] = ["Other pages", "Alte pagini"];
+const popups: [string, string] = ["Pop-ups", "Ferestre"];
+
+const legalNote: [string, string] = [
+  "Words in curly brackets, such as {legal}, {idno}, {address}, {phone}, {email} or {controller}, are replaced automatically on the website with the company name, IDNO, address, phone and e-mail. Keep them exactly as they are.",
+  "Cuvintele din acolade, de exemplu {legal}, {idno}, {address}, {phone}, {email} sau {controller}, sunt înlocuite automat pe site cu denumirea companiei, IDNO, adresa, telefonul și e-mailul. Păstrați-le exact așa.",
 ];
+
+export const textSections: TextSection[] = [
+  { id: "header", page: every, en: "Header and menu", ro: "Antet și meniu", keys: ["meta", "nav", "ui"], preview: "" },
+  { id: "footer", page: every, en: "Footer and social links", ro: "Subsol și rețele sociale", keys: ["footer", "company"], preview: "" },
+  { id: "hero", page: home, en: "Top banner (video)", ro: "Banner principal (video)", keys: ["hero"], preview: "" },
+  { id: "philosophy", page: home, en: "Philosophy", ro: "Filosofia", keys: ["philosophy"], preview: "#philosophy" },
+  { id: "certifications", page: home, en: "Certifications", ro: "Certificări", keys: ["cert"], preview: "#certified" },
+  { id: "wines", page: home, en: "Wines and wine pages", ro: "Vinuri și paginile vinurilor", keys: ["winesSection", "wine"], preview: "#wines" },
+  { id: "people", page: home, en: "Story and people", ro: "Povestea și oamenii", keys: ["people"], preview: "#people" },
+  { id: "land", page: home, en: "Land", ro: "Pământul", keys: ["land"], preview: "#land" },
+  { id: "process", page: home, en: "OFRANDA in pictures", ro: "OFRANDA în imagini", keys: ["process"], preview: "#process" },
+  { id: "news", page: home, en: "News (home and news pages)", ro: "Noutăți (acasă și paginile de noutăți)", keys: ["news"], skip: ["news.posts"], preview: "/news" },
+  { id: "story", page: pages, en: "Our story page", ro: "Pagina Povestea noastră", keys: ["story"], preview: "/our-story" },
+  { id: "certPage", page: pages, en: "Certifications page", ro: "Pagina Certificări", keys: ["certPage"], preview: "/certifications" },
+  { id: "collection", page: pages, en: "All wines page", ro: "Pagina Toate vinurile", keys: ["collectionPage"], preview: "/wines" },
+  { id: "legal", page: pages, en: "Legal information page", ro: "Pagina Informații legale", keys: ["legal.docs.legal-information", "legal.updated"], note: legalNote, preview: "/legal-information" },
+  { id: "privacy", page: pages, en: "Privacy policy page", ro: "Pagina Politica de confidențialitate", keys: ["legal.docs.privacy-policy"], note: legalNote, preview: "/privacy-policy" },
+  { id: "cookiePolicy", page: pages, en: "Cookie policy page", ro: "Pagina Politica cookie", keys: ["legal.docs.cookie-policy"], note: legalNote, preview: "/cookie-policy" },
+  { id: "elabel", page: pages, en: "E-label pages", ro: "Paginile etichetei electronice", keys: ["eLabel"], preview: "" },
+  { id: "gate", page: popups, en: "Age check", ro: "Verificarea vârstei", keys: ["gate"], preview: "" },
+  { id: "consent", page: popups, en: "Cookie banner", ro: "Bannerul cookie", keys: ["consent"], preview: "" },
+];
+
+export const sectionName = (s: TextSection, i: number) => `${String(i + 1).padStart(2, "0")} · ${s.page[0]} · ${s.en} / ${s.page[1]} · ${s.ro}`;
 
 export const sectionRows = (dict: unknown, section: TextSection) =>
   section.keys.flatMap((key) =>
-    flatten((dict as Record<string, unknown>)[key], key).filter(([path]) => !(section.skip ?? []).some((s) => path === s || path.startsWith(`${s}.`))),
+    flatten(getPath(dict, key), key).filter(([path]) => !(section.skip ?? []).some((s) => path === s || path.startsWith(`${s}.`))),
   );

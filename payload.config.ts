@@ -16,8 +16,10 @@ import { Posts } from "./cms/collections/Posts";
 import { Terms } from "./cms/collections/Terms";
 import { People } from "./cms/collections/People";
 import { NewsCategories } from "./cms/collections/NewsCategories";
+import { ConsentRecords } from "./cms/collections/ConsentRecords";
 import { SiteTexts, ensureTextSections } from "./cms/collections/SiteTexts";
 import { migrations } from "./cms/migrations";
+import { refreshMediaUsage } from "./cms/media-usage";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -28,6 +30,7 @@ export default buildConfig({
     user: Users.slug,
     meta: { titleSuffix: " — Crama Ofranda" },
     importMap: { baseDir: dirname },
+    components: { beforeDashboard: ["/cms/admin/Guide#Guide"] },
   },
   i18n: {
     fallbackLanguage: "en",
@@ -44,9 +47,10 @@ export default buildConfig({
     defaultLocale: "en",
     fallback: true,
   },
-  collections: [SiteTexts, Wines, Terms, Posts, NewsCategories, People, Media, Users],
+  collections: [SiteTexts, People, Media, Wines, Terms, Posts, NewsCategories, ConsentRecords, Users],
   onInit: async (payload) => {
     await ensureTextSections(payload);
+    refreshMediaUsage(payload).catch(() => {});
   },
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || "" },

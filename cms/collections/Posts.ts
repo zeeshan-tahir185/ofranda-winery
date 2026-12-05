@@ -1,12 +1,14 @@
 import type { CollectionConfig } from "payload";
 import { hidden, l, lines, tx } from "../fields";
 import { refreshSite } from "../revalidate";
+import { queueMediaUsage } from "../media-usage";
 
 export const Posts: CollectionConfig = {
   slug: "posts",
   labels: { singular: l("News article", "Articol"), plural: l("News & events", "Noutăți și evenimente") },
   defaultSort: "-date",
   admin: {
+    group: l("News", "Noutăți"),
     useAsTitle: "listTitle",
     defaultColumns: ["listTitle", "tag", "date"],
   },
@@ -18,8 +20,18 @@ export const Posts: CollectionConfig = {
         return { ...data, listTitle: t.en || t.ro || data?.listTitle || "—" };
       },
     ],
-    afterChange: [() => refreshSite()],
-    afterDelete: [() => refreshSite()],
+    afterChange: [
+      ({ req }) => {
+        refreshSite();
+        queueMediaUsage(req.payload);
+      },
+    ],
+    afterDelete: [
+      ({ req }) => {
+        refreshSite();
+        queueMediaUsage(req.payload);
+      },
+    ],
   },
   fields: [
     tx("titleText", l("Title", "Titlu")),

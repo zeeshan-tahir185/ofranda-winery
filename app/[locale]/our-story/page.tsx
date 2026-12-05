@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import Title from "@/components/Title";
-import { Logo } from "@/components/Logo";
 import { alternates, getDict } from "@/lib/i18n";
 import { getPeople, getSiteMedia } from "@/lib/data";
 
@@ -17,29 +16,21 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function OurStory({ params }: Params) {
   const { locale } = await params;
   const t = getDict(locale);
-  const p = t.people;
   const people = await getPeople(locale);
   const media = await getSiteMedia();
-  const [lead, ...more] = t.story.quotes;
+  const [lead, ...more] = t.story.founderQuotes;
   return (
     <>
-      <PageHero locale={locale} eyebrow={p.eyebrow} title={p.title} image={media.storyHero} crumbs={[{ label: t.story.title }]} />
-
-      <section className="sintro paper" data-tone="light">
-        <div className="sintro__inner" data-reveal>
-          <Logo className="sintro__logo" />
-          <p className="sintro__lead">{p.text}</p>
-        </div>
-      </section>
+      <PageHero locale={locale} eyebrow={t.story.heroEyebrow} title={t.story.heroTitle} image={media.storyHero} crumbs={[{ label: t.story.title }]} />
 
       <section className="founder paper" data-tone="light">
         <div className="founder__inner">
           <div className="founder__photo" data-reveal>
-            <Image src={media.founderPhoto} alt={p.owner} fill quality={90} sizes="(max-width: 767px) 92vw, 46vw" />
+            <Image src={media.founderPhoto} alt={t.story.founderName} fill quality={90} sizes="(max-width: 767px) 92vw, 46vw" />
           </div>
           <figure className="founder__text" data-reveal>
-            <p className="eyebrow">{t.story.role}</p>
-            <h2 className="founder__name">{p.owner}</h2>
+            <p className="eyebrow">{t.story.founderRole}</p>
+            <h2 className="founder__name">{t.story.founderName}</h2>
             <blockquote className="founder__quote">
               <p>{lead}</p>
             </blockquote>
@@ -58,13 +49,13 @@ export default async function OurStory({ params }: Params) {
         </div>
         <div className="statement__inner" data-reveal>
           <blockquote className="statement__quote">
-            <p>{p.quote}</p>
+            <p>{t.story.quoteText}</p>
           </blockquote>
           <span className="statement__rule" />
-          <p className="statement__text">{p.text2}</p>
+          <p className="statement__text">{t.story.quoteParagraph}</p>
           <p className="statement__sign">
-            <strong>{p.owner}</strong>
-            <em>{t.story.role}</em>
+            <strong>{t.story.quoteName}</strong>
+            <em>{t.story.quoteRole}</em>
           </p>
         </div>
       </section>
@@ -73,12 +64,12 @@ export default async function OurStory({ params }: Params) {
         <div className="journey__inner">
           <header className="journey__head">
             <p className="eyebrow" data-reveal>
-              {p.storyTitle}
+              {t.story.timelineEyebrow}
             </p>
-            <Title lines={t.story.chronicle} className="title--xl journey__title" />
+            <Title lines={t.story.timelineTitle} className="title--xl journey__title" />
           </header>
           <ol className="journey__list">
-            {p.timeline.map((item, i) => (
+            {t.story.timeline.map((item, i) => (
               <li key={item.year} className="journey__item" data-reveal style={{ transitionDelay: `${(i % 2) * 0.08}s` }}>
                 <span className="journey__year">{item.year}</span>
                 <span className="journey__dot" />
@@ -89,7 +80,7 @@ export default async function OurStory({ params }: Params) {
               <span className="journey__year">…</span>
               <span className="journey__dot" />
               <p className="journey__text">
-                <em>{p.more}</em>
+                <em>{t.story.timelineMore}</em>
               </p>
             </li>
           </ol>
@@ -99,7 +90,7 @@ export default async function OurStory({ params }: Params) {
       {people.length > 0 && (
         <section className="crew paper" data-tone="light">
           <div className="crew__inner">
-            <Title lines={t.story.team} className="title--xl crew__title" />
+            <Title lines={t.story.peopleTitle} className="title--xl crew__title" />
             <ul className={`crew__grid${people.length < 3 ? " crew__grid--few" : ""}`}>
               {people.map((person, i) => (
                 <li key={person.alt + i} className="crew__card" data-reveal style={{ transitionDelay: `${(i % 3) * 0.1}s` }}>

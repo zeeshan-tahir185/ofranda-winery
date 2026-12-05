@@ -407,10 +407,6 @@ const ro: Dict = {
     eyebrow: "Povestea și oamenii noștri",
     title: ["Oamenii", "din spatele OFRANDA"],
     text: "În spatele fiecărui vin OFRANDA se află oameni, experiență și o legătură profundă cu pământul. Un vinificator care și-a dedicat ani întregi artei vinului și oameni ai locului, care cunosc aceste dealuri, ritmurile naturii și fiecare anotimp al viței-de-vie.",
-    text2:
-      "De la îngrijirea viilor până la recoltarea strugurilor, fiecare gest este făcut cu răbdare, atenție și respect pentru ceea ce ne oferă Pământul. Pentru noi, vinul începe cu mult înainte de a ajunge în cramă — începe în vie, în mâinile oamenilor și în grija pentru fiecare detaliu.",
-    quote:
-      "Nu noi facem vinul. Îl însoțim în călătoria sa, de la pământ până în sticlă, încercând să-i păstrăm autenticitatea și sufletul.",
     owner: "Roman Ștefirță",
     role: "Proprietar",
     link: "Descoperă mai mult",
@@ -440,13 +436,43 @@ const ro: Dict = {
     title: "Povestea noastră",
     description:
       "Povestea Cramei Ofranda și a oamenilor din spatele ei, de la primele vițe plantate în 2017 până la primul vin pe piața Moldovei.",
-    chronicle: ["De la primele vițe", "la prima sticlă"],
-    team: ["Oamenii", "din spatele fiecărui vin"],
-    role: "Fondatorul OFRANDA",
-    quotes: [
+    heroEyebrow: "Povestea și oamenii noștri",
+    heroTitle: ["Oamenii", "din spatele OFRANDA"],
+    founderName: "Roman Ștefirță",
+    founderRole: "Fondatorul OFRANDA",
+    founderQuotes: [
       "La OFRANDA lăsăm vinul să fie el însuși. Lucrăm cu levuri indigene, cu timp și cu răbdare, pentru ca fiecare vin să poată exprima adevăratul caracter al terroir-ului nostru.",
       "Via ne învață răbdarea, respectul și echilibrul. Aici, printre vițe, învățăm să ascultăm natura și să lucrăm împreună cu ea.",
     ],
+    quoteText:
+      "Nu noi facem vinul. Îl însoțim în călătoria sa, de la pământ până în sticlă, încercând să-i păstrăm autenticitatea și sufletul.",
+    quoteParagraph:
+      "De la îngrijirea viilor până la recoltarea strugurilor, fiecare gest este făcut cu răbdare, atenție și respect pentru ceea ce ne oferă Pământul. Pentru noi, vinul începe cu mult înainte de a ajunge în cramă — începe în vie, în mâinile oamenilor și în grija pentru fiecare detaliu.",
+    quoteName: "Roman Ștefirță",
+    quoteRole: "Fondatorul OFRANDA",
+    timelineEyebrow: "Povestea",
+    timelineTitle: ["De la primele vițe", "la prima sticlă"],
+    timeline: [
+      {
+        year: "2017",
+        text: "Începutul: curățarea solului și primele plantări.",
+      },
+      { year: "2022", text: "Prima recoltă transformată în vin." },
+      {
+        year: "2023",
+        text: "Începutul procesului de certificare ecologică ECOCERT și prima evaluare biodinamică.",
+      },
+      {
+        year: "2023–2025",
+        text: "Anii de recolte, experiențe, descoperiri și învățare.",
+      },
+      {
+        year: "2026–2027",
+        text: "Primul vin OFRANDA ajunge pe piața Moldovei.",
+      },
+    ],
+    timelineMore: "OFRANDA continuă să uimească...",
+    peopleTitle: ["Oamenii", "din spatele fiecărui vin"],
   },
   land: {
     eyebrow: "Pământ și terroir",

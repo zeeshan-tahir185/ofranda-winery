@@ -410,10 +410,6 @@ const de: Dict = {
     eyebrow: "Geschichte und Menschen",
     title: ["Die Menschen", "hinter OFRANDA"],
     text: "Hinter jedem OFRANDA-Wein stehen Menschen, Erfahrung und eine tiefe Verbundenheit mit der Erde. Ein Winzer, der viele Jahre der Kunst des Weinmachens gewidmet hat, und Menschen aus der Region, die diese Hügel, die Rhythmen der Natur und jede Jahreszeit der Rebe kennen.",
-    text2:
-      "Von der Pflege der Weinberge bis zur Traubenlese wird jeder Handgriff mit Geduld, Sorgfalt und Respekt vor den Gaben der Erde ausgeführt. Für uns beginnt der Wein lange bevor er im Weingut ankommt — er beginnt im Weinberg, in den Händen der Menschen und in der Aufmerksamkeit für jedes Detail.",
-    quote:
-      "Wir machen den Wein nicht. Wir begleiten ihn auf seinem Weg, von der Erde bis in die Flasche, und versuchen, seine Authentizität und Seele zu bewahren.",
     owner: "Roman Ștefirță",
     role: "Eigentümer",
     link: "Mehr entdecken",
@@ -443,13 +439,43 @@ const de: Dict = {
     title: "Unsere Geschichte",
     description:
       "Die Geschichte des Weinguts Ofranda und der Menschen dahinter, von den ersten Reben 2017 bis zum ersten Wein auf dem moldauischen Markt.",
-    chronicle: ["Von den ersten Reben", "zur ersten Flasche"],
-    team: ["Die Menschen", "hinter jedem Wein"],
-    role: "Gründer von OFRANDA",
-    quotes: [
+    heroEyebrow: "Geschichte und Menschen",
+    heroTitle: ["Die Menschen", "hinter OFRANDA"],
+    founderName: "Roman Ștefirță",
+    founderRole: "Gründer von OFRANDA",
+    founderQuotes: [
       "Bei OFRANDA lassen wir den Wein er selbst sein. Wir arbeiten mit einheimischen Hefen, mit Zeit und mit Geduld, damit jeder Wein den wahren Charakter unseres Terroirs ausdrücken kann.",
       "Der Weinberg lehrt Geduld, Respekt und Gleichgewicht. Hier, zwischen den Reben, lernen wir, der Natur zuzuhören und mit ihr zusammenzuarbeiten.",
     ],
+    quoteText:
+      "Wir machen den Wein nicht. Wir begleiten ihn auf seinem Weg, von der Erde bis in die Flasche, und versuchen, seine Authentizität und Seele zu bewahren.",
+    quoteParagraph:
+      "Von der Pflege der Weinberge bis zur Traubenlese wird jeder Handgriff mit Geduld, Sorgfalt und Respekt vor den Gaben der Erde ausgeführt. Für uns beginnt der Wein lange bevor er im Weingut ankommt — er beginnt im Weinberg, in den Händen der Menschen und in der Aufmerksamkeit für jedes Detail.",
+    quoteName: "Roman Ștefirță",
+    quoteRole: "Gründer von OFRANDA",
+    timelineEyebrow: "Die Geschichte",
+    timelineTitle: ["Von den ersten Reben", "zur ersten Flasche"],
+    timeline: [
+      {
+        year: "2017",
+        text: "Der Anfang: die Reinigung des Bodens und die ersten Rebpflanzungen.",
+      },
+      { year: "2022", text: "Die erste Ernte, die zu Wein verarbeitet wurde." },
+      {
+        year: "2023",
+        text: "Beginn des ECOCERT-Zertifizierungsprozesses für biologischen Weinbau und die erste biodynamische Bewertung.",
+      },
+      {
+        year: "2023–2025",
+        text: "Jahre voller Ernten, Erfahrungen, Entdeckungen und Lernen.",
+      },
+      {
+        year: "2026–2027",
+        text: "Der erste OFRANDA-Wein kommt auf den moldauischen Markt.",
+      },
+    ],
+    timelineMore: "OFRANDA überrascht weiterhin...",
+    peopleTitle: ["Die Menschen", "hinter jedem Wein"],
   },
   land: {
     eyebrow: "Land und Terroir",

@@ -1,12 +1,14 @@
 import type { CollectionConfig } from "payload";
 import { l, tx } from "../fields";
 import { refreshSite } from "../revalidate";
+import { queueMediaUsage } from "../media-usage";
 
 export const People: CollectionConfig = {
   slug: "people",
   labels: { singular: l("Person", "Persoană"), plural: l("Our people (story page)", "Oamenii noștri (pagina povestea)") },
   defaultSort: "order",
   admin: {
+    group: l("Website pages", "Paginile site-ului"),
     useAsTitle: "name",
     defaultColumns: ["name", "order"],
     description: l(
@@ -16,8 +18,18 @@ export const People: CollectionConfig = {
   },
   access: { read: () => true },
   hooks: {
-    afterChange: [() => refreshSite()],
-    afterDelete: [() => refreshSite()],
+    afterChange: [
+      ({ req }) => {
+        refreshSite();
+        queueMediaUsage(req.payload);
+      },
+    ],
+    afterDelete: [
+      ({ req }) => {
+        refreshSite();
+        queueMediaUsage(req.payload);
+      },
+    ],
   },
   fields: [
     {

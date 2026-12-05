@@ -400,10 +400,6 @@ const en = {
     eyebrow: "The story and our people",
     title: ["The people", "behind Ofranda"],
     text: "Behind every OFRANDA wine are people, experience and a deep connection to the land. A winemaker who has devoted years to the art of wine, and local people who know these hills, the rhythms of nature and every season of the vine.",
-    text2:
-      "From tending the vineyards to harvesting the grapes, every gesture is carried out with patience, care and respect for what the Earth gives us. For us, wine begins long before it reaches the winery. It begins in the vineyard, in the hands of people and in the care given to every detail.",
-    quote:
-      "We do not make the wine. We accompany it on its journey, from the soil to the bottle, striving to preserve its authenticity and soul.",
     owner: "Roman Ștefirță",
     role: "Owner",
     link: "Discover more",
@@ -433,13 +429,43 @@ const en = {
     title: "Our story",
     description:
       "The story of Ofranda Winery and the people behind it, from the first vines in 2017 to the first wine on the Moldovan market.",
-    chronicle: ["From the first vines", "to the first bottle"],
-    team: ["The people", "behind every wine"],
-    role: "Founder of OFRANDA",
-    quotes: [
+    heroEyebrow: "The story and our people",
+    heroTitle: ["The people", "behind Ofranda"],
+    founderName: "Roman Ștefirță",
+    founderRole: "Founder of OFRANDA",
+    founderQuotes: [
       "At OFRANDA, we let the wine be itself. We work with indigenous yeasts, with time and with patience, so that each wine can express the true character of our terroir.",
       "The vineyard teaches patience, respect and balance. Here, among the vines, we learn to listen to nature and to work together with it.",
     ],
+    quoteText:
+      "We do not make the wine. We accompany it on its journey, from the soil to the bottle, striving to preserve its authenticity and soul.",
+    quoteParagraph:
+      "From tending the vineyards to harvesting the grapes, every gesture is carried out with patience, care and respect for what the Earth gives us. For us, wine begins long before it reaches the winery. It begins in the vineyard, in the hands of people and in the care given to every detail.",
+    quoteName: "Roman Ștefirță",
+    quoteRole: "Founder of OFRANDA",
+    timelineEyebrow: "The story",
+    timelineTitle: ["From the first vines", "to the first bottle"],
+    timeline: [
+      {
+        year: "2017",
+        text: "The beginning: clearing the land and the first vine plantings.",
+      },
+      { year: "2022", text: "The first harvest transformed into wine." },
+      {
+        year: "2023",
+        text: "The beginning of the ECOCERT organic certification process and the first biodynamic assessment.",
+      },
+      {
+        year: "2023–2025",
+        text: "Years of harvests, experiences, discoveries and learning.",
+      },
+      {
+        year: "2026–2027",
+        text: "The first OFRANDA wine reaches the Moldovan market.",
+      },
+    ],
+    timelineMore: "Ofranda continues to amaze.",
+    peopleTitle: ["The people", "behind every wine"],
   },
   land: {
     eyebrow: "Land & terroir",

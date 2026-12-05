@@ -7,6 +7,7 @@ export const NewsCategories: CollectionConfig = {
   labels: { singular: l("News category", "Categorie noutăți"), plural: l("News categories", "Categorii noutăți") },
   defaultSort: "order",
   admin: {
+    group: l("News", "Noutăți"),
     useAsTitle: "listTitle",
     defaultColumns: ["listTitle", "order"],
     description: l(

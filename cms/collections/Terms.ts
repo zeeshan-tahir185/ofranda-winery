@@ -7,6 +7,7 @@ export const Terms: CollectionConfig = {
   labels: { singular: l("Term", "Termen"), plural: l("Dictionary", "Dicționar") },
   defaultSort: "title",
   admin: {
+    group: l("Wines", "Vinuri"),
     useAsTitle: "title",
     defaultColumns: ["ro", "en", "fr", "de", "ru", "group", "missing"],
     listSearchableFields: ["ro", "en", "fr", "de", "ru"],

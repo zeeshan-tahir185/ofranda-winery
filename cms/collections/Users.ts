@@ -5,6 +5,6 @@ export const Users: CollectionConfig = {
   slug: "users",
   labels: { singular: l("User", "Utilizator"), plural: l("Users", "Utilizatori") },
   auth: true,
-  admin: { useAsTitle: "email" },
+  admin: { useAsTitle: "email", group: l("Settings", "Setări") },
   fields: [{ name: "name", type: "text", label: l("Name", "Nume") }],
 };

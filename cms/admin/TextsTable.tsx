@@ -21,7 +21,19 @@ const words = (key: string) =>
         .replace(/[-_]/g, " ")
         .replace(/^./, (c) => c.toUpperCase());
 
-const rowLabel = (path: string) => path.split(".").slice(1).map(words).join(" · ") || words(path);
+const rowLabel = (path: string, keys: string[]) => {
+  const key = keys.find((k) => path === k || path.startsWith(`${k}.`)) ?? path.split(".")[0];
+  const rest = path === key ? key.split(".").slice(-1) : path.slice(key.length + 1).split(".");
+  const out: string[] = [];
+  for (let i = 0; i < rest.length; i++) {
+    const next = rest[i + 1];
+    if ((rest[i] === "sections" || rest[i] === "body") && next !== undefined && /^\d+$/.test(next)) {
+      out.push(`${rest[i] === "sections" ? "Block" : "Paragraph"} ${Number(next) + 1}`);
+      i++;
+    } else out.push(words(rest[i]));
+  }
+  return out.join(" · ") || words(path);
+};
 
 export const TextsTable: JSONFieldClientComponent = ({ path }) => {
   const { value, setValue } = useField<TextContent>({ path });
@@ -61,6 +73,7 @@ export const TextsTable: JSONFieldClientComponent = ({ path }) => {
 
   return (
     <div className="ot">
+      {section.note && <p className="ot__note">{isRo ? section.note[1] : section.note[0]}</p>}
       <div className="ot__bar">
         <span className={`ot__count ${totalMissing ? "is-warn" : "is-ok"}`}>
           {totalMissing
@@ -98,7 +111,7 @@ export const TextsTable: JSONFieldClientComponent = ({ path }) => {
         {visible.map((p) => (
           <div className="ot__row" role="row" key={p}>
             <span className="ot__label" role="rowheader" title={p}>
-              {rowLabel(p)}
+              {rowLabel(p, section.keys)}
             </span>
             {langs.map((lang) => {
               const text = cell(p, lang);

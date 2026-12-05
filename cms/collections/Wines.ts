@@ -1,19 +1,31 @@
 import type { CollectionConfig, Field } from "payload";
 import { hidden, l, lines, measureRows, pairs, specRows, term, tx } from "../fields";
 import { refreshSite } from "../revalidate";
+import { queueMediaUsage } from "../media-usage";
 
 export const Wines: CollectionConfig = {
   slug: "wines",
   labels: { singular: l("Wine", "Vin"), plural: l("Wines", "Vinuri") },
   defaultSort: "order",
   admin: {
+    group: l("Wines", "Vinuri"),
     useAsTitle: "name",
     defaultColumns: ["name", "vintage", "pageLive", "order"],
   },
   access: { read: () => true },
   hooks: {
-    afterChange: [() => refreshSite()],
-    afterDelete: [() => refreshSite()],
+    afterChange: [
+      ({ req }) => {
+        refreshSite();
+        queueMediaUsage(req.payload);
+      },
+    ],
+    afterDelete: [
+      ({ req }) => {
+        refreshSite();
+        queueMediaUsage(req.payload);
+      },
+    ],
   },
   fields: [
     {

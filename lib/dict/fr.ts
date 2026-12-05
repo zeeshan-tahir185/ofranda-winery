@@ -410,10 +410,6 @@ const fr: Dict = {
     eyebrow: "L’histoire et nos équipes",
     title: ["Les personnes", "derrière OFRANDA"],
     text: "Derrière chaque vin OFRANDA se trouvent des hommes, de l’expérience et un lien profond avec la terre. Un vigneron qui a consacré de nombreuses années à l’art du vin, ainsi que des personnes de la région qui connaissent ces collines, les rythmes de la nature et chaque saison de la vigne.",
-    text2:
-      "De l’entretien des vignes jusqu’à la récolte des raisins, chaque geste est accompli avec patience, attention et respect pour ce que la Terre nous offre. Pour nous, le vin commence bien avant son arrivée au domaine — il commence dans les vignes, entre les mains des hommes et dans le soin apporté à chaque détail.",
-    quote:
-      "Nous ne faisons pas le vin. Nous l’accompagnons dans son voyage, de la terre jusqu’à la bouteille, en essayant de préserver son authenticité et son âme.",
     owner: "Roman Ștefirță",
     role: "Propriétaire",
     link: "En savoir plus",
@@ -443,13 +439,43 @@ const fr: Dict = {
     title: "Notre histoire",
     description:
       "L’histoire du Domaine Ofranda et des personnes qui le font vivre, des premières vignes en 2017 au premier vin sur le marché moldave.",
-    chronicle: ["Des premières vignes", "à la première bouteille"],
-    team: ["Les personnes", "derrière chaque vin"],
-    role: "Fondateur d’OFRANDA",
-    quotes: [
+    heroEyebrow: "L’histoire et nos équipes",
+    heroTitle: ["Les personnes", "derrière OFRANDA"],
+    founderName: "Roman Ștefirță",
+    founderRole: "Fondateur d’OFRANDA",
+    founderQuotes: [
       "Chez OFRANDA, nous laissons le vin être lui-même. Nous travaillons avec des levures indigènes, avec le temps et avec patience, pour que chaque vin puisse exprimer le vrai caractère de notre terroir.",
       "La vigne enseigne la patience, le respect et l’équilibre. Ici, parmi les vignes, nous apprenons à écouter la nature et à travailler avec elle.",
     ],
+    quoteText:
+      "Nous ne faisons pas le vin. Nous l’accompagnons dans son voyage, de la terre jusqu’à la bouteille, en essayant de préserver son authenticité et son âme.",
+    quoteParagraph:
+      "De l’entretien des vignes jusqu’à la récolte des raisins, chaque geste est accompli avec patience, attention et respect pour ce que la Terre nous offre. Pour nous, le vin commence bien avant son arrivée au domaine — il commence dans les vignes, entre les mains des hommes et dans le soin apporté à chaque détail.",
+    quoteName: "Roman Ștefirță",
+    quoteRole: "Fondateur d’OFRANDA",
+    timelineEyebrow: "L’histoire",
+    timelineTitle: ["Des premières vignes", "à la première bouteille"],
+    timeline: [
+      {
+        year: "2017",
+        text: "Le début : le nettoyage des terres et les premières plantations de vignes.",
+      },
+      { year: "2022", text: "La première récolte transformée en vin." },
+      {
+        year: "2023",
+        text: "Le début du processus de certification biologique ECOCERT et la première évaluation en biodynamie.",
+      },
+      {
+        year: "2023–2025",
+        text: "Des années de récoltes, d’expériences, de découvertes et d’apprentissage.",
+      },
+      {
+        year: "2026–2027",
+        text: "Le premier vin OFRANDA arrive sur le marché moldave.",
+      },
+    ],
+    timelineMore: "OFRANDA continue de surprendre...",
+    peopleTitle: ["Les personnes", "derrière chaque vin"],
   },
   land: {
     eyebrow: "Terre et terroir",

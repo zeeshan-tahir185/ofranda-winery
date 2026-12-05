@@ -8,6 +8,15 @@
   margin: 8px 0 32px;
 }
 
+.ot__note {
+  margin: 0 0 8px;
+  padding: 10px 14px;
+  border-left: 3px solid #b08d5e;
+  background: var(--theme-elevation-50);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .ot__bar {
   position: sticky;
   top: var(--doc-controls-height, 0px);
