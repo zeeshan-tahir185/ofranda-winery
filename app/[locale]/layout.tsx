@@ -71,6 +71,7 @@ export default async function RootLayout({
     <html lang={locale} className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: gateScript }} />
+        <script src="https://analytics.ahrefs.com/analytics.js" data-key="3AC+XYuXkLGLZXIc8hFEUA" async />
       </head>
       <body>
         <Motion />
