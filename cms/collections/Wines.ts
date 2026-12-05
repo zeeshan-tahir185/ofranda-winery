@@ -174,6 +174,14 @@ export const Wines: CollectionConfig = {
           ],
         },
         {
+          label: l("SEO (Google)", "SEO (Google)"),
+          description: l(
+            "What Google shows for this wine page. Title: up to 60 characters. Description: 120–160 characters. Leave empty to use the wine name and a shortened intro text.",
+            "Ce afișează Google pentru pagina acestui vin. Titlu: până la 60 de caractere. Descriere: 120–160 de caractere. Lăsați gol pentru a folosi numele vinului și textul introductiv scurtat.",
+          ),
+          fields: [tx("seoTitle", l("Google title", "Titlu Google")), tx("seoDescription", l("Google description", "Descriere Google"), true)],
+        },
+        {
           label: l("E-label", "Etichetă electronică"),
           description: l(
             "EU e-labels for the QR codes on the bottles. Add one e-label per lot: each has its own barcode and its own link, ofranda.com/<language>/e-label/<link name>/<lot>, for example /ro/e-label/cabernet-sauvignon/l003. Volume, bottles and alcohol come from the bottle format with the same lot, the nutrition table from the Wine page tab. The short link ofranda.com/<language>/e-label/<link name> opens E-label 1.",

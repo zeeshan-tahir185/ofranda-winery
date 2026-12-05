@@ -39,6 +39,7 @@ export const textSections: TextSection[] = [
   { id: "privacy", page: pages, en: "Privacy policy page", ro: "Pagina Politica de confidențialitate", keys: ["legal.docs.privacy-policy"], note: legalNote, preview: "/privacy-policy" },
   { id: "cookiePolicy", page: pages, en: "Cookie policy page", ro: "Pagina Politica cookie", keys: ["legal.docs.cookie-policy"], note: legalNote, preview: "/cookie-policy" },
   { id: "elabel", page: pages, en: "E-label pages", ro: "Paginile etichetei electronice", keys: ["eLabel"], preview: "" },
+  { id: "notFound", page: pages, en: "Page not found (404)", ro: "Pagina negăsită (404)", keys: ["notFound"], preview: "" },
   { id: "gate", page: popups, en: "Age check", ro: "Verificarea vârstei", keys: ["gate"], preview: "" },
   { id: "consent", page: popups, en: "Cookie banner", ro: "Bannerul cookie", keys: ["consent"], preview: "" },
 ];

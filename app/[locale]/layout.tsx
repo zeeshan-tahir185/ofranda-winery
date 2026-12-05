@@ -9,6 +9,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
 import Analytics from "@/components/Analytics";
+import { NotFoundText } from "@/components/NotFoundText";
 import "../globals.css";
 
 const serif = Cormorant_Garamond({
@@ -29,7 +30,7 @@ const sans = Jost({
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = getDict(locale);
-  const brand = t.meta.title.split(" — ")[0];
+  const brand = t.meta.title.split(/ [—|] /)[0];
   return {
     metadataBase: new URL(site.url),
     title: { default: t.meta.title, template: `%s — ${brand}` },
@@ -65,7 +66,7 @@ export default async function RootLayout({
   const { locale } = await params;
   if (!locales.includes(locale as Locale)) notFound();
   const t = getDict(locale);
-  const headerText = { nav: t.nav, language: t.ui.language, primary: t.ui.primary, secondary: t.ui.secondary, homeLabel: t.ui.homeLabel, menu: t.ui.menu };
+  const headerText = { nav: t.nav, language: t.ui.language, primary: t.ui.primary, secondary: t.ui.secondary, homeLabel: t.ui.homeLabel, menu: t.ui.menu, phone: t.company.phone, email: t.company.email };
 
   return (
     <html lang={locale} className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
@@ -77,7 +78,9 @@ export default async function RootLayout({
         <Motion />
         <AgeGate locale={locale} t={t.gate} langLabel={t.ui.language} />
         <Header locale={locale} t={headerText} />
-        <main>{children}</main>
+        <main>
+          <NotFoundText value={{ locale, ...t.notFound }}>{children}</NotFoundText>
+        </main>
         <Footer locale={locale} />
         <CookieConsent t={t.consent} />
         <Analytics />

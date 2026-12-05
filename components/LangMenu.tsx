@@ -38,7 +38,7 @@ export default function LangMenu({ locale, label, className = "", up = false }: 
 
   return (
     <div ref={root} className={`lang ${up || flip ? "lang--up" : ""} ${open ? "is-open" : ""} ${className}`}>
-      <button type="button" className="lang__btn" aria-label={label} aria-haspopup="true" aria-expanded={open} onClick={toggle}>
+      <button type="button" className="lang__btn" aria-label={`${label}: ${locale.toUpperCase()}`} aria-haspopup="true" aria-expanded={open} onClick={toggle}>
         <svg className="lang__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
           <path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3Z" />

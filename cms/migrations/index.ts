@@ -10,6 +10,9 @@ import * as migration_20261202_175458_people_show_name from './20261202_175458_p
 import * as migration_20261203_021931_social_links from './20261203_021931_social_links';
 import * as migration_20261204_090000_separate_section_photos from './20261204_090000_separate_section_photos';
 import * as migration_20261205_021829_admin_structure_consent from './20261205_021829_admin_structure_consent';
+import * as migration_20261205_075541_wine_seo from './20261205_075541_wine_seo';
+import * as migration_20261205_140000_not_found_section from './20261205_140000_not_found_section';
+import * as migration_20261205_150000_certificates from './20261205_150000_certificates';
 
 export const migrations = [
   {
@@ -70,6 +73,21 @@ export const migrations = [
   {
     up: migration_20261205_021829_admin_structure_consent.up,
     down: migration_20261205_021829_admin_structure_consent.down,
-    name: '20261205_021829_admin_structure_consent'
+    name: '20261205_021829_admin_structure_consent',
+  },
+  {
+    up: migration_20261205_075541_wine_seo.up,
+    down: migration_20261205_075541_wine_seo.down,
+    name: '20261205_075541_wine_seo',
+  },
+  {
+    up: migration_20261205_140000_not_found_section.up,
+    down: migration_20261205_140000_not_found_section.down,
+    name: '20261205_140000_not_found_section',
+  },
+  {
+    up: migration_20261205_150000_certificates.up,
+    down: migration_20261205_150000_certificates.down,
+    name: '20261205_150000_certificates',
   },
 ];

@@ -2,17 +2,16 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import { BiodyvinMark, EcocertMark, EuLeaf } from "@/components/Logo";
 import { ArrowIcon } from "@/components/Icons";
-import { alternates, getDict } from "@/lib/i18n";
-import { certDocs, certificates } from "@/lib/content";
-import { getSiteMedia } from "@/lib/data";
+import { alternates, getDict, intlLocale } from "@/lib/i18n";
+import { getCertificates, getSiteMedia } from "@/lib/data";
 
 type Params = { params: Promise<{ locale: string }> };
 
 const formatDate = (locale: string, iso: string) =>
-  new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  !/^\d{4}-\d{2}-\d{2}$/.test(iso) ? "" : new Intl.DateTimeFormat(intlLocale(locale), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 
 const formatHa = (locale: string, ha: number) =>
-  `${new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(ha)} ${locale === "ru" ? "га" : "ha"}`;
+  `${new Intl.NumberFormat(intlLocale(locale), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(ha)} ${locale === "ru" ? "га" : "ha"}`;
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
@@ -25,6 +24,7 @@ export default async function CertificationsPage({ params }: Params) {
   const t = getDict(locale);
   const c = t.certPage;
   const media = await getSiteMedia();
+  const { docs: certDocs } = await getCertificates();
   const a = c.archive;
   const groups = (["bdv", "eco"] as const).map((type) => ({ type, docs: certDocs.filter((d) => d.type === type).sort((x, y) => Number(y.year) - Number(x.year)) }));
   return (
@@ -42,13 +42,13 @@ export default async function CertificationsPage({ params }: Params) {
                   ) : (
                     <>
                       <EcocertMark className="eco-mark" />
-                      <EuLeaf className="eu-mark" code={certificates.ecocert.code} />
+                      <EuLeaf className="eu-mark" code={t.company.ecocertCode} />
                     </>
                   )}
                 </div>
                 <div>
                   <p className="cert-row__kicker">{g.type === "bdv" ? t.cert.bdvKicker : `${t.cert.organic} · ${t.cert.since}`}</p>
-                  {g.type !== "bdv" && <h2 className="cert-row__title">{certificates.ecocert.code}</h2>}
+                  {g.type !== "bdv" && <h2 className="cert-row__title">{t.company.ecocertCode}</h2>}
                   <p className="body">{g.type === "bdv" ? c.biodyvin : c.ecocert}</p>
                 </div>
               </header>
@@ -66,8 +66,10 @@ export default async function CertificationsPage({ params }: Params) {
                       <h3 className="cdoc__title">{d.type === "bdv" ? a.stages[d.stage - 1] : a.ecoTitle}</h3>
                       <p className="cdoc__meta">
                         {d.type === "bdv"
-                          ? `${formatHa(locale, d.hectares)} · ${a.issued} ${formatDate(locale, d.issued)}`
-                          : `${a.valid} ${formatDate(locale, d.from)} – ${formatDate(locale, d.to)}`}
+                          ? [d.hectares ? formatHa(locale, d.hectares) : "", d.issued ? `${a.issued} ${formatDate(locale, d.issued)}` : ""].filter(Boolean).join(" · ")
+                          : d.from && d.to
+                            ? `${a.valid} ${formatDate(locale, d.from)} – ${formatDate(locale, d.to)}`
+                            : ""}
                       </p>
                     </div>
                     <a className="cert-row__link cdoc__pdf" href={d.file} target="_blank" rel="noreferrer">

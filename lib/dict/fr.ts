@@ -2,9 +2,11 @@ import type { Dict } from "./en";
 
 const fr: Dict = {
   meta: {
-    title: "Domaine Ofranda — Un don de la terre",
+    title: "Domaine OFRANDA | Vins Biologiques Certifiés ECOCERT",
     description:
-      "Vins artisanaux certifiés biologiques par ECOCERT MD-BIO-154, de Stăuceni en République de Moldavie, en troisième année de conversion à la biodynamie BIODYVIN.",
+      "Le Domaine OFRANDA, situé à Stăuceni, en République de MOLDOVA, produit des vins artisanaux certifiés biologiques par ECOCERT. Vinification sans additifs, respect du terroir. Et troisième année de conversion biodynamique BIODYVIN.",
+    keywords:
+      "Domaine OFRANDA, vin biologique Moldavie, vins biologiques moldaves, vins artisanaux, domaine viticole Stăuceni, vins premium de Moldavie, ECOCERT MD-BIO-154, BIODYVIN, troisième année de conversion biodynamique, vinification naturelle, vin sans additifs, vins de la République de MOLDOVA",
   },
   nav: {
     philosophy: "Philosophie",
@@ -35,6 +37,7 @@ const fr: Dict = {
     lastUpdated: "Dernière mise à jour",
     breadcrumb: "Fil d’Ariane",
     pages: "Pages",
+    page: "Page",
   },
   gate: {
     title: [
@@ -85,6 +88,12 @@ const fr: Dict = {
       "Vins artisanaux certifiés biologiques par ECOCERT MD-BIO-154 de la République de Moldavie.",
     about:
       "Le Domaine Ofranda est un domaine viticole artisanal de la République de Moldavie, dédié à la production de vins de grande qualité. Situé à Stăuceni, à seulement 11 km du centre de Chișinău, le domaine associe un profond respect de la nature, la viticulture biologique et une approche attentive de la vinification.",
+    brandName: "CRAMA OFRANDA®",
+    companyName: "GT STEFIRTA ROMAN",
+    IDNO: "IDNO: 1024600038923",
+    phone: "+373 69 106 777",
+    email: "ofranda@ofranda.com",
+    ecocertCode: "MD-BIO-154",
     address: [
       "République de Moldavie, MD-4839",
       "46, rue Dumbrăvii, Stăuceni, municipalité de Chișinău",
@@ -625,6 +634,11 @@ const fr: Dict = {
         ],
       },
     },
+  },
+  notFound: {
+    title: ["Page", "introuvable"],
+    body: "La page que vous cherchez n’existe pas ou a été déplacée.",
+    back: "Retour à l’accueil",
   },
 };
 

@@ -1,4 +1,4 @@
-import { company, contact } from "@/lib/content";
+import { telHref } from "@/lib/content";
 import { getSocialLinks } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
 import LangMenu from "./LangMenu";
@@ -21,9 +21,11 @@ export default async function Footer({ locale }: { locale: string }) {
           <p>{t.company.about}</p>
           <div className="footer__legal-block">
             <p>
-              <strong>{company.legal}</strong>
+              <strong>{t.company.brandName}</strong>
               <br />
-              {company.idno}
+              {t.company.companyName}
+              <br />
+              {t.company.IDNO}
             </p>
             <p>
               {t.company.address.map((line) => (
@@ -34,13 +36,13 @@ export default async function Footer({ locale }: { locale: string }) {
               ))}
             </p>
           </div>
-          <a href={`tel:${contact.phoneHref}`}>
+          <a href={telHref(t.company.phone)}>
             <PhoneIcon className="ico" />
-            {f.phone}: {contact.phone}
+            {f.phone}: {t.company.phone}
           </a>
-          <a href={`mailto:${contact.email}`}>
+          <a href={`mailto:${t.company.email}`}>
             <MailIcon className="ico" />
-            {contact.email}
+            {t.company.email}
           </a>
         </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { contact, nav, type NavKey } from "@/lib/content";
+import { nav, telHref, type NavKey } from "@/lib/content";
 import { MailIcon, PhoneIcon } from "./Icons";
 import LangMenu from "./LangMenu";
 import { Logo } from "./Logo";
@@ -12,6 +12,8 @@ export type HeaderText = {
   secondary: string;
   homeLabel: string;
   menu: string;
+  phone: string;
+  email: string;
 };
 
 export default function Header({ locale, t }: { locale: string; t: HeaderText }) {
@@ -23,13 +25,13 @@ export default function Header({ locale, t }: { locale: string; t: HeaderText })
     <header className="header">
       <div className="header__utility">
         <div className="header__contacts">
-          <a href={`mailto:${contact.email}`}>
+          <a href={`mailto:${t.email}`}>
             <MailIcon className="ico" />
-            {contact.email}
+            {t.email}
           </a>
-          <a href={`tel:${contact.phoneHref}`}>
+          <a href={telHref(t.phone)}>
             <PhoneIcon className="ico" />
-            {contact.phone}
+            {t.phone}
           </a>
         </div>
         <LangMenu locale={locale} label={t.language} />
@@ -69,8 +71,8 @@ export default function Header({ locale, t }: { locale: string; t: HeaderText })
           ))}
         </nav>
         <div className="menu__foot">
-          <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a>
+          <a href={`mailto:${t.email}`}>{t.email}</a>
+          <a href={telHref(t.phone)}>{t.phone}</a>
           <LangMenu locale={locale} label={t.language} />
         </div>
       </div>

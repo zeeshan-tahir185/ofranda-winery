@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { landMedia, lotKey, news, peoplePhotos, processPhotos, social, wines, type NewsCategory, type Wine, type WineFormat } from "./content";
+import { certDocs, certificates, landMedia, lotKey, news, peoplePhotos, processPhotos, social, wines, type CertDoc, type NewsCategory, type Wine, type WineFormat } from "./content";
 import { getDict, isLocale } from "./i18n";
 import { cms, useCms } from "./cms";
 
@@ -33,7 +33,7 @@ export type WineLabel = {
   extra: string;
 };
 
-export type WineView = Wine & { summary?: string; notes: string[]; page?: WinePage; labels: WineLabel[] };
+export type WineView = Wine & { summary?: string; notes: string[]; page?: WinePage; labels: WineLabel[]; seo?: { title: string; description: string } };
 
 export type PostView = { slug: string; category: string; categoryLabel: string; iso: string; image: string; gallery: string[]; title: string; text: string; body: string[] };
 
@@ -159,6 +159,8 @@ type CmsWine = {
   eIngredients?: Tx;
   eAllergens?: Tx;
   eExtra?: Tx;
+  seoTitle?: Tx;
+  seoDescription?: Tx;
 };
 
 const fromCms = (w: CmsWine, lang: Lang): WineView => {
@@ -183,6 +185,7 @@ const fromCms = (w: CmsWine, lang: Lang): WineView => {
     body: w.body ? Number(w.body) : undefined,
     soon: !live,
     summary: summary || undefined,
+    seo: { title: txt(w.seoTitle, lang), description: txt(w.seoDescription, lang) },
     notes: pick(termList(w.noteTerms, lang), toLines(w.notes)),
     page: live
       ? {
@@ -315,8 +318,8 @@ export const getSiteMedia = cache(async (): Promise<SiteMedia> => {
     }
   }
   return {
-    heroVideo: found.heroVideo ?? "/media/hero.mp4",
-    heroMobileVideo: found.heroMobileVideo ?? found.heroVideo ?? "/media/hero-mobile.mp4",
+    heroVideo: useCms ? (found.heroVideo ?? found.heroMobileVideo ?? "") : "/media/hero.mp4",
+    heroMobileVideo: useCms ? (found.heroMobileVideo ?? found.heroVideo ?? "") : "/media/hero-mobile.mp4",
     heroPhoto: found.heroPhoto ?? "/media/hero-poster.jpg",
     philosophyPhoto: found.philosophyPhoto ?? "/media/philo-reeds.jpg",
     landVideo: found.landVideo ?? landMedia.video,
@@ -368,3 +371,25 @@ export const getNewsCategories = cache(async (locale: string): Promise<{ key: st
 export const newsPageSize = 10;
 
 export const newsPages = (posts: PostView[]) => 1 + Math.ceil(Math.max(posts.length - 1, 0) / newsPageSize);
+
+type CmsCertificate = { type: "eco" | "bdv"; year: string; number: string; url?: string | null; link?: string | null; validFrom?: string | null; validTo?: string | null; stage?: string | null; hectares?: number | null; issued?: string | null };
+
+const day = (d?: string | null) => (d ? String(d).slice(0, 10) : "");
+
+export const getCertificates = cache(async (): Promise<{ docs: CertDoc[]; ecocertLink: string; biodyvinPdf: string }> => {
+  if (!useCms) return { docs: certDocs, ecocertLink: certificates.ecocert.link, biodyvinPdf: certificates.biodyvin.pdf };
+  const payload = await cms();
+  const res = await payload.find({ collection: "certificates", depth: 0, limit: 200, pagination: false });
+  const rows = (res.docs as unknown as CmsCertificate[])
+    .filter((c) => c.url)
+    .sort((x, y) => (parseInt(y.year) || 0) - (parseInt(x.year) || 0));
+  const file = (c: CmsCertificate) => String(c.url).replace(/^https?:\/\/[^/]+(?=\/api\/)/, "");
+  const docs: CertDoc[] = rows.map((c) =>
+    c.type === "bdv"
+      ? { year: c.year, type: "bdv", stage: (Number(c.stage) || 1) as 1 | 2 | 3, hectares: Number(c.hectares) || 0, number: c.number, issued: day(c.issued), file: file(c) }
+      : { year: c.year, type: "eco", number: c.number, from: day(c.validFrom), to: day(c.validTo), file: file(c) },
+  );
+  const eco = rows.find((c) => c.type === "eco" && /^https?:\/\//.test(String(c.link ?? "").trim()));
+  const bdv = rows.find((c) => c.type === "bdv");
+  return { docs, ecocertLink: eco ? String(eco.link).trim() : "", biodyvinPdf: bdv ? file(bdv) : "" };
+});

@@ -2,9 +2,11 @@ import type { Dict } from "./en";
 
 const de: Dict = {
   meta: {
-    title: "Weingut Ofranda — Ein Geschenk der Erde",
+    title: "Weingut OFRANDA | ECOCERT-zertifizierte Bioweine",
     description:
-      "Handwerklich hergestellte Weine aus Stăuceni, Republik Moldau, ökologisch zertifiziert durch ECOCERT MD-BIO-154, im dritten Jahr der Umstellung auf BIODYVIN-Biodynamik.",
+      "Das Weingut OFRANDA in Stăuceni, Republik MOLDOVA, produziert handwerklich hergestellte, von ECOCERT ökologisch zertifizierte Weine. Weinbereitung ohne Zusatzstoffe, Respekt vor dem Terroir. Drittes Jahr der biodynamischen Umstellung nach BIODYVIN.",
+    keywords:
+      "Weingut OFRANDA, Bio-Wein Moldau, moldauische Bioweine, handwerklich hergestellte Weine, Weingut Stăuceni, Premiumweine aus Moldau, ECOCERT MD-BIO-154, BIODYVIN, drittes Jahr der biodynamischen Umstellung, natürliche Weinbereitung, Wein ohne Zusatzstoffe, Weine aus der Republik MOLDOVA",
   },
   nav: {
     philosophy: "Philosophie",
@@ -35,6 +37,7 @@ const de: Dict = {
     lastUpdated: "Zuletzt aktualisiert",
     breadcrumb: "Brotkrumen-Navigation",
     pages: "Seiten",
+    page: "Seite",
   },
   gate: {
     title: [
@@ -85,6 +88,12 @@ const de: Dict = {
       "Handwerklich hergestellte Weine aus der Republik Moldau, ökologisch zertifiziert durch ECOCERT MD-BIO-154.",
     about:
       "Weingut OFRANDA ist ein Boutique-Weingut in der Republik Moldau, das sich der Herstellung hochwertiger handwerklicher Weine widmet. Das Weingut liegt in Stăuceni, nur 11 km vom Zentrum Chișinăus entfernt, und verbindet einen tiefen Respekt vor der Natur, ökologischen Weinbau und einen sorgfältigen Ansatz bei der Weinbereitung.",
+    brandName: "CRAMA OFRANDA®",
+    companyName: "GT STEFIRTA ROMAN",
+    IDNO: "IDNO: 1024600038923",
+    phone: "+373 69 106 777",
+    email: "ofranda@ofranda.com",
+    ecocertCode: "MD-BIO-154",
     address: [
       "Republik Moldau, MD-4839",
       "Dumbrăvii-Straße 46, Stăuceni, Gemeinde Chișinău",
@@ -139,7 +148,7 @@ const de: Dict = {
   certPage: {
     title: "Unsere Zertifizierungen",
     description:
-      "Seit dem 5. Dezember 2024 ökologisch zertifiziert durch ECOCERT unter der Nummer MD-BIO-154 und im dritten Jahr der Umstellung auf die biodynamische BIODYVIN-Zertifizierung.",
+      "Seit dem 5. Dezember 2024 ECOCERT-zertifiziert (MD-BIO-154) und im dritten Jahr der Umstellung auf die biodynamische BIODYVIN-Zertifizierung.",
     ecocert:
       "Seit dem 5. Dezember 2024 sind wir von ECOCERT unter der Zertifizierungsnummer MD-BIO-154 ökologisch zertifiziert – eine Anerkennung unseres Engagements für einen ökologischen und authentischen Weinbau.",
     biodyvin:
@@ -623,6 +632,11 @@ const de: Dict = {
         ],
       },
     },
+  },
+  notFound: {
+    title: ["Seite nicht", "gefunden"],
+    body: "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    back: "Zurück zur Startseite",
   },
 };
 

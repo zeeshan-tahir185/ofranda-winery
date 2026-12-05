@@ -8,10 +8,11 @@ import BottleTilt from "@/components/BottleTilt";
 import Dossier, { type DossierTab } from "@/components/Dossier";
 import TechIcon, { WarningIcon } from "@/components/TechIcon";
 import { alternates, formatAlcohol, formatLitres, formatNumber, getDict } from "@/lib/i18n";
-import { alcoholOf, certificates, locales, mainAlcohol, site } from "@/lib/content";
+import { alcoholOf, locales, mainAlcohol, site } from "@/lib/content";
 import { CertBadges, Logo } from "@/components/Logo";
 import { ArrowIcon } from "@/components/Icons";
 import { getWine, getWines } from "@/lib/data";
+import { shorten } from "@/lib/seo";
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
@@ -30,12 +31,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const wine = await getWine(locale, slug);
   const page = wine?.page;
   if (!wine || !page) return {};
-  const title = `${wine.name} ${wine.vintage}`;
+  const title = wine.seo?.title || `${wine.name} ${wine.vintage}`;
+  const description = wine.seo?.description || shorten(page.summary);
   return {
     title,
-    description: page.summary,
+    description,
     alternates: alternates(locale, `/wines/${slug}`),
-    openGraph: { title, description: page.summary, images: [wine.image] },
+    openGraph: { title, description, images: [wine.image] },
   };
 }
 
@@ -91,6 +93,9 @@ export default async function WinePage({ params }: Params) {
           description: page.summary,
           image: wine.image.startsWith("http") ? wine.image : `${site.url}${wine.image}`,
           brand: { "@type": "Brand", name: site.name },
+          manufacturer: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name },
+          url: `${site.url}/${locale}/wines/${wine.slug}`,
+          sku: `${wine.slug}-${wine.vintage}`,
           category: "Wine",
           additionalProperty: [...facts.map((f) => [f.label, f.value]), ...page.vinification]
             .filter(([, v]) => v)
@@ -200,7 +205,7 @@ export default async function WinePage({ params }: Params) {
             ))}
             {(wine.organic || wine.biodynamic) && (
               <li className="vp__leaf">
-                <CertBadges biodynamic={wine.biodynamic} code={wine.organic ? certificates.ecocert.code : undefined} />
+                <CertBadges biodynamic={wine.biodynamic} code={wine.organic ? d.company.ecocertCode : undefined} />
               </li>
             )}
           </ul>
@@ -380,7 +385,7 @@ export default async function WinePage({ params }: Params) {
             <p>{t.warnings.join(" ")}</p>
             <p className="vp-print__addict">{t.addiction}</p>
           </div>
-          {(wine.organic || wine.biodynamic) && <CertBadges biodynamic={wine.biodynamic} code={wine.organic ? certificates.ecocert.code : undefined} />}
+          {(wine.organic || wine.biodynamic) && <CertBadges biodynamic={wine.biodynamic} code={wine.organic ? d.company.ecocertCode : undefined} />}
         </footer>
       </section>
 

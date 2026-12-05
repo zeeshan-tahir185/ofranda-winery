@@ -1,4 +1,3 @@
-import { company, contact } from "./content";
 import { getDict } from "./i18n";
 
 export const legalSlugs = ["privacy-policy", "cookie-policy", "legal-information"] as const;
@@ -16,11 +15,11 @@ export const getLegal = (locale: string, slug: LegalSlug): LegalDoc => {
   const doc = t.legal.docs[slug];
   const address = t.company.address.join(", ");
   const values: Record<string, string> = {
-    controller: `${company.legal}, ${company.idno}, ${address}. Email: ${contact.email}, ${t.footer.phone}: ${contact.phone}.`,
-    legal: company.legal,
-    idno: company.idno,
-    email: contact.email,
-    phone: contact.phone,
+    controller: `${t.company.companyName}, ${t.company.IDNO}, ${address}. Email: ${t.company.email}, ${t.footer.phone}: ${t.company.phone}.`,
+    legal: t.company.companyName,
+    idno: t.company.IDNO,
+    email: t.company.email,
+    phone: t.company.phone,
   };
   return {
     title: doc.title,

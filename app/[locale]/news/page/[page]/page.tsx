@@ -18,8 +18,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, page } = await params;
-  const n = getDict(locale).news;
-  return { title: `${n.pageTitle} · ${page}`, description: n.description, alternates: alternates(locale, `/news/page/${page}`) };
+  const t = getDict(locale);
+  const n = t.news;
+  return { title: `${n.pageTitle} · ${t.ui.page} ${page}`, description: `${n.description} ${t.ui.page} ${page}.`, alternates: alternates(locale, `/news/page/${page}`) };
 }
 
 export default async function NewsArchive({ params }: Params) {

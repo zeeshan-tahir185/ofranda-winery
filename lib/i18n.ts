@@ -13,6 +13,8 @@ export type { Dict };
 
 export const isLocale = (value: string): value is Locale => (locales as readonly string[]).includes(value);
 
+export const intlLocale = (value: string): Locale => (isLocale(value) ? value : "en");
+
 if (!textStore()) await loadTexts();
 
 const merged = new Map<Locale, { version: number; dict: Dict }>();
@@ -34,15 +36,15 @@ export const alternates = (locale: string, path = "") => ({
 });
 
 export const formatNumber = (locale: string, value: number) =>
-  new Intl.NumberFormat(locale)
+  new Intl.NumberFormat(intlLocale(locale))
     .formatToParts(value)
     .map((p) => (p.type === "group" ? " " : p.value))
     .join("");
 
-export const formatLitres = (locale: string, litres: number) => `${new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 2 }).format(litres)} ${locale === "ru" ? "л" : "L"}`;
+export const formatLitres = (locale: string, litres: number) => `${new Intl.NumberFormat(intlLocale(locale), { minimumFractionDigits: 1, maximumFractionDigits: 2 }).format(litres)} ${locale === "ru" ? "л" : "L"}`;
 
 export const formatAlcohol = (locale: string, alcohol: number) =>
-  `${new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }).format(alcohol / 100)} ${locale === "ru" ? "об." : "vol."}`;
+  `${new Intl.NumberFormat(intlLocale(locale), { style: "percent", maximumFractionDigits: 1 }).format(alcohol / 100)} ${locale === "ru" ? "об." : "vol."}`;
 
 export const formatDate = (locale: string, iso: string) =>
-  new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
+  new Intl.DateTimeFormat(intlLocale(locale), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));

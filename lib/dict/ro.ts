@@ -2,9 +2,11 @@ import type { Dict } from "./en";
 
 const ro: Dict = {
   meta: {
-    title: "Crama Ofranda — Un dar din pământ",
+    title: "Crama OFRANDA | Vinuri Ecologice Certificate ECOCERT",
     description:
-      "Vinuri artizanale certificate ecologic ECOCERT MD-BIO-154 din Stăuceni, Republica Moldova, în al treilea an de conversie către biodinamica BIODYVIN.",
+      "Crama OFRANDA din Stăuceni, Republica Moldova, produce vinuri artizanale certificate ecologic ECOCERT. Vinificație fără adaosuri, respect pentru terroir. Conversie biodinamică BIODYVIN, anul III.",
+    keywords:
+      "Crama Ofranda, vinuri ecologice Moldova, vinuri BIO Moldova, vinuri artizanale, vinărie Stăuceni, vinuri premium Moldova, ECOCERT MD-BIO-154, BIODYVIN, vinuri biodinamice conversie anul 3, vinificație naturală, vin fără adaosuri, vinuri din Republica Moldova",
   },
   nav: {
     philosophy: "Filosofie",
@@ -35,6 +37,7 @@ const ro: Dict = {
     lastUpdated: "Ultima actualizare",
     breadcrumb: "Navigare",
     pages: "Pagini",
+    page: "Pagina",
   },
   gate: {
     title: ["Ai vârsta legală pentru consumul de alcool", "în țara ta?"],
@@ -82,6 +85,12 @@ const ro: Dict = {
       "Vinuri artizanale certificate ecologic ECOCERT MD-BIO-154 din Republica Moldova.",
     about:
       "Crama Ofranda este o vinărie de autor din Republica Moldova, dedicată producerii vinurilor artizanale de calitate superioară. Situată în Stăuceni, la doar 11 km de centrul Chișinăului, crama îmbină respectul profund față de natură, viticultura ecologică și o abordare atentă a vinificației.",
+    brandName: "CRAMA OFRANDA®",
+    companyName: "GT STEFIRTA ROMAN",
+    IDNO: "IDNO: 1024600038923",
+    phone: "+373 69 106 777",
+    email: "ofranda@ofranda.com",
+    ecocertCode: "MD-BIO-154",
     address: [
       "Republica Moldova, MD-4839",
       "Str. Dumbrăvii 46, Stăuceni, mun. Chișinău",
@@ -620,6 +629,11 @@ const ro: Dict = {
         ],
       },
     },
+  },
+  notFound: {
+    title: ["Pagina nu a fost", "găsită"],
+    body: "Pagina pe care o cauți nu există sau a fost mutată.",
+    back: "Înapoi la pagina principală",
   },
 };
 

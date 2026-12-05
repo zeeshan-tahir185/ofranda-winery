@@ -16,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...items.filter((w) => w.page).map((w) => `/wines/${w.slug}`),
     ...legalSlugs.map((s) => `/${s}`),
   ];
-  const languages = (path: string) => Object.fromEntries(locales.map((l) => [l, `${site.url}/${l}${path}`]));
+  const languages = (path: string) => ({ ...Object.fromEntries(locales.map((l) => [l, `${site.url}/${l}${path}`])), "x-default": `${site.url}/en${path}` });
   return paths.flatMap((path) =>
     locales.map((l) => ({
       url: `${site.url}/${l}${path}`,

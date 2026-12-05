@@ -677,3 +677,34 @@ html {
     position: static;
   }
 }
+
+.el-missing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.el-missing__code {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 64px;
+  font-weight: 700;
+}
+
+.el-missing__title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 28px;
+}
+
+.el-missing p {
+  margin: 0;
+  color: var(--soft);
+}
+
+.el-missing a {
+  color: var(--ink);
+}

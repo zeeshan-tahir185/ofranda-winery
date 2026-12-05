@@ -39,10 +39,15 @@ const mediaFields: Field[] = slots.map((s) => ({
   filterOptions: { mimeType: { contains: s.video ? "video" : "image" } },
   admin: {
     condition: (data) => data?.section === s.section,
-    description: l(
-      `${s.hint[0]} To put a different photo only here, click ✕ and then Create New. The pencil replaces the photo in every place where it is used.`,
-      `${s.hint[1]} Pentru o altă fotografie doar aici, apăsați ✕ și apoi Creați unul nou. Creionul înlocuiește fotografia peste tot unde este folosită.`,
-    ),
+    description: s.video
+      ? l(
+          `${s.hint[0]} To put a different video, click ✕ and then Create New. To remove the video, click ✕ and press Save.`,
+          `${s.hint[1]} Pentru alt video, apăsați ✕ și apoi Creați unul nou. Pentru a șterge video-ul, apăsați ✕ și apoi Salvează.`,
+        )
+      : l(
+          `${s.hint[0]} To put a different photo only here, click ✕ and then Create New. The pencil replaces the photo in every place where it is used.`,
+          `${s.hint[1]} Pentru o altă fotografie doar aici, apăsați ✕ și apoi Creați unul nou. Creionul înlocuiește fotografia peste tot unde este folosită.`,
+        ),
   },
 })) as Field[];
 

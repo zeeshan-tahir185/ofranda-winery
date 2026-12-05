@@ -1,26 +1,32 @@
-import { certificates } from "@/lib/content";
 import { getDict } from "@/lib/i18n";
+import { preload } from "react-dom";
 import { getSiteMedia } from "@/lib/data";
 
 export default async function Hero({ locale }: { locale: string }) {
   const t = getDict(locale);
   const media = await getSiteMedia();
+  const poster = `/_next/image?url=${encodeURIComponent(media.heroPhoto)}&w=1920&q=75`;
+  preload(poster, { as: "image", fetchPriority: "high" });
   const h = t.hero;
   return (
     <section className="hero" id="top" data-tone="dark">
       <div className="hero__media">
-        <video
-          className="hero__video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster={media.heroPhoto}
-        >
-          <source src={media.heroMobileVideo} type="video/mp4" media="(max-width: 767px)" />
-          <source src={media.heroVideo} type="video/mp4" />
-        </video>
+        {media.heroVideo ? (
+          <video
+            className="hero__video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster={poster}
+          >
+            <source src={media.heroMobileVideo} type="video/mp4" media="(max-width: 767px)" />
+            <source src={media.heroVideo} type="video/mp4" />
+          </video>
+        ) : (
+          <img className="hero__video" src={poster} alt="" fetchPriority="high" />
+        )}
         <div className="hero__shade" />
         <div className="grain" />
       </div>
@@ -41,7 +47,7 @@ export default async function Hero({ locale }: { locale: string }) {
           </span>
         </h1>
         <p className="hero__sub intro" style={{ ["--d" as string]: "0.9s" }}>
-          {h.sub} &nbsp;·&nbsp; {certificates.ecocert.code}
+          {h.sub} &nbsp;·&nbsp; {t.company.ecocertCode}
         </p>
       </div>
 

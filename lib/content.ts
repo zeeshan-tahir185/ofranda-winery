@@ -14,18 +14,7 @@ export const site = {
   name: "Ofranda Winery",
 };
 
-export const contact = {
-  email: "ofranda@ofranda.com",
-  phone: "+373 69 106 777",
-  phoneHref: "+37369106777",
-};
-
-export const company = {
-  legal: "GT STEFIRTA ROMAN",
-  producer: "Crama OFRANDA, GT „Ștefirța Roman”",
-  address: "Str. Dumbrăvii 46, Stăuceni, mun. Chișinău, MD-4839",
-  idno: "IDNO: 1024600038923",
-};
+export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 
 export type NavKey = "philosophy" | "certifications" | "wines" | "story" | "land" | "news";
 

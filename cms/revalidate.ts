@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 
 const g = globalThis as typeof globalThis & { __ofrandaWarm?: ReturnType<typeof setTimeout> };
 
@@ -27,13 +28,28 @@ const warm = async () => {
   } catch {}
 };
 
-export const refreshSite = () => {
+const revalidateAll = () => {
   try {
     revalidatePath("/", "layout");
   } catch {}
+};
+
+const scheduleWarm = () => {
   if (g.__ofrandaWarm) clearTimeout(g.__ofrandaWarm);
   g.__ofrandaWarm = setTimeout(() => {
     g.__ofrandaWarm = undefined;
     void warm();
   }, 1500);
+};
+
+export const refreshSite = () => {
+  revalidateAll();
+  try {
+    after(() => {
+      revalidateAll();
+      scheduleWarm();
+    });
+  } catch {
+    scheduleWarm();
+  }
 };

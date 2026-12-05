@@ -1,8 +1,10 @@
 const en = {
   meta: {
-    title: "Ofranda Winery — A gift from the earth",
+    title: "OFRANDA Winery | ECOCERT Certified Organic Wines",
     description:
-      "Artisanal wines certified organic by ECOCERT MD-BIO-154 from Stăuceni, Republic of Moldova, in the third year of conversion to BIODYVIN biodynamics.",
+      "OFRANDA Winery in Stăuceni, Republic of Moldova, produces artisanal wines certified organic by ECOCERT. Winemaking without additives, respect for terroir. BIODYVIN biodynamic conversion, year three.",
+    keywords:
+      "OFRANDA Winery, organic wine Moldova, Moldovan organic wines, artisanal wines, winery in Stăuceni, premium Moldovan wines, ECOCERT MD-BIO-154, BIODYVIN, biodynamic conversion year three, natural winemaking, wine without additives, wines from the Republic of Moldova",
   },
   nav: {
     philosophy: "Philosophy",
@@ -33,6 +35,7 @@ const en = {
     lastUpdated: "Last updated",
     breadcrumb: "Breadcrumb",
     pages: "Pages",
+    page: "Page",
   },
   gate: {
     title: ["Are you of legal drinking age", "in your country?"],
@@ -80,6 +83,12 @@ const en = {
       "Artisanal wines certified organic by ECOCERT MD-BIO-154 from the Republic of Moldova.",
     about:
       "OFRANDA Winery is an artisanal winery in the Republic of Moldova, dedicated to producing high-quality wines. Located in Stăuceni, just 11 km from the centre of Chișinău, the winery combines a deep respect for nature, organic viticulture and a thoughtful approach to winemaking.",
+    brandName: "CRAMA OFRANDA®",
+    companyName: "GT STEFIRTA ROMAN",
+    IDNO: "IDNO: 1024600038923",
+    phone: "+373 69 106 777",
+    email: "ofranda@ofranda.com",
+    ecocertCode: "MD-BIO-154",
     address: [
       "Republic of Moldova, MD-4839",
       "46 Dumbrăvii Str, Stăuceni, Mun. Chișinău",
@@ -613,6 +622,11 @@ const en = {
         ],
       },
     },
+  },
+  notFound: {
+    title: ["Page not", "found"],
+    body: "The page you are looking for does not exist or has been moved.",
+    back: "Back to the home page",
   },
 };
 

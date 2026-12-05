@@ -8,39 +8,71 @@ import Process from "@/components/Process";
 import News from "@/components/News";
 import JsonLd from "@/components/JsonLd";
 import ChapterRail from "@/components/ChapterRail";
-import { contact, site } from "@/lib/content";
+import { site } from "@/lib/content";
+import type { Metadata } from "next";
 import { getDict } from "@/lib/i18n";
-import { getSiteMedia } from "@/lib/data";
+import { getSiteMedia, getSocialLinks } from "@/lib/data";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return { keywords: getDict(locale).meta.keywords };
+}
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = getDict(locale);
   const media = await getSiteMedia();
+  const social = await getSocialLinks();
   return (
     <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "Winery",
-          name: site.name,
-          url: `${site.url}/${locale}`,
-          logo: `${site.url}/icon.svg`,
-          email: contact.email,
-          telephone: contact.phoneHref,
-          description: t.company.tagline,
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "46 Dumbrăvii Str",
-            addressLocality: "Stăuceni",
-            addressRegion: "Chișinău",
-            postalCode: "MD-4839",
-            addressCountry: "MD",
-          },
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${site.url}/#organization`,
+              name: site.name,
+              legalName: t.company.companyName,
+              url: site.url,
+              logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` },
+              email: t.company.email,
+              telephone: t.company.phone.replace(/[^\d+]/g, ""),
+              sameAs: social.map((s) => s.href),
+            },
+            {
+              "@type": "Winery",
+              "@id": `${site.url}/#winery`,
+              name: site.name,
+              url: `${site.url}/${locale}`,
+              image: `${site.url}/media/hero-poster.jpg`,
+              description: t.meta.description,
+              email: t.company.email,
+              telephone: t.company.phone.replace(/[^\d+]/g, ""),
+              parentOrganization: { "@id": `${site.url}/#organization` },
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Str. Dumbrăvii 46",
+                addressLocality: "Stăuceni",
+                addressRegion: "mun. Chișinău",
+                postalCode: "MD-4839",
+                addressCountry: "MD",
+              },
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${site.url}/#website`,
+              name: site.name,
+              url: `${site.url}/${locale}`,
+              inLanguage: locale,
+              publisher: { "@id": `${site.url}/#organization` },
+            },
+          ],
         }}
       />
       <Hero locale={locale} />
       <div className="duo duo--mist">
-        <div className="duo__bg" aria-hidden="true" style={{ ["--duo-photo" as string]: `url("${media.philosophyPhoto}")` }} />
+        <div className="duo__bg" aria-hidden="true" style={{ ["--duo-photo" as string]: `url("/_next/image?url=${encodeURIComponent(media.philosophyPhoto)}&w=1920&q=75")` }} />
         <Philosophy locale={locale} />
         <Certifications locale={locale} />
       </div>

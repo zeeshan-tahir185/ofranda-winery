@@ -33,7 +33,10 @@ export default function NewsArticle({
           datePublished: post.iso,
           inLanguage: locale,
           image: post.image.startsWith("http") ? post.image : `${site.url}${post.image}`,
-          publisher: { "@type": "Organization", name: site.name },
+          author: { "@type": "Organization", name: site.name, url: site.url },
+          publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` } },
+          dateModified: post.iso,
+          mainEntityOfPage: `${site.url}/${locale}/news/${post.slug}`,
         }}
       />
       <article className="article paper" data-tone="light">
@@ -47,7 +50,7 @@ export default function NewsArticle({
             <h1 className="title article__title">{post.title}</h1>
             <p className="article__lead">{post.text}</p>
           </header>
-          <Gallery images={[post.image, ...post.gallery]} previous={t.ui.previous} next={t.ui.next} />
+          <Gallery images={[post.image, ...post.gallery]} alt={post.title} previous={t.ui.previous} next={t.ui.next} />
           <div className="article__body">
             {post.body.map((p, i) => (
               <p key={i}>{p}</p>

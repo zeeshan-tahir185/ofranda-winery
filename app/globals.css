@@ -1582,7 +1582,7 @@ html.is-scrolled .header__logo {
   background: none;
   font: inherit;
   font-size: 13.5px;
-  color: rgba(250, 248, 243, 0.42);
+  color: rgba(250, 248, 243, 0.62);
   cursor: pointer;
   transition: color 0.5s var(--ease);
 }

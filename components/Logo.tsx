@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { logoPath, logoViewBox, rosePath, roseViewBox } from "@/lib/logo";
 
 export function Logo({ className = "", title = "Crama Ofranda" }: { className?: string; title?: string }) {
@@ -35,9 +36,9 @@ export function BiodyvinMark({ className = "" }: { className?: string }) {
 
 export function CertBadge({ kind }: { kind: "bio" | "biodyvin" }) {
   return kind === "bio" ? (
-    <img src="/media/logos/bio-eu.png" alt="EU organic" width={400} height={300} className="cert-img" />
+    <Image src="/media/logos/bio-eu.png" alt="EU organic" width={400} height={300} sizes="80px" className="cert-img" />
   ) : (
-    <img src="/media/logos/biodyvin-badge.png" alt="BIODYVIN" width={400} height={300} className="cert-img" />
+    <Image src="/media/logos/biodyvin-badge.png" alt="BIODYVIN" width={400} height={300} sizes="80px" className="cert-img" />
   );
 }
 

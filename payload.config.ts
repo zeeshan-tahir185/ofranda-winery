@@ -15,6 +15,7 @@ import { Wines } from "./cms/collections/Wines";
 import { Posts } from "./cms/collections/Posts";
 import { Terms } from "./cms/collections/Terms";
 import { People } from "./cms/collections/People";
+import { Certificates } from "./cms/collections/Certificates";
 import { NewsCategories } from "./cms/collections/NewsCategories";
 import { ConsentRecords } from "./cms/collections/ConsentRecords";
 import { SiteTexts, ensureTextSections } from "./cms/collections/SiteTexts";
@@ -47,7 +48,7 @@ export default buildConfig({
     defaultLocale: "en",
     fallback: true,
   },
-  collections: [SiteTexts, People, Media, Wines, Terms, Posts, NewsCategories, ConsentRecords, Users],
+  collections: [SiteTexts, People, Certificates, Media, Wines, Terms, Posts, NewsCategories, ConsentRecords, Users],
   onInit: async (payload) => {
     await ensureTextSections(payload);
     refreshMediaUsage(payload).catch(() => {});

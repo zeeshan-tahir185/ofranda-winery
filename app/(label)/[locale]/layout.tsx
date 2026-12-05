@@ -2,6 +2,8 @@ import type { Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Bodoni_Moda, Jost } from "next/font/google";
 import { locales, type Locale } from "@/lib/content";
+import { getDict } from "@/lib/i18n";
+import { NotFoundText } from "@/components/NotFoundText";
 import "./label.css";
 
 const display = Bodoni_Moda({
@@ -25,9 +27,12 @@ export const viewport: Viewport = {
 export default async function LabelLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!locales.includes(locale as Locale)) notFound();
+  const t = getDict(locale);
   return (
     <html lang={locale} className={`${display.variable} ${sans.variable}`}>
-      <body className="el-body">{children}</body>
+      <body className="el-body">
+        <NotFoundText value={{ locale, ...t.notFound }}>{children}</NotFoundText>
+      </body>
     </html>
   );
 }

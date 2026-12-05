@@ -1,11 +1,12 @@
-import { certificates } from "@/lib/content";
+import { getCertificates } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
 import { ArrowIcon } from "./Icons";
 import { BiodyvinMark, EcocertMark, EuLeaf } from "./Logo";
 
-export default function Certifications({ locale }: { locale: string }) {
-  const { ecocert, biodyvin } = certificates;
-  const c = getDict(locale).cert;
+export default async function Certifications({ locale }: { locale: string }) {
+  const { ecocertLink, biodyvinPdf } = await getCertificates();
+  const d = getDict(locale);
+  const c = d.cert;
   return (
     <section className="cert cert--plain" id="certified" data-tone="light">
       <div className="cert__inner">
@@ -17,18 +18,20 @@ export default function Certifications({ locale }: { locale: string }) {
           <article className="badge-card badge-card--eco" data-reveal>
             <div className="badge-card__logo">
               <EcocertMark className="eco-mark" />
-              <EuLeaf className="eu-mark" code={ecocert.code} />
+              <EuLeaf className="eu-mark" code={d.company.ecocertCode} />
             </div>
             <div className="badge-card__body">
               <p className="badge-card__kicker">
                 {c.organic} · {c.since}
               </p>
-              <p className="badge-card__big">{ecocert.code}</p>
+              <p className="badge-card__big">{d.company.ecocertCode}</p>
               <p className="badge-card__text">{c.ecoText}</p>
-              <a className="badge-card__link" href={ecocert.link} target="_blank" rel="noreferrer">
-                {c.ecoLink}
-                <ArrowIcon className="link__arrow" />
-              </a>
+              {ecocertLink && (
+                <a className="badge-card__link" href={ecocertLink} target="_blank" rel="noreferrer">
+                  {c.ecoLink}
+                  <ArrowIcon className="link__arrow" />
+                </a>
+              )}
             </div>
           </article>
 
@@ -40,10 +43,12 @@ export default function Certifications({ locale }: { locale: string }) {
               <p className="badge-card__kicker">{c.bdvKicker}</p>
               <p className="badge-card__big">{c.bdvStage}</p>
               <p className="badge-card__text">{c.bdvText}</p>
-              <a className="badge-card__link" href={biodyvin.pdf} target="_blank" rel="noreferrer">
-                {c.bdvLink}
-                <ArrowIcon className="link__arrow" />
-              </a>
+              {biodyvinPdf && (
+                <a className="badge-card__link" href={biodyvinPdf} target="_blank" rel="noreferrer">
+                  {c.bdvLink}
+                  <ArrowIcon className="link__arrow" />
+                </a>
+              )}
             </div>
           </article>
         </div>

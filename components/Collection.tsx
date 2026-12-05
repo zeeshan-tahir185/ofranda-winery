@@ -1,5 +1,5 @@
 import type { WineView } from "@/lib/data";
-import { certificates, mainAlcohol } from "@/lib/content";
+import { mainAlcohol } from "@/lib/content";
 import { formatAlcohol, getDict } from "@/lib/i18n";
 import Cellar, { type CellarItem } from "./Cellar";
 
@@ -21,7 +21,7 @@ export default function Collection({ items, locale }: { items: WineView[]; local
       notes: wine.notes,
       tint: wine.tint,
       specs,
-      organic: wine.organic ? certificates.ecocert.code : undefined,
+      organic: wine.organic ? d.company.ecocertCode : undefined,
       biodynamic: wine.biodynamic,
       href: !wine.page ? undefined : `/${locale}/wines/${wine.slug}`,
       image: wine.image,

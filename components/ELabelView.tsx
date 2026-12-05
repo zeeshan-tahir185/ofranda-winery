@@ -3,7 +3,6 @@ import Barcode from "./Barcode";
 import LangMenu from "./LangMenu";
 import { Logo } from "./Logo";
 import { BanIcon, LabelIcon, RecycleCode, RecycleIcon } from "./LabelIcons";
-import { certificates } from "@/lib/content";
 import type { WineLabel, WineView } from "@/lib/data";
 import { formatAlcohol, formatLitres, getDict } from "@/lib/i18n";
 
@@ -134,7 +133,7 @@ export default function ELabelView({ locale, wine, label }: { locale: string; wi
           {wine.organic && (
             <div className="el-cert">
               <img src="/media/logos/eu-organic.svg" alt={d.wine.page.organic} width={1920} height={1288} className="el-leaf" />
-              <span className="el-leaf-code">{certificates.ecocert.code}</span>
+              <span className="el-leaf-code">{d.company.ecocertCode}</span>
             </div>
           )}
           {wine.biodynamic && (
