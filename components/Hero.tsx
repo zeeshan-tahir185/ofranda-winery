@@ -6,7 +6,7 @@ export default async function Hero({ locale }: { locale: string }) {
   const t = getDict(locale);
   const media = await getSiteMedia();
   const poster = `/_next/image?url=${encodeURIComponent(media.heroPhoto)}&w=1920&q=75`;
-  preload(poster, { as: "image", fetchPriority: "high" });
+  if (!media.heroVideo) preload(poster, { as: "image", fetchPriority: "high" });
   const h = t.hero;
   return (
     <section className="hero" id="top" data-tone="dark">
@@ -19,7 +19,6 @@ export default async function Hero({ locale }: { locale: string }) {
             loop
             playsInline
             preload="auto"
-            poster={poster}
           >
             <source src={media.heroMobileVideo} type="video/mp4" media="(max-width: 767px)" />
             <source src={media.heroVideo} type="video/mp4" />

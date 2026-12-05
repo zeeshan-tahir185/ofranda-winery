@@ -592,7 +592,7 @@ const ro: Dict = {
             heading: "Ce folosim",
             body: [
               "Necesare: păstrăm în browserul tău confirmarea vârstei și alegerile privind cookie-urile, ca să nu te întrebăm din nou la fiecare vizită. Acestea sunt necesare pentru funcționarea site-ului.",
-              "Analiză: cu acordul tău, Google Analytics 4 măsoară vizitele prin Google Tag Manager.",
+              "Analiză: cu acordul tău, Google Analytics 4 (prin Google Tag Manager) și Yandex Metrica măsoară vizitele; Yandex Metrica poate înregistra și clicurile și derularea paginii, în mod anonim, pentru a îmbunătăți site-ul.",
               "Marketing: cu acordul tău, Meta Pixel ne ajută să măsurăm publicitatea pe Facebook și Instagram.",
             ],
           },

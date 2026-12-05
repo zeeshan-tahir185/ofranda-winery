@@ -9,7 +9,7 @@ export default async function Land({ locale }: { locale: string }) {
     <section className="land screen" id="land" data-tone="dark" aria-labelledby="land-title">
       <div className="land__bg">
         {media.landVideo ? (
-          <video className="land__video" autoPlay muted loop playsInline preload="metadata" poster={media.landPhoto}>
+          <video className="land__video" autoPlay muted loop playsInline preload="metadata">
             <source src={media.landVideo} type="video/mp4" />
           </video>
         ) : (

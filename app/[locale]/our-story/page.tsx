@@ -3,7 +3,7 @@ import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import Title from "@/components/Title";
 import { alternates, getDict } from "@/lib/i18n";
-import { getPeople, getSiteMedia } from "@/lib/data";
+import { getPeople, getSiteMedia, getTimeline } from "@/lib/data";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -18,6 +18,7 @@ export default async function OurStory({ params }: Params) {
   const t = getDict(locale);
   const people = await getPeople(locale);
   const media = await getSiteMedia();
+  const timeline = await getTimeline("story", locale);
   const [lead, ...more] = t.story.founderQuotes;
   return (
     <>
@@ -69,8 +70,8 @@ export default async function OurStory({ params }: Params) {
             <Title lines={t.story.timelineTitle} className="title--xl journey__title" />
           </header>
           <ol className="journey__list">
-            {t.story.timeline.map((item, i) => (
-              <li key={item.year} className="journey__item" data-reveal style={{ transitionDelay: `${(i % 2) * 0.08}s` }}>
+            {timeline.map((item, i) => (
+              <li key={item.year + i} className="journey__item" data-reveal style={{ transitionDelay: `${(i % 2) * 0.08}s` }}>
                 <span className="journey__year">{item.year}</span>
                 <span className="journey__dot" />
                 <p className="journey__text">{item.text}</p>

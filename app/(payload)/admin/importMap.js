@@ -1,3 +1,4 @@
+import { TimelineRow as TimelineRow_122a714062d72d449ad4b39034aa058e } from '../../../cms/admin/TimelineRow'
 import { TextsTable as TextsTable_fd6402c965fc130f317e3bbe72ba8752 } from '../../../cms/admin/TextsTable'
 import { WinePreview as WinePreview_966adc580c9bae466bad6034a448935e } from '../../../cms/admin/WinePreview'
 import { LabelRow as LabelRow_7e5dd09c045a76191c7df5f71171e54d } from '../../../cms/admin/LabelRow'
@@ -7,6 +8,7 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 
 export const importMap = {
+  "/cms/admin/TimelineRow#TimelineRow": TimelineRow_122a714062d72d449ad4b39034aa058e,
   "/cms/admin/TextsTable#TextsTable": TextsTable_fd6402c965fc130f317e3bbe72ba8752,
   "/cms/admin/WinePreview#WinePreview": WinePreview_966adc580c9bae466bad6034a448935e,
   "/cms/admin/LabelRow#LabelRow": LabelRow_7e5dd09c045a76191c7df5f71171e54d,

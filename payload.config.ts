@@ -66,5 +66,6 @@ export default buildConfig({
     }),
   ],
   sharp,
+  upload: { responseOnLimit: "Fișierul este prea mare (prea greu). Maximum 20 MB per fișier. / The file is too heavy. Maximum 20 MB per file." },
   typescript: { autoGenerate: false },
 });

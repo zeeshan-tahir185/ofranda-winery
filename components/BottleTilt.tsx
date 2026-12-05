@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
-export default function BottleTilt({ src, alt }: { src: string; alt: string }) {
+export default function BottleTilt({ src, alt, size }: { src: string; alt: string; size?: [number, number] }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -38,10 +38,10 @@ export default function BottleTilt({ src, alt }: { src: string; alt: string }) {
   }, []);
 
   return (
-    <div className="vp__bottle" ref={ref}>
+    <div className="vp__bottle" ref={ref} style={size ? { aspectRatio: `${size[0]} / ${size[1]}` } : undefined}>
       <span className="vp__floor" />
       <div className="vp__glass">
-        <Image src={src} alt={alt} width={380} height={1400} priority sizes="(max-width: 767px) 150px, 240px" className="vp__img" />
+        <Image src={src} alt={alt} width={size?.[0] ?? 380} height={size?.[1] ?? 1400} priority sizes="(max-width: 767px) 150px, 240px" className="vp__img" />
         <span className="vp__sheen" style={{ maskImage: `url(${src})`, WebkitMaskImage: `url(${src})` }} />
         <span className="vp__glare" style={{ maskImage: `url(${src})`, WebkitMaskImage: `url(${src})` }} />
       </div>

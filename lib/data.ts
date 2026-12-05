@@ -2,6 +2,7 @@ import { cache } from "react";
 import { certDocs, certificates, landMedia, lotKey, news, peoplePhotos, processPhotos, social, wines, type CertDoc, type NewsCategory, type Wine, type WineFormat } from "./content";
 import { getDict, isLocale } from "./i18n";
 import { cms, useCms } from "./cms";
+import { trimBottle } from "./bottle";
 
 export type Pair = [string, string];
 
@@ -33,7 +34,7 @@ export type WineLabel = {
   extra: string;
 };
 
-export type WineView = Wine & { summary?: string; notes: string[]; page?: WinePage; labels: WineLabel[]; seo?: { title: string; description: string } };
+export type WineView = Wine & { imageSize?: [number, number]; summary?: string; notes: string[]; page?: WinePage; labels: WineLabel[]; seo?: { title: string; description: string } };
 
 export type PostView = { slug: string; category: string; categoryLabel: string; iso: string; image: string; gallery: string[]; title: string; text: string; body: string[] };
 
@@ -69,7 +70,7 @@ const staticWines = (locale: string): WineView[] => {
 
 type Row = { label?: string | null; value?: string | null };
 type Line = { text?: string | null };
-type Media = { url?: string | null } | number | null | undefined;
+type Media = { url?: string | null; filename?: string | null; filesize?: number | null } | number | null | undefined;
 
 const toPairs = (rows?: Row[] | null): Pair[] => (rows ?? []).map((r) => [r.label ?? "", r.value ?? ""]);
 
@@ -235,7 +236,14 @@ export const getWines = cache(async (locale: string): Promise<WineView[]> => {
   if (!useCms) return staticWines(lang);
   const payload = await cms();
   const res = await payload.find({ collection: "wines", locale: lang, sort: "order", depth: 1, limit: 100 });
-  return (res.docs as unknown as CmsWine[]).map((w) => fromCms(w, lang));
+  return Promise.all(
+    (res.docs as unknown as CmsWine[]).map(async (w) => {
+      const view = fromCms(w, lang);
+      const m = w.image;
+      const b = m && typeof m === "object" && m.filename && !process.env.BLOB_READ_WRITE_TOKEN ? await trimBottle(m.filename, String(m.filesize ?? 0)) : null;
+      return b ? { ...view, image: b.src, imageSize: [b.width, b.height] as [number, number] } : view;
+    }),
+  );
 });
 
 export const getWine = async (locale: string, slug: string) => (await getWines(locale)).find((w) => w.slug === slug && w.page);
@@ -392,4 +400,17 @@ export const getCertificates = cache(async (): Promise<{ docs: CertDoc[]; ecocer
   const eco = rows.find((c) => c.type === "eco" && /^https?:\/\//.test(String(c.link ?? "").trim()));
   const bdv = rows.find((c) => c.type === "bdv");
   return { docs, ecocertLink: eco ? String(eco.link).trim() : "", biodyvinPdf: bdv ? file(bdv) : "" };
+});
+
+type CmsTimeline = { year?: string | null; text?: Tx }[];
+
+export const getTimeline = cache(async (section: "people" | "story", locale: string): Promise<{ year: string; text: string }[]> => {
+  const lang = isLocale(locale) ? locale : "en";
+  const fallback = getDict(lang)[section].timeline;
+  if (!useCms) return fallback;
+  const payload = await cms();
+  const res = await payload.find({ collection: "site-texts", where: { section: { equals: section } }, depth: 0, limit: 1 });
+  const items = (res.docs[0] as { timelineItems?: CmsTimeline } | undefined)?.timelineItems;
+  if (!items) return fallback;
+  return items.map((i) => ({ year: (i.year ?? "").trim(), text: txt(i.text, lang) })).filter((i) => i.year || i.text);
 });

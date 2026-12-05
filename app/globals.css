@@ -5849,8 +5849,8 @@ a.wcard__link:hover .link__arrow {
   }
 
   .vp-print__bottle {
-    width: 20mm;
-    height: auto;
+    width: auto;
+    height: 74mm;
   }
 
   .vp-print__kicker {

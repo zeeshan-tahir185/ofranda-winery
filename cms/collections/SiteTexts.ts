@@ -7,7 +7,7 @@ import ru from "../../lib/dict/ru";
 import { getPath, langs, type TextContent } from "../../lib/textmap";
 import { sectionName, sectionRows, textSections } from "../../lib/text-sections";
 import { setTexts } from "../../lib/texts";
-import { l } from "../fields";
+import { l, tx } from "../fields";
 import { refreshSite } from "../revalidate";
 import { slots } from "../slots";
 import { queueMediaUsage } from "../media-usage";
@@ -29,6 +29,28 @@ const socialFields: Field[] = [
     description: l("Leave empty to hide this icon.", "Lăsați gol pentru a ascunde această pictogramă."),
   },
 })) as Field[];
+
+export const timelineSections = ["people", "story"];
+
+const timelineField: Field = {
+  name: "timelineItems",
+  type: "array",
+  label: l("Timeline (years)", "Cronologie (ani)"),
+  labels: { singular: l("Year", "An"), plural: l("Years", "Ani") },
+  admin: {
+    condition: (data) => timelineSections.includes(String(data?.section)),
+    initCollapsed: true,
+    components: { RowLabel: "/cms/admin/TimelineRow#TimelineRow" },
+    description: l(
+      "The years of the timeline, in the order they appear on the website. Use Add Year to add one, drag a row to change its place, or open the ⋯ menu of a row to delete it or add a year right after it.",
+      "Anii din cronologie, în ordinea în care apar pe site. Apăsați Adăugați An pentru unul nou, trageți un rând pentru a-i schimba locul sau deschideți meniul ⋯ al rândului pentru a-l șterge sau pentru a adăuga un an imediat după el.",
+    ),
+  },
+  fields: [
+    { name: "year", type: "text", required: true, label: l("Year", "Anul"), admin: { width: "30%" } },
+    tx("text", l("Text", "Text"), true),
+  ],
+};
 
 const mediaFields: Field[] = slots.map((s) => ({
   name: s.name,
@@ -109,6 +131,7 @@ export const SiteTexts: CollectionConfig = {
     { name: "order", type: "number", admin: { hidden: true } },
     { name: "missing", type: "number", defaultValue: 0, label: l("Missing translations", "Traduceri lipsă"), admin: { readOnly: true, condition: () => false } },
     ...socialFields,
+    timelineField,
     ...mediaFields,
     {
       name: "content",

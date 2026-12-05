@@ -25,6 +25,7 @@ export default function Collection({ items, locale }: { items: WineView[]; local
       biodynamic: wine.biodynamic,
       href: !wine.page ? undefined : `/${locale}/wines/${wine.slug}`,
       image: wine.image,
+      imageSize: wine.imageSize,
     };
   });
 

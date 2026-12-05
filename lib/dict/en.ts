@@ -585,7 +585,7 @@ const en = {
             heading: "What we use",
             body: [
               "Necessary: we store your age confirmation and your cookie choices in your browser so that we do not ask you again on every visit. These are required for the website to work.",
-              "Analytics: with your consent, Google Analytics 4 measures visits through Google Tag Manager.",
+              "Analytics: with your consent, Google Analytics 4 (through Google Tag Manager) and Yandex Metrica measure visits; Yandex Metrica may also record anonymised clicks and scrolling to improve the website.",
               "Marketing: with your consent, the Meta Pixel helps us measure our advertising on Facebook and Instagram.",
             ],
           },

@@ -180,6 +180,8 @@ html {
   width: 100%;
   max-width: 200px;
   height: auto;
+  aspect-ratio: 380 / 1400;
+  object-fit: contain;
 }
 
 .el-name {

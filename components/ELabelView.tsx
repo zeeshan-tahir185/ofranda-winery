@@ -22,7 +22,7 @@ export default function ELabelView({ locale, wine, label }: { locale: string; wi
 
       <div className="el-main">
         <div className="el-bottle">
-          <Image src={wine.image} alt={`${wine.name} ${wine.vintage}`} width={380} height={1400} sizes="(max-width: 640px) 90px, 200px" priority />
+          <Image src={wine.image} alt={`${wine.name} ${wine.vintage}`} width={wine.imageSize?.[0] ?? 380} height={wine.imageSize?.[1] ?? 1400} sizes="(max-width: 640px) 90px, 200px" priority />
         </div>
 
         <div className="el-info">

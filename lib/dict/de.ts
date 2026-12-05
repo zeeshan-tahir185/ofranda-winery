@@ -595,7 +595,7 @@ const de: Dict = {
             heading: "Was wir verwenden",
             body: [
               "Notwendig: Wir speichern Ihre Altersbestätigung und Ihre Cookie-Auswahl in Ihrem Browser, damit wir Sie nicht bei jedem Besuch erneut fragen. Diese sind für den Betrieb der Website erforderlich.",
-              "Statistik: Mit Ihrer Einwilligung misst Google Analytics 4 die Besuche über den Google Tag Manager.",
+              "Statistik: Mit Ihrer Einwilligung messen Google Analytics 4 (über den Google Tag Manager) und Yandex Metrica die Besuche; Yandex Metrica kann außerdem Klicks und Scrollen anonymisiert aufzeichnen, um die Website zu verbessern.",
               "Marketing: Mit Ihrer Einwilligung hilft uns das Meta Pixel, unsere Werbung auf Facebook und Instagram zu messen.",
             ],
           },

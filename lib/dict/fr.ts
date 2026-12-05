@@ -597,7 +597,7 @@ const fr: Dict = {
             heading: "Ce que nous utilisons",
             body: [
               "Nécessaires : nous enregistrons dans votre navigateur la confirmation de votre âge et vos choix en matière de cookies, afin de ne pas vous les redemander à chaque visite. Ils sont indispensables au fonctionnement du site.",
-              "Mesure d’audience : avec votre consentement, Google Analytics 4 mesure les visites via Google Tag Manager.",
+              "Mesure d’audience : avec votre consentement, Google Analytics 4 (via Google Tag Manager) et Yandex Metrica mesurent les visites ; Yandex Metrica peut aussi enregistrer de façon anonyme les clics et le défilement afin d’améliorer le site.",
               "Marketing : avec votre consentement, le pixel Meta nous aide à mesurer nos publicités sur Facebook et Instagram.",
             ],
           },

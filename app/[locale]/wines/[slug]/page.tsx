@@ -120,7 +120,7 @@ export default async function WinePage({ params }: Params) {
             <span className="sr-only"> {wine.vintage}</span>
           </h1>
 
-          <BottleTilt src={wine.image} alt={`${wine.name} ${wine.vintage}`} />
+          <BottleTilt src={wine.image} alt={`${wine.name} ${wine.vintage}`} size={wine.imageSize} />
 
           <div className="vp__age" aria-label={p.ageing}>
             <p className="vp__age-title">{p.ageing}</p>
@@ -299,7 +299,7 @@ export default async function WinePage({ params }: Params) {
           <span>{site.url.replace(/^https?:\/\//, "")}/{locale}/wines/{wine.slug}</span>
         </header>
         <div className="vp-print__top">
-          <Image src={wine.image} alt="" width={380} height={1400} sizes="120px" loading="eager" className="vp-print__bottle" />
+          <Image src={wine.image} alt="" width={wine.imageSize?.[0] ?? 380} height={wine.imageSize?.[1] ?? 1400} sizes="120px" loading="eager" className="vp-print__bottle" />
           <div>
             <p className="vp-print__kicker">{t.style}</p>
             <h2 className="vp-print__name">
@@ -397,7 +397,7 @@ export default async function WinePage({ params }: Params) {
           {others.map((o) => {
             const inner = (
               <>
-                <Image src={o.image} alt={`${o.name} ${o.vintage}`} width={380} height={1400} sizes="120px" className="vp-shelf__img" />
+                <Image src={o.image} alt={`${o.name} ${o.vintage}`} width={o.imageSize?.[0] ?? 380} height={o.imageSize?.[1] ?? 1400} sizes="120px" className="vp-shelf__img" />
                 <span className="vp-shelf__name">{o.name}</span>
                 <span className="vp-shelf__meta">{[o.vintage, mainAlcohol(o) !== undefined ? formatAlcohol(locale, mainAlcohol(o)!) : ""].filter(Boolean).join(" · ")}</span>
               </>

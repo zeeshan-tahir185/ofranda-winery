@@ -19,6 +19,7 @@ export type CellarItem = {
   biodynamic?: boolean;
   href?: string;
   image: string;
+  imageSize?: [number, number];
   tint: string;
 };
 
@@ -130,9 +131,9 @@ export default function Cellar({ items, label, discover, soon, notesTitle, skip,
                   ))}
                 </h3>
 
-                <div className="cellar__bottle">
+                <div className="cellar__bottle" style={w.imageSize ? { aspectRatio: `${w.imageSize[0]} / ${w.imageSize[1]}` } : undefined}>
                   <span className="cellar__glow" />
-                  <Image src={w.image} alt={`${w.name} ${w.vintage}`} width={380} height={1400} sizes="(max-width: 767px) 160px, 260px" className="cellar__img" />
+                  <Image src={w.image} alt={`${w.name} ${w.vintage}`} width={w.imageSize?.[0] ?? 380} height={w.imageSize?.[1] ?? 1400} sizes="(max-width: 767px) 160px, 260px" className="cellar__img" />
                 </div>
 
                 <div className="cellar__info">

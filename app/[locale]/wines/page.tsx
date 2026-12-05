@@ -52,7 +52,7 @@ export default async function WinesPage({ params }: Params) {
               const inner = (
                 <>
                   <span className="wcard__stage">
-                    <Image src={w.image} alt={`${w.name} ${w.vintage}`} width={380} height={1400} sizes="(max-width: 767px) 120px, 160px" className="wcard__img" />
+                    <Image src={w.image} alt={`${w.name} ${w.vintage}`} width={w.imageSize?.[0] ?? 380} height={w.imageSize?.[1] ?? 1400} sizes="(max-width: 767px) 120px, 160px" className="wcard__img" />
                   </span>
                   <span className="wcard__name">{w.name}</span>
                   <span className="wcard__meta">{[w.vintage, alcohol !== undefined ? formatAlcohol(locale, alcohol) : ""].filter(Boolean).join(" · ")}</span>

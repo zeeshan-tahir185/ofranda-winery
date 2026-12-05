@@ -13,6 +13,7 @@ import * as migration_20261205_021829_admin_structure_consent from './20261205_0
 import * as migration_20261205_075541_wine_seo from './20261205_075541_wine_seo';
 import * as migration_20261205_140000_not_found_section from './20261205_140000_not_found_section';
 import * as migration_20261205_150000_certificates from './20261205_150000_certificates';
+import * as migration_20261205_160000_timeline_items from './20261205_160000_timeline_items';
 
 export const migrations = [
   {
@@ -89,5 +90,10 @@ export const migrations = [
     up: migration_20261205_150000_certificates.up,
     down: migration_20261205_150000_certificates.down,
     name: '20261205_150000_certificates',
+  },
+  {
+    up: migration_20261205_160000_timeline_items.up,
+    down: migration_20261205_160000_timeline_items.down,
+    name: '20261205_160000_timeline_items'
   },
 ];

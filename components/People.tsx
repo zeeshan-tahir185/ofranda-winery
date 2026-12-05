@@ -1,5 +1,5 @@
 import { getDict } from "@/lib/i18n";
-import { getSiteMedia } from "@/lib/data";
+import { getSiteMedia, getTimeline } from "@/lib/data";
 import Title from "./Title";
 import PeopleSlides from "./PeopleSlides";
 import { ArrowIcon } from "./Icons";
@@ -9,6 +9,7 @@ export default async function People({ locale }: { locale: string }) {
   const d = getDict(locale);
   const photos = (await getSiteMedia()).slides;
   const p = d.people;
+  const timeline = await getTimeline("people", locale);
   return (
     <section className="people" id="people" data-tone="dark">
       <PeopleSlides photos={photos} />
@@ -41,8 +42,8 @@ export default async function People({ locale }: { locale: string }) {
         </p>
         <div className="story__rail">
           <ol className="story__track">
-            {p.timeline.map((t, i) => (
-              <li key={t.year} data-reveal style={{ transitionDelay: `${i * 0.1}s` }}>
+            {timeline.map((t, i) => (
+              <li key={t.year + i} data-reveal style={{ transitionDelay: `${i * 0.1}s` }}>
                 <span className="story__year">{t.year}</span>
                 <i className="story__dot" />
                 <p>{t.text}</p>
