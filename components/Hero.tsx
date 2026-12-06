@@ -1,28 +1,31 @@
 import { getDict } from "@/lib/i18n";
 import { preload } from "react-dom";
 import { getSiteMedia } from "@/lib/data";
+import { videoFrame } from "@/lib/videoFrame";
 
 export default async function Hero({ locale }: { locale: string }) {
   const t = getDict(locale);
   const media = await getSiteMedia();
   const poster = `/_next/image?url=${encodeURIComponent(media.heroPhoto)}&w=1920&q=75`;
   if (!media.heroVideo) preload(poster, { as: "image", fetchPriority: "high" });
+  const [frame, mobileFrame] = media.heroVideo ? await Promise.all([videoFrame(media.heroVideo), videoFrame(media.heroMobileVideo, 1080)]) : ["", ""];
   const h = t.hero;
   return (
     <section className="hero" id="top" data-tone="dark">
       <div className="hero__media">
         {media.heroVideo ? (
-          <video
-            className="hero__video"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-          >
-            <source src={media.heroMobileVideo} type="video/mp4" media="(max-width: 767px)" />
-            <source src={media.heroVideo} type="video/mp4" />
-          </video>
+          <>
+            {frame && (
+              <picture>
+                {mobileFrame && <source media="(max-width: 767px)" srcSet={mobileFrame} />}
+                <img className="hero__video hero__frame" src={frame} alt="" fetchPriority="high" />
+              </picture>
+            )}
+            <video className="hero__video" autoPlay muted loop playsInline preload="auto">
+              <source src={media.heroMobileVideo} type="video/mp4" media="(max-width: 767px)" />
+              <source src={media.heroVideo} type="video/mp4" />
+            </video>
+          </>
         ) : (
           <img className="hero__video" src={poster} alt="" fetchPriority="high" />
         )}
@@ -46,7 +49,7 @@ export default async function Hero({ locale }: { locale: string }) {
           </span>
         </h1>
         <p className="hero__sub intro" style={{ ["--d" as string]: "0.9s" }}>
-          {h.sub} &nbsp;·&nbsp; {t.company.ecocertCode}
+          {h.sub} <span style={{ whiteSpace: "nowrap" }}>&nbsp;·&nbsp; {t.company.ecocertCode}</span>
         </p>
       </div>
 

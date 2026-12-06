@@ -35,10 +35,11 @@ export const People: CollectionConfig = {
     {
       type: "row",
       fields: [
-        { name: "name", type: "text", required: true, label: l("Name", "Nume"), admin: { width: "60%" } },
+        { name: "name", type: "text", required: true, label: l("Name in the admin list", "Numele în lista din admin"), admin: { width: "60%" } },
         { name: "order", type: "number", defaultValue: 1, label: l("Order", "Ordine"), admin: { width: "40%" } },
       ],
     },
+    tx("nameText", l("Name or title shown on the website", "Numele sau titlul afișat pe site")),
     {
       name: "showName",
       type: "checkbox",

@@ -34,7 +34,7 @@ export type WineLabel = {
   extra: string;
 };
 
-export type WineView = Wine & { imageSize?: [number, number]; summary?: string; notes: string[]; page?: WinePage; labels: WineLabel[]; seo?: { title: string; description: string } };
+export type WineView = Wine & { type?: string; imageSize?: [number, number]; summary?: string; notes: string[]; page?: WinePage; labels: WineLabel[]; seo?: { title: string; description: string } };
 
 export type PostView = { slug: string; category: string; categoryLabel: string; iso: string; image: string; gallery: string[]; title: string; text: string; body: string[] };
 
@@ -162,6 +162,8 @@ type CmsWine = {
   eExtra?: Tx;
   seoTitle?: Tx;
   seoDescription?: Tx;
+  typeTerm?: Term;
+  hidden?: boolean | null;
 };
 
 const fromCms = (w: CmsWine, lang: Lang): WineView => {
@@ -187,6 +189,7 @@ const fromCms = (w: CmsWine, lang: Lang): WineView => {
     soon: !live,
     summary: summary || undefined,
     seo: { title: txt(w.seoTitle, lang), description: txt(w.seoDescription, lang) },
+    type: tr(w.typeTerm, lang) || undefined,
     notes: pick(termList(w.noteTerms, lang), toLines(w.notes)),
     page: live
       ? {
@@ -220,7 +223,7 @@ const fromCms = (w: CmsWine, lang: Lang): WineView => {
             litres: format.litres,
             alcohol: format.alcohol,
             ean: l.ean ?? "",
-            ingredients: either(w.eIngredients, w.labelIngredients),
+            ingredients: either(w.eIngredients, w.labelIngredients) || either(w.ingredientsText, w.ingredients),
             allergens: either(w.eAllergens, w.labelAllergens),
             nutrition,
             recycling: (w.recycling ?? []).map((r) => ({ code: r.code ?? "", material: r.material ?? "" })),
@@ -237,7 +240,7 @@ export const getWines = cache(async (locale: string): Promise<WineView[]> => {
   const payload = await cms();
   const res = await payload.find({ collection: "wines", locale: lang, sort: "order", depth: 1, limit: 100 });
   return Promise.all(
-    (res.docs as unknown as CmsWine[]).map(async (w) => {
+    (res.docs as unknown as CmsWine[]).filter((w) => !w.hidden).map(async (w) => {
       const view = fromCms(w, lang);
       const m = w.image;
       const b = m && typeof m === "object" && m.filename && !process.env.BLOB_READ_WRITE_TOKEN ? await trimBottle(m.filename, String(m.filesize ?? 0)) : null;
@@ -283,7 +286,7 @@ export const getPosts = cache(async (locale: string): Promise<PostView[]> => {
   const lang = isLocale(locale) ? locale : "en";
   if (!useCms) return staticPosts(lang);
   const payload = await cms();
-  const res = await payload.find({ collection: "posts", locale: lang, sort: "-date", depth: 1, limit: 200 });
+  const res = await payload.find({ collection: "posts", locale: lang, sort: "-date", depth: 1, limit: 200, where: { hidden: { not_equals: true } } });
   const fallback = getDict(lang).news.categories;
   return (res.docs as unknown as CmsPost[]).map((p) => ({
     slug: p.slug,
@@ -343,7 +346,7 @@ export const getSiteMedia = cache(async (): Promise<SiteMedia> => {
 
 export type PersonView = { name: string; alt: string; role: string; quote: string; photo: string };
 
-type CmsPerson = { name: string; showName?: boolean | null; photo: Media; roleText?: Tx; quoteText?: Tx };
+type CmsPerson = { name: string; nameText?: Tx; showName?: boolean | null; photo: Media; roleText?: Tx; quoteText?: Tx };
 
 export const getPeople = cache(async (locale: string): Promise<PersonView[]> => {
   const lang = isLocale(locale) ? locale : "en";
@@ -351,7 +354,10 @@ export const getPeople = cache(async (locale: string): Promise<PersonView[]> => 
   const payload = await cms();
   const res = await payload.find({ collection: "people", sort: "order", depth: 1, limit: 50 });
   return (res.docs as unknown as CmsPerson[])
-    .map((p) => ({ name: p.showName === false ? "" : p.name, alt: p.name, role: txt(p.roleText, lang), quote: txt(p.quoteText, lang), photo: mediaUrl(p.photo) }))
+    .map((p) => {
+      const name = txt(p.nameText, lang) || p.name;
+      return { name: p.showName === false ? "" : name, alt: name, role: txt(p.roleText, lang), quote: txt(p.quoteText, lang), photo: mediaUrl(p.photo) };
+    })
     .filter((p) => p.photo);
 });
 

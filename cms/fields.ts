@@ -61,7 +61,7 @@ export const term = (name: string, label: { en: string; ro: string }, group: str
     hasMany: Boolean(opts.hasMany),
     required: Boolean(opts.required),
     label,
-    filterOptions: { group: { equals: group } },
+    filterOptions: { or: [{ group: { equals: group } }, { group: { exists: false } }] },
     admin: { allowCreate: true, ...(opts.width ? { width: opts.width } : {}) },
   }) as Field;
 

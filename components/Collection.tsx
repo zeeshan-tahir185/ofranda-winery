@@ -14,7 +14,7 @@ export default function Collection({ items, locale }: { items: WineView[]; local
       slug: wine.slug,
       name: wine.name,
       vintage: wine.vintage,
-      type: t.style,
+      type: wine.type || t.style,
       edition: wine.limited ? t.edition : undefined,
       grapes: wine.grapes,
       summary: wine.summary,

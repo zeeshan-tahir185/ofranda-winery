@@ -35,7 +35,7 @@ export default function ELabelView({ locale, wine, label }: { locale: string; wi
             <span className="el-dot" aria-hidden="true">
               •
             </span>
-            {d.wine.style}
+            {wine.type || d.wine.style}
           </p>
 
           <dl className="el-rows">

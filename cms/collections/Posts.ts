@@ -10,7 +10,11 @@ export const Posts: CollectionConfig = {
   admin: {
     group: l("News", "Noutăți"),
     useAsTitle: "listTitle",
-    defaultColumns: ["listTitle", "tag", "date"],
+    defaultColumns: ["listTitle", "tag", "date", "hidden"],
+    description: l(
+      "News articles, newest first. Tick Hidden from the website to keep an article as a draft or a test.",
+      "Articolele de noutăți, cele mai noi primele. Bifați Ascuns de pe site pentru a păstra un articol ca ciornă sau test.",
+    ),
   },
   access: { read: () => true },
   hooks: {
@@ -60,9 +64,10 @@ export const Posts: CollectionConfig = {
             { label: l("Press", "Presă"), value: "press" },
           ],
         },
-        { name: "date", type: "date", required: true, label: l("Date", "Data"), admin: { date: { pickerAppearance: "dayOnly" } } },
+        { name: "date", type: "date", required: true, label: l("Date", "Data"), admin: { date: { pickerAppearance: "dayOnly", displayFormat: "dd.MM.yyyy" } } },
       ],
     },
+    { name: "hidden", type: "checkbox", defaultValue: false, label: l("Hidden from the website (draft or test)", "Ascuns de pe site (ciornă sau test)") },
     { name: "image", type: "upload", relationTo: "media", required: true, label: l("Photo", "Fotografie") },
     {
       name: "gallery",

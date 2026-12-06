@@ -61,6 +61,6 @@ export const Media: CollectionConfig = {
       label: l("Used on", "Folosită în"),
       admin: { readOnly: true, position: "sidebar", description: l("Where this file appears on the website. Updated automatically.", "Unde apare acest fișier pe site. Actualizat automat.") },
     },
-    { name: "alt", type: "text", localized: true, label: l("Description", "Descriere") },
+    { name: "alt", type: "text", localized: true, label: l("Description", "Descriere"), admin: { hidden: true } },
   ],
 };

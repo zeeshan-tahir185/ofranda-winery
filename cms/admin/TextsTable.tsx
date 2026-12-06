@@ -10,29 +10,31 @@ import de from "../../lib/dict/de";
 import ru from "../../lib/dict/ru";
 import { getPath, langs, type Lang, type TextContent } from "../../lib/textmap";
 import { sectionRows, textSections } from "../../lib/text-sections";
+import { rowNames } from "./rowNames";
 
 const dicts = { ro, en, fr, de, ru };
 
-const words = (key: string) =>
+const words = (key: string, ro: number) =>
   /^\d+$/.test(key)
     ? `#${Number(key) + 1}`
-    : key
+    : rowNames[key]?.[ro] ??
+      key
         .replace(/([a-z])([A-Z])/g, "$1 $2")
         .replace(/[-_]/g, " ")
         .replace(/^./, (c) => c.toUpperCase());
 
-const rowLabel = (path: string, keys: string[]) => {
+const rowLabel = (path: string, keys: string[], ro: number) => {
   const key = keys.find((k) => path === k || path.startsWith(`${k}.`)) ?? path.split(".")[0];
   const rest = path === key ? key.split(".").slice(-1) : path.slice(key.length + 1).split(".");
   const out: string[] = [];
   for (let i = 0; i < rest.length; i++) {
     const next = rest[i + 1];
     if ((rest[i] === "sections" || rest[i] === "body") && next !== undefined && /^\d+$/.test(next)) {
-      out.push(`${rest[i] === "sections" ? "Block" : "Paragraph"} ${Number(next) + 1}`);
+      out.push(`${rest[i] === "sections" ? (ro ? "Bloc" : "Block") : ro ? "Paragraf" : "Paragraph"} ${Number(next) + 1}`);
       i++;
-    } else out.push(words(rest[i]));
+    } else out.push(words(rest[i], ro));
   }
-  return out.join(" · ") || words(path);
+  return out.join(" · ") || words(path, ro);
 };
 
 export const TextsTable: JSONFieldClientComponent = ({ path }) => {
@@ -111,7 +113,7 @@ export const TextsTable: JSONFieldClientComponent = ({ path }) => {
         {visible.map((p) => (
           <div className="ot__row" role="row" key={p}>
             <span className="ot__label" role="rowheader" title={p}>
-              {rowLabel(p, section.keys)}
+              {rowLabel(p, section.keys, i18n.language === "ro" ? 1 : 0)}
             </span>
             {langs.map((lang) => {
               const text = cell(p, lang);

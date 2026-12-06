@@ -1,7 +1,54 @@
-import type { CollectionConfig, Field } from "payload";
+import type { CollectionBeforeChangeHook, CollectionConfig, Field } from "payload";
 import { hidden, l, lines, measureRows, pairs, specRows, term, tx } from "../fields";
 import { refreshSite } from "../revalidate";
 import { queueMediaUsage } from "../media-usage";
+
+const termGroups: [string, string][] = [
+  ["typeTerm", "type"],
+  ["noteTerms", "vinification"],
+  ["profileTerms", "profile"],
+  ["pairingTerms", "pairing"],
+  ["vinificationRows.attribute", "label"],
+  ["vinificationRows.unit", "unit"],
+  ["vinificationRows.word", "value"],
+  ["terroirRows.attribute", "label"],
+  ["terroirRows.unit", "unit"],
+  ["terroirRows.word", "value"],
+  ["servingRows.attribute", "label"],
+  ["servingRows.unit", "unit"],
+  ["servingRows.word", "value"],
+  ["so2Rows.parameter", "label"],
+  ["so2Rows.unit", "unit"],
+  ["nutritionRows.parameter", "label"],
+  ["nutritionRows.unit", "unit"],
+  ["nutritionRows.unit2", "unit"],
+  ["labRows.parameter", "label"],
+  ["labRows.unit", "unit"],
+];
+
+const termId = (v: unknown) => (v && typeof v === "object" ? (v as { id?: unknown }).id : v);
+
+const groupNewTerms: CollectionBeforeChangeHook = async ({ data, req }) => {
+  const byGroup = new Map<string, Set<number | string>>();
+  for (const [path, group] of termGroups) {
+    const [field, sub] = path.split(".");
+    const raw = sub ? ((data?.[field] ?? []) as Record<string, unknown>[]).map((r) => r?.[sub]) : [data?.[field]].flat();
+    for (const v of raw) {
+      const id = termId(v);
+      if (typeof id === "number" || typeof id === "string") (byGroup.get(group) ?? byGroup.set(group, new Set()).get(group)!).add(id);
+    }
+  }
+  for (const [group, ids] of byGroup) {
+    await req.payload.update({
+      collection: "terms",
+      where: { and: [{ id: { in: [...ids] } }, { group: { exists: false } }] },
+      data: { group: group as "type" },
+      depth: 0,
+      req,
+    });
+  }
+  return data;
+};
 
 export const Wines: CollectionConfig = {
   slug: "wines",
@@ -10,10 +57,11 @@ export const Wines: CollectionConfig = {
   admin: {
     group: l("Wines", "Vinuri"),
     useAsTitle: "name",
-    defaultColumns: ["name", "vintage", "pageLive", "order"],
+    defaultColumns: ["name", "vintage", "pageLive", "hidden", "order"],
   },
   access: { read: () => true },
   hooks: {
+    beforeChange: [groupNewTerms],
     afterChange: [
       ({ req }) => {
         refreshSite();
@@ -38,6 +86,13 @@ export const Wines: CollectionConfig = {
             {
               type: "row",
               fields: [
+                { name: "pageLive", type: "checkbox", defaultValue: false, label: l("Dedicated wine page is live", "Pagina dedicată este publicată") },
+                { name: "hidden", type: "checkbox", defaultValue: false, label: l("Hidden from the website (draft or test)", "Ascuns de pe site (ciornă sau test)") },
+              ],
+            },
+            {
+              type: "row",
+              fields: [
                 { name: "name", type: "text", required: true, label: l("Name", "Denumire"), admin: { width: "40%" } },
                 {
                   name: "slug",
@@ -51,7 +106,13 @@ export const Wines: CollectionConfig = {
                 { name: "vintage", type: "text", required: true, label: l("Vintage", "Anul recoltei"), admin: { width: "25%" } },
               ],
             },
-            { name: "grapes", type: "text", required: true, label: l("Grape varieties", "Soiuri de struguri") },
+            {
+              type: "row",
+              fields: [
+                term("typeTerm", l("Wine type (e.g. dry red wine, sparkling wine)", "Tipul vinului (de ex. vin roșu sec, vin spumant)"), "type", { width: "50%" }),
+                { name: "grapes", type: "text", required: true, label: l("Grape varieties", "Soiuri de struguri"), admin: { width: "50%" } },
+              ],
+            },
             {
               type: "row",
               fields: [
@@ -66,7 +127,6 @@ export const Wines: CollectionConfig = {
                 { name: "organic", type: "checkbox", label: l("Organic (green leaf)", "Ecologic (frunza verde)") },
                 { name: "biodynamic", type: "checkbox", label: l("Biodynamic (BIODYVIN logo)", "Biodinamic (logo BIODYVIN)") },
                 { name: "limited", type: "checkbox", label: l("First bottling · Limited edition", "Prima îmbuteliere · Colecție limitată") },
-                { name: "pageLive", type: "checkbox", label: l("Dedicated wine page is live", "Pagina dedicată este publicată") },
               ],
             },
             {
@@ -91,16 +151,18 @@ export const Wines: CollectionConfig = {
           ],
         },
         {
-          label: l("Main page banner", "Banner pagina principală"),
+          label: l("Home banner", "Banner acasă"),
+          description: l("What the wine slider on the home page shows for this wine.", "Ce arată sliderul de vinuri de pe pagina principală pentru acest vin."),
           fields: [
-            tx("bannerText", l("Text", "Text"), true),
-            term("noteTerms", l("Vinification points (from the dictionary)", "Puncte vinificație (din dicționar)"), "value", { hasMany: true }),
+            tx("bannerText", l("Short text", "Text scurt"), true),
+            term("noteTerms", l("Vinification points", "Puncte de vinificație"), "vinification", { hasMany: true }),
             hidden({ name: "summary", type: "textarea", localized: true }),
             hidden(lines("notes", l("Vinification points", "Puncte vinificație"))),
           ],
         },
         {
-          label: l("Wine page", "Pagina vinului"),
+          label: l("Page: text", "Pagina: text"),
+          description: l("The four Page tabs fill the wine's own page, shown once 'Dedicated wine page is live' is ticked in the Wine tab.", "Cele patru file Pagina completează pagina proprie a vinului, afișată după ce bifați „Pagina dedicată este publicată” în fila Vin."),
           fields: [
             tx("introText", l("Intro text", "Text introductiv"), true),
             tx("vintageText", l("Vintage note", "Despre recoltă"), true),
@@ -109,7 +171,7 @@ export const Wines: CollectionConfig = {
               label: l("Character", "Caracter"),
               fields: [
                 tx("segmentText", l("Collection", "Colecție")),
-                term("profileTerms", l("Profile words", "Profil"), "value", { hasMany: true }),
+                term("profileTerms", l("Profile words", "Cuvinte de profil"), "profile", { hasMany: true }),
                 tx("bodyText", l("Body", "Corpolență")),
                 {
                   name: "body",
@@ -133,24 +195,30 @@ export const Wines: CollectionConfig = {
                   fields: [
                     { name: "ageingFrom", type: "number", label: l("Drinking window from (year)", "Perioada optimă de consum de la (an)") },
                     { name: "ageingTo", type: "number", label: l("Drinking window to (year)", "Perioada optimă de consum până la (an)") },
-                    { name: "bottled", type: "date", label: l("Bottling date", "Data îmbutelierii"), admin: { date: { pickerAppearance: "dayOnly" } } },
+                    { name: "bottled", type: "date", label: l("Bottling date", "Data îmbutelierii"), admin: { date: { pickerAppearance: "dayOnly", displayFormat: "dd.MM.yyyy" } } },
                   ],
                 },
               ],
             },
-            specRows("vinificationRows", l("Vinification", "Vinificație")),
-            specRows("terroirRows", l("Terroir", "Terroir")),
+          ],
+        },
+        {
+          label: l("Page: vinification", "Pagina: vinificație"),
+          fields: [specRows("vinificationRows", l("Vinification", "Vinificație")), specRows("terroirRows", l("Terroir", "Terroir"))],
+        },
+        {
+          label: l("Page: serving and food", "Pagina: servire și mâncare"),
+          fields: [
             specRows("servingRows", l("Serving", "Servire")),
-            term("pairingTerms", l("Food pairing", "Asociere culinară"), "value", { hasMany: true }),
-            {
-              type: "collapsible",
-              label: l("Ingredients & nutrition", "Ingrediente și valori nutriționale"),
-              fields: [
-                tx("ingredientsText", l("Ingredients", "Ingrediente")),
-                { ...measureRows("so2Rows", l("Sulphur dioxide", "Dioxid de sulf")), maxRows: 1 } as Field,
-                measureRows("nutritionRows", l("Nutritional values per 100 ml", "Valori nutriționale per 100 ml"), true),
-              ],
-            },
+            term("pairingTerms", l("Food pairing", "Asociere culinară"), "pairing", { hasMany: true }),
+          ],
+        },
+        {
+          label: l("Page: ingredients", "Pagina: ingrediente"),
+          fields: [
+            tx("ingredientsText", l("Ingredients", "Ingrediente")),
+            { ...measureRows("so2Rows", l("Sulphur dioxide", "Dioxid de sulf")), maxRows: 1 } as Field,
+            measureRows("nutritionRows", l("Nutritional values per 100 ml", "Valori nutriționale per 100 ml"), true),
             measureRows("labRows", l("Laboratory parameters", "Parametri de laborator")),
             hidden({ name: "pageSummary", type: "textarea", localized: true }),
             hidden({ name: "vintageNote", type: "textarea", localized: true }),
@@ -174,7 +242,7 @@ export const Wines: CollectionConfig = {
           ],
         },
         {
-          label: l("SEO (Google)", "SEO (Google)"),
+          label: l("SEO", "SEO"),
           description: l(
             "What Google shows for this wine page. Title: up to 60 characters. Description: 120–160 characters. Leave empty to use the wine name and a shortened intro text.",
             "Ce afișează Google pentru pagina acestui vin. Titlu: până la 60 de caractere. Descriere: 120–160 de caractere. Lăsați gol pentru a folosi numele vinului și textul introductiv scurtat.",
@@ -184,8 +252,8 @@ export const Wines: CollectionConfig = {
         {
           label: l("E-label", "Etichetă electronică"),
           description: l(
-            "EU e-labels for the QR codes on the bottles. Add one e-label per lot: each has its own barcode and its own link, ofranda.com/<language>/e-label/<link name>/<lot>, for example /ro/e-label/cabernet-sauvignon/l003. Volume, bottles and alcohol come from the bottle format with the same lot, the nutrition table from the Wine page tab. The short link ofranda.com/<language>/e-label/<link name> opens E-label 1.",
-            "Etichete electronice UE pentru codurile QR de pe sticle. Adăugați câte o etichetă pentru fiecare lot: fiecare are propriul cod de bare și propriul link, ofranda.com/<limbă>/e-label/<nume link>/<lot>, de exemplu /ro/e-label/cabernet-sauvignon/l003. Volumul, numărul de sticle și alcoolul sunt preluate din formatul de sticlă cu același lot, iar tabelul nutrițional din fila Pagina vinului. Linkul scurt ofranda.com/<limbă>/e-label/<nume link> deschide Eticheta 1.",
+            "EU e-labels for the QR codes on the bottles. Add one e-label per lot: each has its own barcode and its own link, ofranda.com/<language>/e-label/<link name>/<lot>, for example /ro/e-label/cabernet-sauvignon/l003. Volume, bottles and alcohol come from the bottle format with the same lot, the nutrition table from the tab Page: ingredients. The short link ofranda.com/<language>/e-label/<link name> opens E-label 1.",
+            "Etichete electronice UE pentru codurile QR de pe sticle. Adăugați câte o etichetă pentru fiecare lot: fiecare are propriul cod de bare și propriul link, ofranda.com/<limbă>/e-label/<nume link>/<lot>, de exemplu /ro/e-label/cabernet-sauvignon/l003. Volumul, numărul de sticle și alcoolul sunt preluate din formatul de sticlă cu același lot, iar tabelul nutrițional din fila Pagina: ingrediente. Linkul scurt ofranda.com/<limbă>/e-label/<nume link> deschide Eticheta 1.",
           ),
           fields: [
             {
@@ -219,7 +287,7 @@ export const Wines: CollectionConfig = {
             },
             hidden({ name: "labelLive", type: "checkbox" }),
             hidden({ name: "ean", type: "text" }),
-            tx("eIngredients", l("Ingredients", "Ingrediente")),
+            tx("eIngredients", l("Ingredients on the e-label (leave empty to use the ingredients from the tab Page: ingredients)", "Ingrediente pe eticheta electronică (lăsați gol pentru a folosi ingredientele din fila Pagina: ingrediente)")),
             tx("eAllergens", l("Allergens", "Alergeni")),
             {
               name: "recycling",

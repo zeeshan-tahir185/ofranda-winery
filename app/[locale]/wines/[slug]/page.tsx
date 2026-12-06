@@ -149,7 +149,7 @@ export default async function WinePage({ params }: Params) {
           </div>
 
           <div className="vp__intro">
-            <p className="vp__kicker">{t.style}</p>
+            <p className="vp__kicker">{wine.type || t.style}</p>
             <p className="vp__grapes">{wine.grapes}</p>
             <p className="vp__summary">{page.summary}</p>
             {page.vintageNote && <p className="vp__note">{page.vintageNote}</p>}
@@ -301,7 +301,7 @@ export default async function WinePage({ params }: Params) {
         <div className="vp-print__top">
           <Image src={wine.image} alt="" width={wine.imageSize?.[0] ?? 380} height={wine.imageSize?.[1] ?? 1400} sizes="120px" loading="eager" className="vp-print__bottle" />
           <div>
-            <p className="vp-print__kicker">{t.style}</p>
+            <p className="vp-print__kicker">{wine.type || t.style}</p>
             <h2 className="vp-print__name">
               {wine.name} <em>{wine.vintage}</em>
             </h2>

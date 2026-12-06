@@ -1,17 +1,22 @@
 import Image from "next/image";
 import { getSiteMedia } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
+import { videoFrame } from "@/lib/videoFrame";
 
 export default async function Land({ locale }: { locale: string }) {
   const l = getDict(locale).land;
   const media = await getSiteMedia();
+  const frame = media.landVideo ? await videoFrame(media.landVideo) : "";
   return (
     <section className="land screen" id="land" data-tone="dark" aria-labelledby="land-title">
       <div className="land__bg">
         {media.landVideo ? (
-          <video className="land__video" autoPlay muted loop playsInline preload="metadata">
-            <source src={media.landVideo} type="video/mp4" />
-          </video>
+          <>
+            {frame && <img className="land__video" src={frame} alt="" loading="lazy" />}
+            <video className="land__video" autoPlay muted loop playsInline preload="metadata">
+              <source src={media.landVideo} type="video/mp4" />
+            </video>
+          </>
         ) : (
           <Image src={media.landPhoto} alt={l.alt} fill sizes="100vw" className="land__still" />
         )}

@@ -24,10 +24,10 @@ const legalNote: [string, string] = [
 export const textSections: TextSection[] = [
   { id: "header", page: every, en: "Header and menu", ro: "Antet și meniu", keys: ["meta", "nav", "ui"], preview: "" },
   { id: "footer", page: every, en: "Footer and social links", ro: "Subsol și rețele sociale", keys: ["footer", "company"], preview: "" },
-  { id: "hero", page: home, en: "Top banner (video)", ro: "Banner principal (video)", keys: ["hero"], preview: "" },
+  { id: "hero", page: home, en: "Top banner (video)", ro: "Banner principal (video)", keys: ["hero"], skip: ["hero.since", "hero.coords"], preview: "" },
   { id: "philosophy", page: home, en: "Philosophy", ro: "Filosofia", keys: ["philosophy"], preview: "#philosophy" },
   { id: "certifications", page: home, en: "Certifications", ro: "Certificări", keys: ["cert"], preview: "#certified" },
-  { id: "wines", page: home, en: "Wines and wine pages", ro: "Vinuri și paginile vinurilor", keys: ["winesSection", "wine"], preview: "#wines" },
+  { id: "wines", page: home, en: "Wines and wine pages", ro: "Vinuri și paginile vinurilor", keys: ["winesSection", "wine"], skip: ["wine.style", "wine.prev", "winesSection.others"], preview: "#wines" },
   { id: "people", page: home, en: "Story and people", ro: "Povestea și oamenii", keys: ["people"], skip: ["people.timeline"], preview: "#people" },
   { id: "land", page: home, en: "Land", ro: "Pământul", keys: ["land"], preview: "#land" },
   { id: "process", page: home, en: "OFRANDA in pictures", ro: "OFRANDA în imagini", keys: ["process"], preview: "#process" },
@@ -41,7 +41,7 @@ export const textSections: TextSection[] = [
   { id: "elabel", page: pages, en: "E-label pages", ro: "Paginile etichetei electronice", keys: ["eLabel"], preview: "" },
   { id: "notFound", page: pages, en: "Page not found (404)", ro: "Pagina negăsită (404)", keys: ["notFound"], preview: "" },
   { id: "gate", page: popups, en: "Age check", ro: "Verificarea vârstei", keys: ["gate"], preview: "" },
-  { id: "consent", page: popups, en: "Cookie banner", ro: "Bannerul cookie", keys: ["consent"], preview: "" },
+  { id: "consent", page: popups, en: "Cookie banner", ro: "Bannerul cookie", keys: ["consent"], skip: ["consent.settings"], preview: "" },
 ];
 
 export const sectionName = (s: TextSection, i: number) => `${String(i + 1).padStart(2, "0")} · ${s.page[0]} · ${s.en} / ${s.page[1]} · ${s.ro}`;

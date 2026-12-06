@@ -14,6 +14,11 @@ import * as migration_20261205_075541_wine_seo from './20261205_075541_wine_seo'
 import * as migration_20261205_140000_not_found_section from './20261205_140000_not_found_section';
 import * as migration_20261205_150000_certificates from './20261205_150000_certificates';
 import * as migration_20261205_160000_timeline_items from './20261205_160000_timeline_items';
+import * as migration_20261205_170000_wine_admin_groups from './20261205_170000_wine_admin_groups';
+import * as migration_20261205_170100_wine_terms_data from './20261205_170100_wine_terms_data';
+import * as migration_20261205_170200_admin_review from './20261205_170200_admin_review';
+import * as migration_20261205_170300_people_names from './20261205_170300_people_names';
+import * as migration_20261205_170400_checkbox_defaults from './20261205_170400_checkbox_defaults';
 
 export const migrations = [
   {
@@ -94,6 +99,31 @@ export const migrations = [
   {
     up: migration_20261205_160000_timeline_items.up,
     down: migration_20261205_160000_timeline_items.down,
-    name: '20261205_160000_timeline_items'
+    name: '20261205_160000_timeline_items',
+  },
+  {
+    up: migration_20261205_170000_wine_admin_groups.up,
+    down: migration_20261205_170000_wine_admin_groups.down,
+    name: '20261205_170000_wine_admin_groups',
+  },
+  {
+    up: migration_20261205_170100_wine_terms_data.up,
+    down: migration_20261205_170100_wine_terms_data.down,
+    name: '20261205_170100_wine_terms_data',
+  },
+  {
+    up: migration_20261205_170200_admin_review.up,
+    down: migration_20261205_170200_admin_review.down,
+    name: '20261205_170200_admin_review',
+  },
+  {
+    up: migration_20261205_170300_people_names.up,
+    down: migration_20261205_170300_people_names.down,
+    name: '20261205_170300_people_names',
+  },
+  {
+    up: migration_20261205_170400_checkbox_defaults.up,
+    down: migration_20261205_170400_checkbox_defaults.down,
+    name: '20261205_170400_checkbox_defaults'
   },
 ];
