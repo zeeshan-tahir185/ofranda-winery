@@ -30,7 +30,7 @@ export default function PostCard({
       style={delay ? { transitionDelay: `${delay}s` } : undefined}
     >
       <div className="post__img">
-        <Image src={post.image} alt={post.title} fill sizes={sizes} />
+        <Image src={post.image} alt={post.imageAlt || post.title} fill sizes={sizes} />
       </div>
       <p className="post__meta">
         <span>{post.categoryLabel}</span>

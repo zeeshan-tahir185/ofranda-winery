@@ -6,7 +6,7 @@ import { ArrowIcon } from "./Icons";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export default function Gallery({ images, alt, previous, next }: { images: string[]; alt: string; previous: string; next: string }) {
+export default function Gallery({ images, alts = [], alt, previous, next }: { images: string[]; alts?: string[]; alt: string; previous: string; next: string }) {
   const [index, setIndex] = useState(0);
   const start = useRef<number | null>(null);
   const count = images.length;
@@ -16,7 +16,7 @@ export default function Gallery({ images, alt, previous, next }: { images: strin
     return (
       <div className="gallery">
         <div className="gallery__frame">
-          <Image src={images[0]} alt={alt} fill priority sizes="(max-width: 1280px) 100vw, 1200px" />
+          <Image src={images[0]} alt={alts[0] || alt} fill priority sizes="(max-width: 1280px) 100vw, 1200px" />
         </div>
       </div>
     );
@@ -48,7 +48,7 @@ export default function Gallery({ images, alt, previous, next }: { images: strin
         <div className="gallery__track" style={{ transform: `translateX(${-index * 100}%)` }}>
           {images.map((src, i) => (
             <div className="gallery__slide" key={src + i} aria-hidden={i !== index}>
-              <Image src={src} alt={i === 0 ? alt : `${alt} · ${i + 1}`} fill priority={i === 0} sizes="(max-width: 1280px) 100vw, 1200px" draggable={false} />
+              <Image src={src} alt={alts[i] || (i === 0 ? alt : `${alt} · ${i + 1}`)} fill priority={i === 0} sizes="(max-width: 1280px) 100vw, 1200px" draggable={false} />
             </div>
           ))}
         </div>

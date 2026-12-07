@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import { BiodyvinMark, EcocertMark, EuLeaf } from "@/components/Logo";
 import { ArrowIcon } from "@/components/Icons";
-import { alternates, getDict, intlLocale } from "@/lib/i18n";
-import { getCertificates, getSiteMedia } from "@/lib/data";
+import { getDict, intlLocale } from "@/lib/i18n";
+import { altOf, getCertificates, getSiteMedia } from "@/lib/data";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -16,7 +17,7 @@ const formatHa = (locale: string, ha: number) =>
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const c = getDict(locale).certPage;
-  return { title: c.title, description: c.description, alternates: alternates(locale, "/certifications") };
+  return pageMeta(locale, "/certifications", c.title, c.description);
 }
 
 export default async function CertificationsPage({ params }: Params) {
@@ -29,7 +30,7 @@ export default async function CertificationsPage({ params }: Params) {
   const groups = (["bdv", "eco"] as const).map((type) => ({ type, docs: certDocs.filter((d) => d.type === type).sort((x, y) => Number(y.year) - Number(x.year)) }));
   return (
     <>
-      <PageHero locale={locale} eyebrow={t.cert.eyebrow} image={media.certPageHero} crumbs={[{ label: c.title }]} />
+      <PageHero locale={locale} eyebrow={t.cert.eyebrow} image={media.certPageHero} alt={altOf(media, media.certPageHero, locale)} crumbs={[{ label: c.title }]} />
 
       <section className="certs paper" data-tone="light">
         <div className="certs__inner">
@@ -48,7 +49,7 @@ export default async function CertificationsPage({ params }: Params) {
                 </div>
                 <div>
                   <p className="cert-row__kicker">{g.type === "bdv" ? t.cert.bdvKicker : `${t.cert.organic} · ${t.cert.since}`}</p>
-                  {g.type !== "bdv" && <h2 className="cert-row__title">{t.company.ecocertCode}</h2>}
+                  {g.type === "bdv" ? <h2 className="sr-only">{a.bdv}</h2> : <h2 className="cert-row__title">{t.company.ecocertCode}</h2>}
                   <p className="body">{g.type === "bdv" ? c.biodyvin : c.ecocert}</p>
                 </div>
               </header>

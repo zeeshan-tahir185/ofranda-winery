@@ -76,7 +76,6 @@ for (const [i, wine] of wines.entries()) {
       order: i + 1,
       organic: wine.organic,
       biodynamic: wine.biodynamic,
-      limited: wine.limited,
       pageLive: !wine.soon,
       formats: wine.formats.map((f) => ({ litres: f.litres, alcohol: f.alcohol, bottles: f.bottles, lot: f.lot })),
       bottled: wine.bottled,

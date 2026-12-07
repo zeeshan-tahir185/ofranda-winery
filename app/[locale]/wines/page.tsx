@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { Breadcrumbs } from "@/components/PageHero";
 import Title from "@/components/Title";
 import VintageRow from "@/components/VintageRow";
 import { ArrowIcon } from "@/components/Icons";
-import { alternates, formatAlcohol, getDict } from "@/lib/i18n";
+import { formatAlcohol, getDict } from "@/lib/i18n";
 import { mainAlcohol } from "@/lib/content";
 import { getWines } from "@/lib/data";
+import JsonLd from "@/components/JsonLd";
+import { graph, wineList } from "@/lib/schema";
+import { site } from "@/lib/content";
 
 type Params = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const c = getDict(locale).collectionPage;
-  return { title: c.pageTitle, description: c.description, alternates: alternates(locale, "/wines") };
+  return pageMeta(locale, "/wines", c.pageTitle, c.description);
 }
 
 export default async function WinesPage({ params }: Params) {
@@ -27,6 +31,7 @@ export default async function WinesPage({ params }: Params) {
 
   return (
     <article className="allw paper" data-tone="light">
+      <JsonLd data={graph(wineList(locale, c.pageTitle, groups.flatMap((g) => g.wines), `${site.url}/${locale}/wines`))} />
       <header className="allw__head">
         <Breadcrumbs locale={locale} items={[{ label: c.pageTitle }]} />
         <p className="eyebrow" data-reveal>
@@ -52,7 +57,7 @@ export default async function WinesPage({ params }: Params) {
               const inner = (
                 <>
                   <span className="wcard__stage">
-                    <Image src={w.image} alt={`${w.name} ${w.vintage}`} width={w.imageSize?.[0] ?? 380} height={w.imageSize?.[1] ?? 1400} sizes="(max-width: 767px) 120px, 160px" className="wcard__img" />
+                    <Image src={w.image} alt={w.imageAlt || `${w.name} ${w.vintage}`} width={w.imageSize?.[0] ?? 380} height={w.imageSize?.[1] ?? 1400} sizes="(max-width: 767px) 120px, 160px" className="wcard__img" />
                   </span>
                   <span className="wcard__name">{w.name}</span>
                   <span className="wcard__meta">{[w.vintage, alcohol !== undefined ? formatAlcohol(locale, alcohol) : ""].filter(Boolean).join(" · ")}</span>

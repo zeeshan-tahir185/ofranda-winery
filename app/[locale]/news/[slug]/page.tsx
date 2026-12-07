@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import NewsArticle from "@/components/NewsArticle";
-import { alternates } from "@/lib/i18n";
+import { pageMeta } from "@/lib/seo";
 import { locales } from "@/lib/content";
 import { getPosts, newsPages } from "@/lib/data";
 
@@ -16,12 +16,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, slug } = await params;
   const post = (await getPosts(locale)).find((p) => p.slug === slug);
   if (!post) return {};
-  return {
-    title: post.title,
-    description: post.text,
-    alternates: alternates(locale, `/news/${slug}`),
-    openGraph: { type: "article", title: post.title, description: post.text, images: [post.image] },
-  };
+  return pageMeta(locale, `/news/${slug}`, post.title, post.text, { type: "article", images: [post.image], publishedTime: post.iso, modifiedTime: post.updated || post.iso });
 }
 
 export default async function Article({ params }: Params) {

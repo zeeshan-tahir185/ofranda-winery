@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getSiteMedia } from "@/lib/data";
+import { altOf, getSiteMedia } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
 import { videoFrame } from "@/lib/videoFrame";
 
@@ -18,7 +18,7 @@ export default async function Land({ locale }: { locale: string }) {
             </video>
           </>
         ) : (
-          <Image src={media.landPhoto} alt={l.alt} fill sizes="100vw" className="land__still" />
+          <Image src={media.landPhoto} alt={altOf(media, media.landPhoto, locale) || l.alt} fill sizes="100vw" className="land__still" />
         )}
       </div>
       <div className="land__shade" />

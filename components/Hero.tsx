@@ -1,6 +1,6 @@
 import { getDict } from "@/lib/i18n";
 import { preload } from "react-dom";
-import { getSiteMedia } from "@/lib/data";
+import { altOf, getSiteMedia } from "@/lib/data";
 import { videoFrame } from "@/lib/videoFrame";
 
 export default async function Hero({ locale }: { locale: string }) {
@@ -27,7 +27,7 @@ export default async function Hero({ locale }: { locale: string }) {
             </video>
           </>
         ) : (
-          <img className="hero__video" src={poster} alt="" fetchPriority="high" />
+          <img className="hero__video" src={poster} alt={altOf(media, media.heroPhoto, locale)} fetchPriority="high" />
         )}
         <div className="hero__shade" />
         <div className="grain" />

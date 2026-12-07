@@ -27,7 +27,7 @@ export const textSections: TextSection[] = [
   { id: "hero", page: home, en: "Top banner (video)", ro: "Banner principal (video)", keys: ["hero"], skip: ["hero.since", "hero.coords"], preview: "" },
   { id: "philosophy", page: home, en: "Philosophy", ro: "Filosofia", keys: ["philosophy"], preview: "#philosophy" },
   { id: "certifications", page: home, en: "Certifications", ro: "Certificări", keys: ["cert"], preview: "#certified" },
-  { id: "wines", page: home, en: "Wines and wine pages", ro: "Vinuri și paginile vinurilor", keys: ["winesSection", "wine"], skip: ["wine.style", "wine.prev", "winesSection.others"], preview: "#wines" },
+  { id: "wines", page: home, en: "Wines and wine pages", ro: "Vinuri și paginile vinurilor", keys: ["winesSection", "wine"], skip: ["wine.style", "wine.prev", "wine.edition", "winesSection.others"], preview: "#wines" },
   { id: "people", page: home, en: "Story and people", ro: "Povestea și oamenii", keys: ["people"], skip: ["people.timeline"], preview: "#people" },
   { id: "land", page: home, en: "Land", ro: "Pământul", keys: ["land"], preview: "#land" },
   { id: "process", page: home, en: "OFRANDA in pictures", ro: "OFRANDA în imagini", keys: ["process"], preview: "#process" },

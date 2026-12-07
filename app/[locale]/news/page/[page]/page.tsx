@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import NewsList from "@/components/NewsList";
-import NewsRow from "@/components/NewsRow";
-import Pager from "@/components/Pager";
-import { alternates, getDict } from "@/lib/i18n";
+import { pageMeta } from "@/lib/seo";
+import { notFound, permanentRedirect } from "next/navigation";
+import { getDict } from "@/lib/i18n";
 import { locales } from "@/lib/content";
-import { getNewsCategories, getPosts, newsPageSize, newsPages } from "@/lib/data";
+import { getPosts, newsPages } from "@/lib/data";
+import NewsArchive from "@/components/NewsArchive";
 
 type Params = { params: Promise<{ locale: string; page: string }> };
 
@@ -20,39 +19,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, page } = await params;
   const t = getDict(locale);
   const n = t.news;
-  return { title: `${n.pageTitle} · ${t.ui.page} ${page}`, description: `${n.description} ${t.ui.page} ${page}.`, alternates: alternates(locale, `/news/page/${page}`) };
+  return pageMeta(locale, `/news/page/${page}`, `${n.pageTitle} · ${t.ui.page} ${page}`, `${n.description} ${t.ui.page} ${page}.`);
 }
 
-export default async function NewsArchive({ params }: Params) {
+export default async function NewsArchivePage({ params }: Params) {
   const { locale, page } = await params;
-  const t = getDict(locale);
-  const posts = await getPosts(locale);
-  const categories = await getNewsCategories(locale);
-  const pages = newsPages(posts);
   const current = pageNumber(page);
-  if (current < 2 || current > pages) notFound();
-  const start = 1 + (current - 2) * newsPageSize;
-  const onPage = new Set(posts.slice(start, start + newsPageSize).map((p) => p.slug));
-
-  return (
-    <section className="archive paper" data-tone="light">
-      <div className="article__inner">
-        <header className="archive__head">
-          <p className="eyebrow">{t.news.eyebrow}</p>
-          <h1 className="title archive__title">{t.news.pageTitle}</h1>
-          <p className="article__lead">{t.news.intro}</p>
-        </header>
-        <NewsList
-          label={t.ui.categories}
-          categories={[{ key: "all", label: t.news.categories.all }, ...categories.filter((c) => posts.some((p) => p.category === c.key))]}
-          items={posts.map((p) => ({
-            category: p.category,
-            onPage: onPage.has(p.slug),
-            node: <NewsRow key={p.slug} post={p} locale={locale} />,
-          }))}
-          pager={<Pager locale={locale} pages={pages} current={current} />}
-        />
-      </div>
-    </section>
-  );
+  if (current < 2) notFound();
+  if (current > newsPages(await getPosts(locale))) permanentRedirect(`/${locale}/news`);
+  return <NewsArchive locale={locale} current={current} />;
 }

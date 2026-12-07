@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { l } from "../fields";
+import { l, tx } from "../fields";
 import { refreshSite } from "../revalidate";
 import { mediaAreas, queueMediaUsage } from "../media-usage";
 
@@ -61,6 +61,13 @@ export const Media: CollectionConfig = {
       label: l("Used on", "Folosită în"),
       admin: { readOnly: true, position: "sidebar", description: l("Where this file appears on the website. Updated automatically.", "Unde apare acest fișier pe site. Actualizat automat.") },
     },
+    tx(
+      "altText",
+      l(
+        "Alt text: a short description of what the photo shows, for Google and screen readers (leave empty to use the article title or wine name)",
+        "Text alternativ (alt): o scurtă descriere a ceea ce arată fotografia, pentru Google și cititoarele de ecran (lăsați gol pentru a folosi titlul articolului sau numele vinului)",
+      ),
+    ),
     { name: "alt", type: "text", localized: true, label: l("Description", "Descriere"), admin: { hidden: true } },
   ],
 };

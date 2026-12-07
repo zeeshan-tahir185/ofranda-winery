@@ -4,7 +4,7 @@ const fr: Dict = {
   meta: {
     title: "Domaine OFRANDA | Vins Biologiques Certifiés ECOCERT",
     description:
-      "Le Domaine OFRANDA, situé à Stăuceni, en République de MOLDOVA, produit des vins artisanaux certifiés biologiques par ECOCERT. Vinification sans additifs, respect du terroir. Et troisième année de conversion biodynamique BIODYVIN.",
+      "Le domaine OFRANDA en Moldavie élabore des vins de collection de grande qualité à partir de cépages autochtones, selon les principes de la viticulture biologique.",
     keywords:
       "Domaine OFRANDA, vin biologique Moldavie, vins biologiques moldaves, vins artisanaux, domaine viticole Stăuceni, vins premium de Moldavie, ECOCERT MD-BIO-154, BIODYVIN, troisième année de conversion biodynamique, vinification naturelle, vin sans additifs, vins de la République de MOLDOVA",
   },
@@ -220,6 +220,7 @@ const fr: Dict = {
       bottles: "Bouteilles",
       lot: "Lot",
       vintage: "Millésime",
+      price: "Prix",
     },
     page: {
       character: "Caractère",
@@ -617,7 +618,7 @@ const fr: Dict = {
       },
       "legal-information": {
         title: "Mentions légales",
-        description: "Informations sur la société du Domaine Ofranda.",
+        description: "Informations légales sur le Domaine OFRANDA : raison sociale, IDNO, adresse et coordonnées du domaine viticole en Moldavie.",
         sections: [
           { heading: "Société", body: ["{legal}", "{idno}"] },
           { heading: "Adresse", body: ["{address}"] },

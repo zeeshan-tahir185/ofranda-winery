@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import LegalPage from "@/components/LegalPage";
 import { getLegal } from "@/lib/legal";
-import { alternates } from "@/lib/i18n";
 
 type Params = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const doc = getLegal(locale, "cookie-policy");
-  return { title: doc.title, description: doc.description, alternates: alternates(locale, "/cookie-policy") };
+  return pageMeta(locale, "/cookie-policy", doc.title, doc.description);
 }
 
 export default async function Page({ params }: Params) {

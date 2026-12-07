@@ -2,7 +2,7 @@ const en = {
   meta: {
     title: "OFRANDA Winery | ECOCERT Certified Organic Wines",
     description:
-      "OFRANDA Winery in Stăuceni, Republic of Moldova, produces artisanal wines certified organic by ECOCERT. Winemaking without additives, respect for terroir. BIODYVIN biodynamic conversion, year three.",
+      "OFRANDA Winery in Moldova crafts high-quality collectible wines from indigenous grape varieties, following organic viticulture practices.",
     keywords:
       "OFRANDA Winery, organic wine Moldova, Moldovan organic wines, artisanal wines, winery in Stăuceni, premium Moldovan wines, ECOCERT MD-BIO-154, BIODYVIN, biodynamic conversion year three, natural winemaking, wine without additives, wines from the Republic of Moldova",
   },
@@ -215,6 +215,7 @@ const en = {
       bottles: "Bottles",
       lot: "Lot",
       vintage: "Vintage",
+      price: "Price",
     },
     page: {
       character: "Character",
@@ -605,7 +606,7 @@ const en = {
       },
       "legal-information": {
         title: "Legal information",
-        description: "Company details for Ofranda Winery.",
+        description: "Legal information about OFRANDA Winery: company name, IDNO, registered address and contact details of the winery in Moldova.",
         sections: [
           { heading: "Company", body: ["{legal}", "{idno}"] },
           { heading: "Address", body: ["{address}"] },

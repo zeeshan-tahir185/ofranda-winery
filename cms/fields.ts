@@ -65,7 +65,7 @@ export const term = (name: string, label: { en: string; ro: string }, group: str
     admin: { allowCreate: true, ...(opts.width ? { width: opts.width } : {}) },
   }) as Field;
 
-export const specRows = (name: string, label: { en: string; ro: string }): Field => ({
+export const specRows = (name: string, label: { en: string; ro: string }, groups: string): Field => ({
   name,
   type: "array",
   label,
@@ -75,16 +75,16 @@ export const specRows = (name: string, label: { en: string; ro: string }): Field
     {
       type: "row",
       fields: [
-        term("attribute", l("Attribute", "Atribut"), "label", { required: true, width: "30%" }),
+        term("attribute", l("Attribute", "Atribut"), `${groups}Attr`, { required: true, width: "30%" }),
         { name: "value", type: "text", label: l("Value (numbers)", "Valoare (cifre)"), admin: { width: "16%" } },
-        term("unit", l("Unit / text after the value", "Unitate / text după valoare"), "unit", { width: "27%" }),
-        term("word", l("Or a value in words", "Sau valoare în cuvinte"), "value", { width: "27%" }),
+        term("unit", l("Unit / text after the value", "Unitate / text după valoare"), `${groups}Unit`, { width: "27%" }),
+        term("word", l("Or a value in words", "Sau valoare în cuvinte"), `${groups}Value`, { width: "27%" }),
       ],
     },
   ],
 });
 
-export const measureRows = (name: string, label: { en: string; ro: string }, second = false): Field => ({
+export const measureRows = (name: string, label: { en: string; ro: string }, groups: string, second = false): Field => ({
   name,
   type: "array",
   label,
@@ -94,14 +94,14 @@ export const measureRows = (name: string, label: { en: string; ro: string }, sec
     {
       type: "row",
       fields: [
-        term("parameter", l("Parameter", "Parametru"), "label", { required: true, width: second ? "28%" : "36%" }),
+        term("parameter", l("Parameter", "Parametru"), `${groups}Param`, { required: true, width: second ? "28%" : "36%" }),
         { name: "value", type: "text", label: l("Value", "Valoare"), admin: { width: second ? "12%" : "18%" } },
         { name: "uncertainty", type: "text", label: l("± Uncertainty", "± Incertitudine"), admin: { width: second ? "12%" : "18%" } },
-        term("unit", l("Unit", "Unitate"), "unit", { width: second ? "16%" : "28%" }),
+        term("unit", l("Unit", "Unitate"), `${groups}Unit`, { width: second ? "16%" : "28%" }),
         ...(second
           ? [
               { name: "value2", type: "text", label: l("Second value", "A doua valoare"), admin: { width: "14%" } } as Field,
-              term("unit2", l("Second unit", "A doua unitate"), "unit", { width: "18%" }),
+              term("unit2", l("Second unit", "A doua unitate"), `${groups}Unit`, { width: "18%" }),
             ]
           : []),
       ],

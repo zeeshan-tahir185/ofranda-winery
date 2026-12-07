@@ -41,15 +41,16 @@ type Props = {
   eyebrow: string;
   title?: readonly string[];
   image: string;
+  alt?: string;
   crumbs: Crumb[];
   intro?: string;
 };
 
-export default function PageHero({ locale, eyebrow, title, image, crumbs, intro }: Props) {
+export default function PageHero({ locale, eyebrow, title, image, alt = "", crumbs, intro }: Props) {
   return (
     <section className="page-hero" data-tone="dark">
       <div className="page-hero__bg" data-parallax="0.12">
-        <Image src={image} alt="" fill priority sizes="100vw" />
+        <Image src={image} alt={alt} fill priority sizes="100vw" />
       </div>
       <div className="page-hero__shade" />
       <div className="grain" />

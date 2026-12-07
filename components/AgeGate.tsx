@@ -18,7 +18,15 @@ export default function AgeGate({ locale, t, langLabel }: { locale: string; t: D
 
   useEffect(() => {
     const lenis = (window as unknown as { lenis?: { stop(): void; start(): void } | null }).lenis;
-    if (!qr && document.documentElement.dataset.age !== "ok") {
+    const root = document.documentElement;
+    if (root.dataset.age !== "ok") {
+      let until = Number((document.cookie.match(/(?:^|; )ofranda-age=([0-9]+)/) || [])[1] || 0);
+      try {
+        until = until || Number(localStorage.getItem("ofranda-age") || 0);
+      } catch {}
+      if (until > Date.now()) root.dataset.age = "ok";
+    }
+    if (!qr && root.dataset.age !== "ok") {
       lenis?.stop();
       document.documentElement.classList.add("gate-open");
     }
@@ -50,9 +58,9 @@ export default function AgeGate({ locale, t, langLabel }: { locale: string; t: D
 
         {stage !== "denied" ? (
           <div className="gate__body" key="ask">
-            <h2 id="gate-title" className="gate__title">
+            <p id="gate-title" className="gate__title">
               {t.title[0]} <em>{t.title[1]}</em>
-            </h2>
+            </p>
             <p className="gate__text">{t.text}</p>
             <div className="gate__actions">
               <button type="button" className="btn btn--solid" onClick={accept}>
@@ -65,9 +73,9 @@ export default function AgeGate({ locale, t, langLabel }: { locale: string; t: D
           </div>
         ) : (
           <div className="gate__body" key="denied">
-            <h2 id="gate-title" className="gate__title">
+            <p id="gate-title" className="gate__title">
               {t.deniedTitle[0]} <em>{t.deniedTitle[1]}</em>
-            </h2>
+            </p>
             <p className="gate__text">{t.deniedText}</p>
             <div className="gate__actions">
               <button type="button" className="btn btn--line" onClick={() => setStage("ask")}>

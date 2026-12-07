@@ -38,7 +38,7 @@ export const Posts: CollectionConfig = {
     ],
   },
   fields: [
-    tx("titleText", l("Title", "Titlu")),
+    tx("titleText", l("Title (main H1 heading, keep it short and clear)", "Titlu (titlul principal H1, scurt și clar)")),
     { name: "listTitle", type: "text", label: l("Title", "Titlu"), admin: { hidden: true } },
     {
       type: "row",
@@ -77,7 +77,14 @@ export const Posts: CollectionConfig = {
       label: l("More photos (shown in a slider after the main photo)", "Alte fotografii (apar în galerie după fotografia principală)"),
     },
     tx("introText", l("Short text", "Text scurt"), true),
-    tx("bodyText", l("Article text (leave an empty line between paragraphs)", "Textul articolului (lăsați un rând gol între paragrafe)"), true),
+    tx(
+      "bodyText",
+      l(
+        "Article text (leave an empty line between paragraphs; start a line with ## for a heading or ### for a subheading, the title above is the main H1 heading)",
+        "Textul articolului (lăsați un rând gol între paragrafe; începeți un rând cu ## pentru un subtitlu sau ### pentru un subtitlu mai mic, titlul de sus este titlul principal H1)",
+      ),
+      true,
+    ),
     hidden({ name: "title", type: "text", localized: true }),
     hidden({ name: "text", type: "textarea", localized: true }),
     hidden(lines("body", l("Paragraphs", "Paragrafe"))),

@@ -47,7 +47,7 @@ export default async function Footer({ locale }: { locale: string }) {
         </div>
 
         <div className="footer__col">
-          <h4>{f.useful}</h4>
+          <p className="footer__heading">{f.useful}</p>
           <a href={link("/our-story")}>{f.about}</a>
           <a href={link("/certifications")}>{f.certifications}</a>
           <a href={link("/wines")}>{f.wines}</a>
@@ -57,7 +57,7 @@ export default async function Footer({ locale }: { locale: string }) {
         </div>
 
         <div className="footer__col">
-          <h4>{f.social}</h4>
+          <p className="footer__heading">{f.social}</p>
           <div className="footer__social">
             {social.map((s) => {
               const Icon = icons[s.label as keyof typeof icons];
@@ -70,7 +70,7 @@ export default async function Footer({ locale }: { locale: string }) {
           </div>
           <LangMenu locale={locale} label={t.ui.language} className="lang--footer" />
           <div className="footer__certs">
-            <h4>{t.wine.page.certification}</h4>
+            <p className="footer__heading">{t.wine.page.certification}</p>
             <div className="footer__cert">
               <CertBadge kind="bio" />
               <span>

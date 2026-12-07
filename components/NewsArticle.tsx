@@ -5,8 +5,27 @@ import Gallery from "@/components/Gallery";
 import NewsRow from "@/components/NewsRow";
 import Pager from "@/components/Pager";
 import { formatDate, getDict } from "@/lib/i18n";
-import { site } from "@/lib/content";
 import type { PostView } from "@/lib/data";
+import { article, graph } from "@/lib/schema";
+
+const blocks = (body: string[]) =>
+  body.flatMap((part) => {
+    const out: { tag: "h2" | "h3" | "p"; text: string }[] = [];
+    let para: string[] = [];
+    const flush = () => {
+      if (para.length) out.push({ tag: "p", text: para.join(" ") });
+      para = [];
+    };
+    for (const line of part.split(/\r?\n/)) {
+      const m = line.match(/^\s*(#{1,3})\s+(.+)$/);
+      if (m) {
+        flush();
+        out.push({ tag: m[1].length === 3 ? "h3" : "h2", text: m[2].trim() });
+      } else para.push(line);
+    }
+    flush();
+    return out;
+  });
 
 export default function NewsArticle({
   post,
@@ -25,19 +44,9 @@ export default function NewsArticle({
   return (
     <>
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: post.title,
-          description: post.text,
-          datePublished: post.iso,
-          inLanguage: locale,
-          image: post.image.startsWith("http") ? post.image : `${site.url}${post.image}`,
-          author: { "@type": "Organization", name: site.name, url: site.url },
-          publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` } },
-          dateModified: post.iso,
-          mainEntityOfPage: `${site.url}/${locale}/news/${post.slug}`,
-        }}
+        data={graph(
+          article(locale, t, post),
+        )}
       />
       <article className="article paper" data-tone="light">
         <div className="article__inner">
@@ -50,11 +59,9 @@ export default function NewsArticle({
             <h1 className="title article__title">{post.title}</h1>
             <p className="article__lead">{post.text}</p>
           </header>
-          <Gallery images={[post.image, ...post.gallery]} alt={post.title} previous={t.ui.previous} next={t.ui.next} />
+          <Gallery images={[post.image, ...post.gallery]} alts={[post.imageAlt, ...post.galleryAlts]} alt={post.title} previous={t.ui.previous} next={t.ui.next} />
           <div className="article__body">
-            {post.body.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
+            {blocks(post.body).map((b, i) => (b.tag === "h2" ? <h2 key={i}>{b.text}</h2> : b.tag === "h3" ? <h3 key={i}>{b.text}</h3> : <p key={i}>{b.text}</p>))}
             <ShareBar title={post.title} t={t.ui} />
           </div>
 

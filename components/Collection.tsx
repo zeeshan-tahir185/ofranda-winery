@@ -15,7 +15,7 @@ export default function Collection({ items, locale }: { items: WineView[]; local
       name: wine.name,
       vintage: wine.vintage,
       type: wine.type || t.style,
-      edition: wine.limited ? t.edition : undefined,
+      edition: wine.edition ?? (wine.limited ? t.edition : undefined),
       grapes: wine.grapes,
       summary: wine.summary,
       notes: wine.notes,
@@ -25,6 +25,7 @@ export default function Collection({ items, locale }: { items: WineView[]; local
       biodynamic: wine.biodynamic,
       href: !wine.page ? undefined : `/${locale}/wines/${wine.slug}`,
       image: wine.image,
+      imageAlt: wine.imageAlt,
       imageSize: wine.imageSize,
     };
   });

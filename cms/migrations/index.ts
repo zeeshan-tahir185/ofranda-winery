@@ -19,6 +19,12 @@ import * as migration_20261205_170100_wine_terms_data from './20261205_170100_wi
 import * as migration_20261205_170200_admin_review from './20261205_170200_admin_review';
 import * as migration_20261205_170300_people_names from './20261205_170300_people_names';
 import * as migration_20261205_170400_checkbox_defaults from './20261205_170400_checkbox_defaults';
+import * as migration_20261206_082618_wine_badge from './20261206_082618_wine_badge';
+import * as migration_20261206_082700_wine_badge_data from './20261206_082700_wine_badge_data';
+import * as migration_20261206_090431_section_terms from './20261206_090431_section_terms';
+import * as migration_20261206_113242_media_alt_text from './20261206_113242_media_alt_text';
+import * as migration_20261206_114412_wine_price from './20261206_114412_wine_price';
+import * as migration_20261206_140000_legal_description from './20261206_140000_legal_description';
 
 export const migrations = [
   {
@@ -124,6 +130,36 @@ export const migrations = [
   {
     up: migration_20261205_170400_checkbox_defaults.up,
     down: migration_20261205_170400_checkbox_defaults.down,
-    name: '20261205_170400_checkbox_defaults'
+    name: '20261205_170400_checkbox_defaults',
+  },
+  {
+    up: migration_20261206_082618_wine_badge.up,
+    down: migration_20261206_082618_wine_badge.down,
+    name: '20261206_082618_wine_badge',
+  },
+  {
+    up: migration_20261206_082700_wine_badge_data.up,
+    down: migration_20261206_082700_wine_badge_data.down,
+    name: '20261206_082700_wine_badge_data',
+  },
+  {
+    up: migration_20261206_090431_section_terms.up,
+    down: migration_20261206_090431_section_terms.down,
+    name: '20261206_090431_section_terms',
+  },
+  {
+    up: migration_20261206_113242_media_alt_text.up,
+    down: migration_20261206_113242_media_alt_text.down,
+    name: '20261206_113242_media_alt_text',
+  },
+  {
+    up: migration_20261206_114412_wine_price.up,
+    down: migration_20261206_114412_wine_price.down,
+    name: '20261206_114412_wine_price',
+  },
+  {
+    up: migration_20261206_140000_legal_description.up,
+    down: migration_20261206_140000_legal_description.down,
+    name: '20261206_140000_legal_description',
   },
 ];

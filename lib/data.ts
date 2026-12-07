@@ -34,9 +34,9 @@ export type WineLabel = {
   extra: string;
 };
 
-export type WineView = Wine & { type?: string; imageSize?: [number, number]; summary?: string; notes: string[]; page?: WinePage; labels: WineLabel[]; seo?: { title: string; description: string } };
+export type WineView = Wine & { type?: string; imageAlt?: string; showPrice?: boolean; imageSize?: [number, number]; summary?: string; notes: string[]; page?: WinePage; labels: WineLabel[]; seo?: { title: string; description: string } };
 
-export type PostView = { slug: string; category: string; categoryLabel: string; iso: string; image: string; gallery: string[]; title: string; text: string; body: string[] };
+export type PostView = { slug: string; category: string; categoryLabel: string; iso: string; updated?: string; image: string; imageAlt: string; gallery: string[]; galleryAlts: string[]; title: string; text: string; body: string[] };
 
 
 const staticWines = (locale: string): WineView[] => {
@@ -70,7 +70,7 @@ const staticWines = (locale: string): WineView[] => {
 
 type Row = { label?: string | null; value?: string | null };
 type Line = { text?: string | null };
-type Media = { url?: string | null; filename?: string | null; filesize?: number | null } | number | null | undefined;
+type Media = { url?: string | null; filename?: string | null; filesize?: number | null; altText?: Tx } | number | null | undefined;
 
 const toPairs = (rows?: Row[] | null): Pair[] => (rows ?? []).map((r) => [r.label ?? "", r.value ?? ""]);
 
@@ -103,6 +103,8 @@ const pick = <T,>(fresh: T[], old: T[]) => (fresh.length ? fresh : old);
 const toLines = (rows?: Line[] | null) => (rows ?? []).map((r) => r.text ?? "").filter(Boolean);
 const mediaUrl = (m: Media) => (m && typeof m === "object" && m.url ? m.url.replace(/^https?:\/\/[^/]+(?=\/api\/media\/)/, "") : "");
 
+const mediaAlt = (m: Media, lang: Lang) => (m && typeof m === "object" ? txt(m.altText, lang) : "");
+
 type CmsWine = {
   slug: string;
   name: string;
@@ -112,9 +114,9 @@ type CmsWine = {
   tint?: string | null;
   organic?: boolean | null;
   biodynamic?: boolean | null;
-  limited?: boolean | null;
   pageLive?: boolean | null;
-  formats?: { litres: number; alcohol: number; bottles: number; lot: string }[] | null;
+  formats?: { litres: number; alcohol: number; bottles: number; lot: string; price?: number | null }[] | null;
+  showPrice?: boolean | null;
   bottled?: string | null;
   body?: string | null;
   ageingFrom?: number | null;
@@ -163,11 +165,12 @@ type CmsWine = {
   seoTitle?: Tx;
   seoDescription?: Tx;
   typeTerm?: Term;
+  badgeTerm?: Term;
   hidden?: boolean | null;
 };
 
 const fromCms = (w: CmsWine, lang: Lang): WineView => {
-  const formats: WineFormat[] = (w.formats ?? []).map((f) => ({ litres: f.litres, alcohol: f.alcohol, bottles: f.bottles, lot: f.lot }));
+  const formats: WineFormat[] = (w.formats ?? []).map((f) => ({ litres: f.litres, alcohol: f.alcohol, bottles: f.bottles, lot: f.lot, ...(typeof f.price === "number" ? { price: f.price } : {}) }));
   const live = Boolean(w.pageLive);
   const either = (g: Tx, old?: string | null) => (hasTx(g) ? txt(g, lang) : (old ?? ""));
   const so2 = w.so2Rows?.[0];
@@ -180,9 +183,12 @@ const fromCms = (w: CmsWine, lang: Lang): WineView => {
     grapes: w.grapes,
     organic: Boolean(w.organic),
     biodynamic: Boolean(w.biodynamic),
-    limited: Boolean(w.limited),
+    limited: false,
+    edition: tr(w.badgeTerm, lang) || undefined,
     formats,
     image: mediaUrl(w.image),
+    imageAlt: mediaAlt(w.image, lang) || undefined,
+    showPrice: Boolean(w.showPrice),
     tint: w.tint || "#2a1719",
     bottled: w.bottled ? w.bottled.slice(0, 10) : undefined,
     body: w.body ? Number(w.body) : undefined,
@@ -261,7 +267,7 @@ const staticPosts = (locale: string): PostView[] => {
   const posts = getDict(locale).news.posts;
   return news.map((n) => {
     const t = posts[n.slug as keyof typeof posts];
-    return { ...n, categoryLabel: getDict(locale).news.categories[n.category], gallery: [], title: t.title, text: t.text, body: t.body };
+    return { ...n, categoryLabel: getDict(locale).news.categories[n.category], imageAlt: "", gallery: [], galleryAlts: [], title: t.title, text: t.text, body: t.body };
   });
 };
 
@@ -280,6 +286,7 @@ type CmsPost = {
   titleText?: Tx;
   introText?: Tx;
   bodyText?: Tx;
+  updatedAt?: string | null;
 };
 
 export const getPosts = cache(async (locale: string): Promise<PostView[]> => {
@@ -293,8 +300,11 @@ export const getPosts = cache(async (locale: string): Promise<PostView[]> => {
     category: p.tag && typeof p.tag === "object" ? String(p.tag.id) : (p.category ?? ""),
     categoryLabel: p.tag && typeof p.tag === "object" ? txt(p.tag.nameText, lang) : p.category ? fallback[p.category] : "",
     iso: p.date.slice(0, 10),
+    updated: p.updatedAt ? p.updatedAt.slice(0, 10) : undefined,
     image: mediaUrl(p.image),
+    imageAlt: mediaAlt(p.image, lang),
     gallery: (p.gallery ?? []).map(mediaUrl).filter(Boolean),
+    galleryAlts: (p.gallery ?? []).filter((g) => mediaUrl(g)).map((g) => mediaAlt(g, lang)),
     title: hasTx(p.titleText) ? txt(p.titleText, lang) : (p.title ?? ""),
     text: hasTx(p.introText) ? txt(p.introText, lang) : (p.text ?? ""),
     body: hasTx(p.bodyText)
@@ -310,21 +320,29 @@ const singleSlots = ["heroVideo", "heroMobileVideo", "heroPhoto", "philosophyPho
 
 type SingleSlot = (typeof singleSlots)[number];
 
-export type SiteMedia = Record<SingleSlot, string> & { slides: string[]; mosaic: string[] };
+export type SiteMedia = Record<SingleSlot, string> & { slides: string[]; mosaic: string[]; alts: Record<string, Tx> };
+
+export const altOf = (media: SiteMedia, url: string, locale: string) => txt(media.alts[url], isLocale(locale) ? locale : "en");
 
 export const getSiteMedia = cache(async (): Promise<SiteMedia> => {
   const found: Partial<Record<SingleSlot, string>> & { slides: string[]; mosaic: string[] } = { slides: [], mosaic: [] };
+  const alts: Record<string, Tx> = {};
+  const keep = (m: Media) => {
+    const url = mediaUrl(m);
+    if (url && m && typeof m === "object" && m.altText) alts[url] = m.altText;
+    return url;
+  };
   if (useCms) {
     const payload = await cms();
     const res = await payload.find({ collection: "site-texts", depth: 1, limit: 100, pagination: false });
     for (const doc of res.docs as unknown as Record<string, unknown>[]) {
       for (const slot of singleSlots) {
-        const url = mediaUrl(doc[slot] as Media);
+        const url = keep(doc[slot] as Media);
         if (url) found[slot] = url;
       }
       for (const list of ["slides", "mosaic"] as const) {
         const items = (doc[list] as Media[] | null | undefined) ?? [];
-        if (items.length) found[list] = items.map(mediaUrl).filter(Boolean);
+        if (items.length) found[list] = items.map(keep).filter(Boolean);
       }
     }
   }
@@ -341,6 +359,7 @@ export const getSiteMedia = cache(async (): Promise<SiteMedia> => {
     certPageHero: found.certPageHero ?? "/media/earth-poster.jpg",
     slides: found.slides.length ? found.slides : peoplePhotos,
     mosaic: processPhotos.map((fallback, i) => found.mosaic[i] ?? fallback),
+    alts,
   };
 });
 
@@ -356,7 +375,7 @@ export const getPeople = cache(async (locale: string): Promise<PersonView[]> => 
   return (res.docs as unknown as CmsPerson[])
     .map((p) => {
       const name = txt(p.nameText, lang) || p.name;
-      return { name: p.showName === false ? "" : name, alt: name, role: txt(p.roleText, lang), quote: txt(p.quoteText, lang), photo: mediaUrl(p.photo) };
+      return { name: p.showName === false ? "" : name, alt: mediaAlt(p.photo, lang) || name, role: txt(p.roleText, lang), quote: txt(p.quoteText, lang), photo: mediaUrl(p.photo) };
     })
     .filter((p) => p.photo);
 });
@@ -384,7 +403,7 @@ export const getNewsCategories = cache(async (locale: string): Promise<{ key: st
 
 export const newsPageSize = 10;
 
-export const newsPages = (posts: PostView[]) => 1 + Math.ceil(Math.max(posts.length - 1, 0) / newsPageSize);
+export const newsPages = (posts: PostView[]) => Math.max(1, Math.ceil(posts.length / newsPageSize));
 
 type CmsCertificate = { type: "eco" | "bdv"; year: string; number: string; url?: string | null; link?: string | null; validFrom?: string | null; validTo?: string | null; stage?: string | null; hectares?: number | null; issued?: string | null };
 

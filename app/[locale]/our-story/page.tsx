@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import Title from "@/components/Title";
-import { alternates, getDict } from "@/lib/i18n";
-import { getPeople, getSiteMedia, getTimeline } from "@/lib/data";
+import { getDict } from "@/lib/i18n";
+import { altOf, getPeople, getSiteMedia, getTimeline } from "@/lib/data";
 
 type Params = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const t = getDict(locale);
-  return { title: t.story.title, description: t.story.description, alternates: alternates(locale, "/our-story") };
+  return pageMeta(locale, "/our-story", t.story.title, t.story.description);
 }
 
 export default async function OurStory({ params }: Params) {
@@ -22,12 +23,12 @@ export default async function OurStory({ params }: Params) {
   const [lead, ...more] = t.story.founderQuotes;
   return (
     <>
-      <PageHero locale={locale} eyebrow={t.story.heroEyebrow} title={t.story.heroTitle} image={media.storyHero} crumbs={[{ label: t.story.title }]} />
+      <PageHero locale={locale} eyebrow={t.story.heroEyebrow} title={t.story.heroTitle} image={media.storyHero} alt={altOf(media, media.storyHero, locale)} crumbs={[{ label: t.story.title }]} />
 
       <section className="founder paper" data-tone="light">
         <div className="founder__inner">
           <div className="founder__photo" data-reveal>
-            <Image src={media.founderPhoto} alt={t.story.founderName} fill quality={90} sizes="(max-width: 767px) 92vw, 46vw" />
+            <Image src={media.founderPhoto} alt={altOf(media, media.founderPhoto, locale) || t.story.founderName} fill quality={90} sizes="(max-width: 767px) 92vw, 46vw" />
           </div>
           <figure className="founder__text" data-reveal>
             <p className="eyebrow">{t.story.founderRole}</p>
@@ -46,7 +47,7 @@ export default async function OurStory({ params }: Params) {
 
       <section className="statement" data-tone="dark">
         <div className="statement__bg">
-          <Image src={media.founderPhotoSmall} alt="" fill quality={90} sizes="100vw" />
+          <Image src={media.founderPhotoSmall} alt={altOf(media, media.founderPhotoSmall, locale)} fill quality={90} sizes="100vw" />
         </div>
         <div className="statement__inner" data-reveal>
           <blockquote className="statement__quote">

@@ -11,11 +11,14 @@ import ChapterRail from "@/components/ChapterRail";
 import { site } from "@/lib/content";
 import type { Metadata } from "next";
 import { getDict } from "@/lib/i18n";
-import { getSiteMedia, getSocialLinks } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
+import { getSiteMedia, getSocialLinks, getWines } from "@/lib/data";
+import { graph, organization, website, wineList } from "@/lib/schema";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { keywords: getDict(locale).meta.keywords };
+  const t = getDict(locale);
+  return pageMeta(locale, "", undefined, t.meta.description, { keywords: t.meta.keywords, images: [(await getSiteMedia()).heroPhoto] });
 }
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -23,52 +26,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const t = getDict(locale);
   const media = await getSiteMedia();
   const social = await getSocialLinks();
+  const wines = await getWines(locale);
   return (
     <>
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "Organization",
-              "@id": `${site.url}/#organization`,
-              name: site.name,
-              legalName: t.company.companyName,
-              url: site.url,
-              logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` },
-              email: t.company.email,
-              telephone: t.company.phone.replace(/[^\d+]/g, ""),
-              sameAs: social.map((s) => s.href),
-            },
-            {
-              "@type": "Winery",
-              "@id": `${site.url}/#winery`,
-              name: site.name,
-              url: `${site.url}/${locale}`,
-              image: `${site.url}/media/hero-poster.jpg`,
-              description: t.meta.description,
-              email: t.company.email,
-              telephone: t.company.phone.replace(/[^\d+]/g, ""),
-              parentOrganization: { "@id": `${site.url}/#organization` },
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "Str. Dumbrăvii 46",
-                addressLocality: "Stăuceni",
-                addressRegion: "mun. Chișinău",
-                postalCode: "MD-4839",
-                addressCountry: "MD",
-              },
-            },
-            {
-              "@type": "WebSite",
-              "@id": `${site.url}/#website`,
-              name: site.name,
-              url: `${site.url}/${locale}`,
-              inLanguage: locale,
-              publisher: { "@id": `${site.url}/#organization` },
-            },
-          ],
-        }}
+        data={graph(
+          organization(t, social.map((s) => s.href), media.heroPhoto || "/media/hero-poster.jpg"),
+          website(locale, t),
+          wineList(locale, t.collectionPage.pageTitle, wines, `${site.url}/${locale}`),
+        )}
       />
       <Hero locale={locale} />
       <div className="duo duo--mist">

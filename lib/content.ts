@@ -60,7 +60,7 @@ export const certDocs: CertDoc[] = [
   { year: "2023", type: "bdv", stage: 1, hectares: 12.35, number: "2023/253", issued: "2024-03-01", file: "/docs/biodyvin-attestation-2023.pdf" },
 ];
 
-export type WineFormat = { litres: number; bottles: number; lot: string; alcohol: number };
+export type WineFormat = { litres: number; bottles: number; lot: string; alcohol: number; price?: number };
 
 export type Wine = {
   slug: string;
@@ -70,6 +70,7 @@ export type Wine = {
   organic: boolean;
   biodynamic?: boolean;
   limited: boolean;
+  edition?: string;
   formats: WineFormat[];
   image: string;
   tint: string;

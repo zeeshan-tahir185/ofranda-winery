@@ -7,12 +7,13 @@ import ShareBar from "@/components/ShareBar";
 import BottleTilt from "@/components/BottleTilt";
 import Dossier, { type DossierTab } from "@/components/Dossier";
 import TechIcon, { WarningIcon } from "@/components/TechIcon";
-import { alternates, formatAlcohol, formatLitres, formatNumber, getDict } from "@/lib/i18n";
+import { formatAlcohol, formatLitres, formatNumber, getDict } from "@/lib/i18n";
 import { alcoholOf, locales, mainAlcohol, site } from "@/lib/content";
 import { CertBadges, Logo } from "@/components/Logo";
 import { ArrowIcon } from "@/components/Icons";
 import { getWine, getWines } from "@/lib/data";
-import { shorten } from "@/lib/seo";
+import { graph, product } from "@/lib/schema";
+import { pageMeta, shorten } from "@/lib/seo";
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
@@ -33,12 +34,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!wine || !page) return {};
   const title = wine.seo?.title || `${wine.name} ${wine.vintage}`;
   const description = wine.seo?.description || shorten(page.summary);
-  return {
-    title,
-    description,
-    alternates: alternates(locale, `/wines/${slug}`),
-    openGraph: { title, description, images: [wine.image] },
-  };
+  return pageMeta(locale, `/wines/${slug}`, title, description, { images: [wine.image] });
 }
 
 const vinIcons = ["vinification", "fermentation", "extraction", "filtration", "ageing"];
@@ -53,6 +49,7 @@ export default async function WinePage({ params }: Params) {
   const d = getDict(locale);
   const t = d.wine;
   const p = t.page;
+  const edition = wine.edition ?? (wine.limited ? t.edition : undefined);
   const lines = nameLines(wine.name);
   const longest = Math.max(...lines.map((l) => l.length));
   const harvest = Number(wine.vintage);
@@ -81,34 +78,21 @@ export default async function WinePage({ params }: Params) {
     { icon: "volume", label: t.labels.volume, value: wine.formats.map((f) => formatLitres(locale, f.litres)).join(" · ") },
     { icon: "bottles", label: t.labels.bottles, value: wine.formats.map((f) => formatNumber(locale, f.bottles)).join(" · ") },
     { icon: "lot", label: t.labels.lot, value: wine.formats.map((f) => f.lot).join(" · ") },
+    ...(wine.showPrice && wine.formats.some((f) => f.price)
+      ? [{ icon: "price", label: t.labels.price, value: wine.formats.filter((f) => f.price).map((f) => `${formatNumber(locale, f.price!)} MDL`).join(" · ") }]
+      : []),
   ];
 
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: `${wine.name} ${wine.vintage}`,
-          description: page.summary,
-          image: wine.image.startsWith("http") ? wine.image : `${site.url}${wine.image}`,
-          brand: { "@type": "Brand", name: site.name },
-          manufacturer: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name },
-          url: `${site.url}/${locale}/wines/${wine.slug}`,
-          sku: `${wine.slug}-${wine.vintage}`,
-          category: "Wine",
-          additionalProperty: [...facts.map((f) => [f.label, f.value]), ...page.vinification]
-            .filter(([, v]) => v)
-            .map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
-        }}
-      />
+      <JsonLd data={graph(product(locale, d, wine))} />
 
       <section className="vp" data-tone="dark" style={{ ["--tint" as string]: wine.tint }}>
         <div className="vp__stage" data-tilt-host>
           <div className="vp__bg" />
 
           <div className="vp__crumbs">
-            <Breadcrumbs light locale={locale} items={[{ label: d.nav.wines, href: `/${locale}#wines` }, { label: wine.name }]} />
+            <Breadcrumbs light locale={locale} items={[{ label: d.collectionPage.pageTitle, href: `/${locale}/wines` }, { label: wine.name }]} />
           </div>
 
           <h1 className="vp__name" style={{ ["--fs" as string]: `${Math.min(17, 70 / (longest * 0.74)).toFixed(2)}vw`, ["--lines" as string]: lines.length }}>
@@ -120,7 +104,7 @@ export default async function WinePage({ params }: Params) {
             <span className="sr-only"> {wine.vintage}</span>
           </h1>
 
-          <BottleTilt src={wine.image} alt={`${wine.name} ${wine.vintage}`} size={wine.imageSize} />
+          <BottleTilt src={wine.image} alt={wine.imageAlt || `${wine.name} ${wine.vintage}`} size={wine.imageSize} />
 
           <div className="vp__age" aria-label={p.ageing}>
             <p className="vp__age-title">{p.ageing}</p>
@@ -156,9 +140,9 @@ export default async function WinePage({ params }: Params) {
           </div>
 
           <div className="vp__character">
-            {wine.limited ? (
+            {edition ? (
               <p className="vp__edition">
-                {t.edition.split(" · ").map((part) => (
+                {edition.split(" · ").map((part) => (
                   <span key={part}>{part}</span>
                 ))}
               </p>
@@ -195,7 +179,7 @@ export default async function WinePage({ params }: Params) {
 
           <ul className="vp__facts">
             {facts.map((f) => (
-              <li key={f.label}>
+              <li key={f.label} className={f.icon === "price" ? "vp__fact--price" : undefined}>
                 <TechIcon name={f.icon} className="vp__fact-icon" />
                 <span>
                   <small>{f.label}</small>
@@ -397,7 +381,7 @@ export default async function WinePage({ params }: Params) {
           {others.map((o) => {
             const inner = (
               <>
-                <Image src={o.image} alt={`${o.name} ${o.vintage}`} width={o.imageSize?.[0] ?? 380} height={o.imageSize?.[1] ?? 1400} sizes="120px" className="vp-shelf__img" />
+                <Image src={o.image} alt={o.imageAlt || `${o.name} ${o.vintage}`} width={o.imageSize?.[0] ?? 380} height={o.imageSize?.[1] ?? 1400} sizes="120px" className="vp-shelf__img" />
                 <span className="vp-shelf__name">{o.name}</span>
                 <span className="vp-shelf__meta">{[o.vintage, mainAlcohol(o) !== undefined ? formatAlcohol(locale, mainAlcohol(o)!) : ""].filter(Boolean).join(" · ")}</span>
               </>

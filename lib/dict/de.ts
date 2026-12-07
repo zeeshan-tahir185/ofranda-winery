@@ -4,7 +4,7 @@ const de: Dict = {
   meta: {
     title: "Weingut OFRANDA | ECOCERT-zertifizierte Bioweine",
     description:
-      "Das Weingut OFRANDA in Stăuceni, Republik MOLDOVA, produziert handwerklich hergestellte, von ECOCERT ökologisch zertifizierte Weine. Weinbereitung ohne Zusatzstoffe, Respekt vor dem Terroir. Drittes Jahr der biodynamischen Umstellung nach BIODYVIN.",
+      "Das Weingut OFRANDA in Moldau erzeugt hochwertige Sammlerweine aus autochthonen Rebsorten nach den Prinzipien des ökologischen Weinbaus.",
     keywords:
       "Weingut OFRANDA, Bio-Wein Moldau, moldauische Bioweine, handwerklich hergestellte Weine, Weingut Stăuceni, Premiumweine aus Moldau, ECOCERT MD-BIO-154, BIODYVIN, drittes Jahr der biodynamischen Umstellung, natürliche Weinbereitung, Wein ohne Zusatzstoffe, Weine aus der Republik MOLDOVA",
   },
@@ -220,6 +220,7 @@ const de: Dict = {
       bottles: "Flaschen",
       lot: "Los",
       vintage: "Jahrgang",
+      price: "Preis",
     },
     page: {
       character: "Charakter",
@@ -615,7 +616,7 @@ const de: Dict = {
       },
       "legal-information": {
         title: "Impressum",
-        description: "Angaben zum Unternehmen Weingut Ofranda.",
+        description: "Rechtliche Angaben zum Weingut OFRANDA: Firmenname, IDNO, Anschrift und Kontaktdaten des Weinguts in der Republik Moldau.",
         sections: [
           { heading: "Unternehmen", body: ["{legal}", "{idno}"] },
           { heading: "Adresse", body: ["{address}"] },

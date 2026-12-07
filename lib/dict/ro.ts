@@ -4,7 +4,7 @@ const ro: Dict = {
   meta: {
     title: "Crama OFRANDA | Vinuri Ecologice Certificate ECOCERT",
     description:
-      "Crama OFRANDA din Stăuceni, Republica Moldova, produce vinuri artizanale certificate ecologic ECOCERT. Vinificație fără adaosuri, respect pentru terroir. Conversie biodinamică BIODYVIN, anul III.",
+      "Crama OFRANDA din Moldova creează vinuri de înaltă calitate, de colecție, din soiuri autohtone, prin viticultură ecologică.",
     keywords:
       "Crama Ofranda, vinuri ecologice Moldova, vinuri BIO Moldova, vinuri artizanale, vinărie Stăuceni, vinuri premium Moldova, ECOCERT MD-BIO-154, BIODYVIN, vinuri biodinamice conversie anul 3, vinificație naturală, vin fără adaosuri, vinuri din Republica Moldova",
   },
@@ -217,6 +217,7 @@ const ro: Dict = {
       bottles: "Sticle",
       lot: "Lot",
       vintage: "Recolta",
+      price: "Preț",
     },
     page: {
       character: "Caracter",
@@ -612,7 +613,7 @@ const ro: Dict = {
       },
       "legal-information": {
         title: "Informații legale",
-        description: "Datele companiei Crama Ofranda.",
+        description: "Date juridice ale Cramei OFRANDA: denumirea companiei, IDNO, adresa și datele de contact ale vinăriei din Moldova.",
         sections: [
           { heading: "Compania", body: ["{legal}", "{idno}"] },
           { heading: "Adresa", body: ["{address}"] },

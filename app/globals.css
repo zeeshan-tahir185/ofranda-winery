@@ -2141,7 +2141,7 @@ html.is-scrolled .header__logo {
   gap: 0.8rem;
 }
 
-.footer__col h4 {
+.footer__heading {
   margin: 0 0 0.8rem;
   font-weight: 500;
   font-size: 12px;
@@ -2237,7 +2237,7 @@ html.is-scrolled .header__logo {
   gap: 0.9rem;
 }
 
-.footer__certs h4 {
+.footer__certs .footer__heading {
   margin-bottom: 0.2rem;
 }
 
@@ -3072,7 +3072,7 @@ html:not([data-age="ok"]) .privacy-fab {
 
   .people__shade {
     background:
-      linear-gradient(180deg, rgba(30, 25, 22, 0.55), rgba(30, 25, 22, 0.45) 30%, rgba(30, 25, 22, 0.78) 62%, rgba(30, 25, 22, 0.92));
+      linear-gradient(180deg, rgba(30, 25, 22, 0.72), rgba(30, 25, 22, 0.66) 30%, rgba(30, 25, 22, 0.8) 62%, rgba(30, 25, 22, 0.92));
   }
 
   .people__grid {
@@ -4083,6 +4083,23 @@ html:not(.is-scrolled)[data-header-tone="light"] .header__utility {
   margin: 0 0 1.4rem;
   font-size: 1.08em;
   color: var(--ink);
+}
+
+.article__body h2,
+.article__body h3 {
+  margin: 2.4rem 0 1rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--bark);
+}
+
+.article__body h2 {
+  font-size: clamp(1.6rem, 1vw + 1.2rem, 2.1rem);
+}
+
+.article__body h3 {
+  font-size: clamp(1.3rem, 0.6vw + 1.05rem, 1.6rem);
 }
 
 .more {
@@ -5309,6 +5326,36 @@ a.vp-shelf__item:hover .vp-shelf__img,
   .vp-seal {
     grid-column: 1 / -1;
   }
+
+  .vp__facts {
+    gap: 0.75rem;
+  }
+
+  .vp__facts li {
+    gap: 0.5rem;
+  }
+
+  .vp__facts .vp__fact--price {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .vp__age-tag,
+  .vp__age-note {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) and (min-width: 768px) {
+  .vp__facts li {
+    font-size: 0.98rem;
+  }
+
+  .vp__fact-icon {
+    width: 24px;
+    height: 24px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -5389,6 +5436,11 @@ a.vp-shelf__item:hover .vp-shelf__img,
   .vp__fact-icon {
     width: 22px;
     height: 22px;
+  }
+
+  .vp__facts .vp__fact--price {
+    grid-column: span 2;
+    white-space: normal;
   }
 
   .vp__intro,
@@ -6190,8 +6242,11 @@ a.wcard__link:hover .link__arrow {
   letter-spacing: 0.16em;
   line-height: 1.6;
   text-transform: uppercase;
-  white-space: nowrap;
   color: var(--gold);
+}
+
+.vp__edition span {
+  display: inline-block;
 }
 
 .vp__edition span + span::before {
