@@ -66,6 +66,7 @@ const ro: Dict = {
     certs: [
       ["Vin ecologic", "Certificat ECOCERT · MD-BIO-154"],
       ["Viticultură biodinamică", "În conversie · Anul 3"],
+      ["Managementul calității", "Certificat ISO 9001"],
     ],
     useful: "Linkuri utile",
     about: "Despre noi",

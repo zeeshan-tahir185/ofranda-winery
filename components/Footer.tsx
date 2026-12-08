@@ -87,6 +87,13 @@ export default async function Footer({ locale }: { locale: string }) {
                 <b>{f.certs[1][1]}</b>
               </span>
             </div>
+            <div className="footer__cert">
+              <CertBadge kind="iso" />
+              <span>
+                {f.certs[2][0]}
+                <b>{f.certs[2][1]}</b>
+              </span>
+            </div>
           </div>
         </div>
       </div>

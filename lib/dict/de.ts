@@ -69,6 +69,7 @@ const de: Dict = {
     certs: [
       ["Ökologischer Weinbau", "ECOCERT-zertifiziert · MD-BIO-154"],
       ["Biodynamischer Weinbau", "In Umstellung · 3. Jahr"],
+      ["Qualitätsmanagement", "ISO 9001-zertifiziert"],
     ],
     useful: "Nützliche Links",
     about: "Über uns",

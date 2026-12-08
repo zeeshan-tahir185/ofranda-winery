@@ -34,7 +34,8 @@ export function BiodyvinMark({ className = "" }: { className?: string }) {
   return <img src="/media/logos/biodyvin.svg" alt="BIODYVIN" width={1401} height={1449} className={className} />;
 }
 
-export function CertBadge({ kind }: { kind: "bio" | "biodyvin" }) {
+export function CertBadge({ kind }: { kind: "bio" | "biodyvin" | "iso" }) {
+  if (kind === "iso") return <Image src="/media/logos/iso-9001.png" alt="ISO 9001" width={400} height={300} sizes="80px" className="cert-img" />;
   return kind === "bio" ? (
     <Image src="/media/logos/bio-eu.png" alt="EU organic" width={400} height={300} sizes="80px" className="cert-img" />
   ) : (

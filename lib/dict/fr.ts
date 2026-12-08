@@ -69,6 +69,7 @@ const fr: Dict = {
     certs: [
       ["Vin biologique", "Certifié ECOCERT · MD-BIO-154"],
       ["Viticulture biodynamique", "En conversion · 3e année"],
+      ["Management de la qualité", "Certifié ISO 9001"],
     ],
     useful: "Liens utiles",
     about: "À propos",

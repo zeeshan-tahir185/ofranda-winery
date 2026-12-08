@@ -64,6 +64,7 @@ const en = {
     certs: [
       ["Organic wine", "ECOCERT certified · MD-BIO-154"],
       ["Biodynamic viticulture", "In conversion · Year 3"],
+      ["Quality management", "ISO 9001 certified"],
     ],
     useful: "Useful links",
     about: "About us",
