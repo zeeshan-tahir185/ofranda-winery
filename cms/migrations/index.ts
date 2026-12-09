@@ -30,6 +30,7 @@ import * as migration_20261208_163200_remove_legal_page from './20261208_163200_
 import * as migration_20261208_163300_land_vineyards from './20261208_163300_land_vineyards';
 import * as migration_20261208_171102_wines_share from './20261208_171102_wines_share';
 import * as migration_20261208_172214_share_images from './20261208_172214_share_images';
+import * as migration_20261209_120000_unused_texts from './20261209_120000_unused_texts';
 
 export const migrations = [
   {
@@ -190,6 +191,11 @@ export const migrations = [
   {
     up: migration_20261208_172214_share_images.up,
     down: migration_20261208_172214_share_images.down,
-    name: '20261208_172214_share_images'
+    name: '20261208_172214_share_images',
+  },
+  {
+    up: migration_20261209_120000_unused_texts.up,
+    down: migration_20261209_120000_unused_texts.down,
+    name: '20261209_120000_unused_texts',
   },
 ];

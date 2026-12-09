@@ -130,7 +130,6 @@ const en = {
   },
   cert: {
     eyebrow: "Our certifications",
-    lead: ["Grown without compromise, ", "certified with care."],
     more: "Discover more about our certifications",
     organic: "Certified organic",
     since: "Since 5 December 2024",
@@ -482,15 +481,12 @@ const en = {
   },
   land: {
     eyebrow: "Land & terroir",
-    title: ["The land that gives", "life to our wine"],
-    text: "A terroir with a distinctive identity, where soil, climate and vines come together in harmony. Moldova’s land leaves its imprint on every OFRANDA wine, giving it authenticity, character and a unique expression.",
     facts: [
       { label: "Own vineyards", value: "~9.5 ha" },
       { label: "Altitude", value: "190 m" },
       { label: "Exposure", value: "South-West" },
       { label: "Location", value: "R. Moldova · Stăuceni", note: "11 km from Chișinău" },
     ],
-    gallery: ["Vineyard", "Fruit", "Terroir", "Soil"],
     alt: "Sunrise over the Ofranda vineyard",
   },
   process: {

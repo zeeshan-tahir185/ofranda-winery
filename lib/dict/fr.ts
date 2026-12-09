@@ -135,7 +135,6 @@ const fr: Dict = {
   },
   cert: {
     eyebrow: "Nos certifications",
-    lead: ["Cultivé sans compromis, ", "certifié avec soin."],
     more: "En savoir plus sur nos certifications",
     organic: "Certifié biologique",
     since: "Depuis le 5 décembre 2024",
@@ -492,15 +491,12 @@ const fr: Dict = {
   },
   land: {
     eyebrow: "Terre et terroir",
-    title: ["La terre qui donne", "vie à notre vin"],
-    text: "Un terroir à l’identité singulière, où le sol, le climat et la vigne s’unissent en harmonie. La terre de Moldavie imprime sa signature à chaque vin OFRANDA, lui conférant authenticité, caractère et expression unique.",
     facts: [
       { label: "Vignobles en propriété", value: "~9,5 ha" },
       { label: "Altitude", value: "190 m" },
       { label: "Exposition", value: "Sud-Ouest" },
       { label: "Situation", value: "R. Moldova · Stăuceni", note: "À 11 km de Chișinău" },
     ],
-    gallery: ["La vigne", "Le fruit", "Le terroir", "Le sol"],
     alt: "Lever du soleil sur la vigne Ofranda",
   },
   process: {

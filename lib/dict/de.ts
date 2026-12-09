@@ -135,7 +135,6 @@ const de: Dict = {
   },
   cert: {
     eyebrow: "Unsere Zertifizierungen",
-    lead: ["Ohne Kompromisse angebaut, ", "mit Sorgfalt zertifiziert."],
     more: "Mehr über unsere Zertifizierungen",
     organic: "Ökologisch zertifiziert",
     since: "Seit dem 5. Dezember 2024",
@@ -492,15 +491,12 @@ const de: Dict = {
   },
   land: {
     eyebrow: "Land und Terroir",
-    title: ["Das Land, das unserem", "Wein Leben schenkt"],
-    text: "Ein Terroir mit unverwechselbarer Identität, in dem Boden, Klima und Reben harmonisch zusammenwirken. Die Erde Moldawiens prägt jeden OFRANDA-Wein und verleiht ihm Authentizität, Charakter und einen einzigartigen Ausdruck.",
     facts: [
       { label: "Eigene Weinberge", value: "~9,5 ha" },
       { label: "Höhe", value: "190 m" },
       { label: "Ausrichtung", value: "Südwesten" },
       { label: "Lage", value: "R. Moldau · Stăuceni", note: "11 km von Chișinău entfernt" },
     ],
-    gallery: ["Weinberg", "Frucht", "Terroir", "Boden"],
     alt: "Sonnenaufgang über dem Weinberg von Ofranda",
   },
   process: {

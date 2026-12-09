@@ -132,7 +132,6 @@ const ro: Dict = {
   },
   cert: {
     eyebrow: "Certificările noastre",
-    lead: ["Crescut fără compromisuri, ", "certificat cu grijă."],
     more: "Descoperă mai multe despre certificările noastre",
     organic: "Certificat ecologic",
     since: "Din 5 decembrie 2024",
@@ -489,15 +488,12 @@ const ro: Dict = {
   },
   land: {
     eyebrow: "Pământ și terroir",
-    title: ["Pământul care dă", "viață vinului nostru"],
-    text: "Un terroir cu identitate, unde solul, clima și vița-de-vie se întâlnesc în armonie. Pământul Moldovei își lasă amprenta în fiecare vin OFRANDA, oferindu-i autenticitate, caracter și o expresie unică.",
     facts: [
       { label: "Podgorii proprii", value: "~9,5 ha" },
       { label: "Altitudine", value: "190 m" },
       { label: "Expunere", value: "Sud-Vest" },
       { label: "Locație", value: "R. Moldova · Stăuceni", note: "11 km de mun. Chișinău" },
     ],
-    gallery: ["Via", "Rodul", "Terroir", "Solul"],
     alt: "Răsărit deasupra viei Ofranda",
   },
   process: {
