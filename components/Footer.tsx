@@ -44,6 +44,10 @@ export default async function Footer({ locale }: { locale: string }) {
             <MailIcon className="ico" />
             {t.company.email}
           </a>
+          <div className="footer__responsible">
+            <p className="footer__heading">{f.responsible[0]}</p>
+            <p>{f.responsible[1]}</p>
+          </div>
         </div>
 
         <div className="footer__col">
@@ -101,7 +105,6 @@ export default async function Footer({ locale }: { locale: string }) {
       <div className="footer__bottom">
         <span>{/(19|20)\d{2}/.test(f.copyright) ? f.copyright : `${f.copyright} ${new Date().getFullYear()}`}</span>
         <span className="footer__legal">
-          <a href={link("/legal-information")}>{f.legal}</a>
           <a href={link("/cookie-policy")} data-cookie-settings>
             {f.cookieSettings}
           </a>

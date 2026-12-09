@@ -29,7 +29,8 @@ const fr: Dict = {
     next: "Suivant",
     readMore: "Lire la suite",
     allNews: "Toutes les actualités",
-    moreNews: "Autres actualités",
+    moreNews: "Découvrez plus d’actualités et d’événements",
+    allNewsLink: "Découvrez toutes les actualités et tous les événements",
     share: "Partager",
     linkCopied: "Lien copié",
     print: "Imprimer",
@@ -64,6 +65,7 @@ const fr: Dict = {
     save: "Enregistrer mes choix",
     settings: "Paramètres des cookies",
     fab: "Paramètres de confidentialité",
+    idLabel: "Votre identifiant de consentement",
   },
   footer: {
     certs: [
@@ -81,7 +83,7 @@ const fr: Dict = {
     social: "Suivez-nous",
     phone: "Tél. / WhatsApp",
     copyright: "Copyright © Ofranda. Tous droits réservés",
-    legal: "Mentions légales",
+    responsible: ["Consommation responsable", "Ce site contient des informations sur le vin et s’adresse aux personnes ayant l’âge légal pour consommer de l’alcool dans leur pays.\nMoldova 18+"],
     cookieSettings: "Paramètres des cookies",
   },
   company: {
@@ -493,6 +495,7 @@ const fr: Dict = {
     title: ["La terre qui donne", "vie à notre vin"],
     text: "Un terroir à l’identité singulière, où le sol, le climat et la vigne s’unissent en harmonie. La terre de Moldavie imprime sa signature à chaque vin OFRANDA, lui conférant authenticité, caractère et expression unique.",
     facts: [
+      { label: "Vignobles en propriété", value: "~9,5 ha" },
       { label: "Altitude", value: "190 m" },
       { label: "Exposition", value: "Sud-Ouest" },
       { label: "Situation", value: "R. Moldova · Stăuceni", note: "À 11 km de Chișinău" },
@@ -613,24 +616,6 @@ const fr: Dict = {
             heading: "Modifier votre choix",
             body: [
               "Vous pouvez accepter, refuser ou modifier votre choix à tout moment grâce à l’icône de confidentialité dans le coin de l’écran ou au lien Paramètres des cookies en bas de page.",
-            ],
-          },
-        ],
-      },
-      "legal-information": {
-        title: "Mentions légales",
-        description: "Informations légales sur le Domaine OFRANDA : raison sociale, IDNO, adresse et coordonnées du domaine viticole en Moldavie.",
-        sections: [
-          { heading: "Société", body: ["{legal}", "{idno}"] },
-          { heading: "Adresse", body: ["{address}"] },
-          {
-            heading: "Contact",
-            body: ["Tél. / WhatsApp : {phone}", "E-mail : {email}"],
-          },
-          {
-            heading: "Consommation responsable",
-            body: [
-              "Ce site contient des informations sur le vin et s’adresse aux personnes ayant l’âge légal pour consommer de l’alcool dans leur pays.",
             ],
           },
         ],

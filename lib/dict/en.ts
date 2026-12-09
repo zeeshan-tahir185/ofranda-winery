@@ -27,7 +27,8 @@ const en = {
     next: "Next",
     readMore: "Read more",
     allNews: "All news",
-    moreNews: "More news",
+    moreNews: "Discover more News and events",
+    allNewsLink: "Discover all News and events",
     share: "Share",
     linkCopied: "Link copied",
     print: "Print",
@@ -59,6 +60,7 @@ const en = {
     save: "Save choices",
     settings: "Cookie settings",
     fab: "Privacy settings",
+    idLabel: "Your consent ID",
   },
   footer: {
     certs: [
@@ -76,7 +78,7 @@ const en = {
     social: "We are social",
     phone: "Tel. / WhatsApp",
     copyright: "Copyright © Ofranda. All rights reserved",
-    legal: "Legal information",
+    responsible: ["Responsible consumption", "This website contains information about wine and is intended for people of legal drinking age in their country.\nMoldova 18+"],
     cookieSettings: "Cookie settings",
   },
   company: {
@@ -483,6 +485,7 @@ const en = {
     title: ["The land that gives", "life to our wine"],
     text: "A terroir with a distinctive identity, where soil, climate and vines come together in harmony. Moldova’s land leaves its imprint on every OFRANDA wine, giving it authenticity, character and a unique expression.",
     facts: [
+      { label: "Own vineyards", value: "~9.5 ha" },
       { label: "Altitude", value: "190 m" },
       { label: "Exposure", value: "South-West" },
       { label: "Location", value: "R. Moldova · Stăuceni", note: "11 km from Chișinău" },
@@ -601,24 +604,6 @@ const en = {
             heading: "Changing your choice",
             body: [
               "You can accept, reject or change your choice at any time with the privacy icon in the corner of the screen or the Cookie settings link in the footer.",
-            ],
-          },
-        ],
-      },
-      "legal-information": {
-        title: "Legal information",
-        description: "Legal information about OFRANDA Winery: company name, IDNO, registered address and contact details of the winery in Moldova.",
-        sections: [
-          { heading: "Company", body: ["{legal}", "{idno}"] },
-          { heading: "Address", body: ["{address}"] },
-          {
-            heading: "Contact",
-            body: ["Tel. / WhatsApp: {phone}", "Email: {email}"],
-          },
-          {
-            heading: "Responsible consumption",
-            body: [
-              "This website contains information about wine and is intended for people of legal drinking age in their country.",
             ],
           },
         ],

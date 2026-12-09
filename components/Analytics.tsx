@@ -47,6 +47,20 @@ const storedConsent = (): Consent => {
   return { analytics: false, marketing: false };
 };
 
+const storedId = () => {
+  try {
+    return localStorage.getItem("ofranda-consent-id") || "";
+  } catch {
+    return "";
+  }
+};
+
+const pushConsentId = (id: string) => {
+  if (!id) return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "consent_id", consent_id: id });
+};
+
 export default function Analytics() {
   const pathname = usePathname();
 
@@ -61,7 +75,17 @@ export default function Analytics() {
   }, [pathname]);
 
   useEffect(() => {
-    const onConsent = (e: Event) => window.gtag?.("consent", "update", toGoogle((e as CustomEvent<Consent>).detail));
+    if (isQrPage(pathname)) return;
+    const stored = storedConsent();
+    if (stored.marketing) pushConsentId(storedId());
+  }, [pathname]);
+
+  useEffect(() => {
+    const onConsent = (e: Event) => {
+      const detail = (e as CustomEvent<Consent & { consentId?: string }>).detail;
+      window.gtag?.("consent", "update", toGoogle(detail));
+      if (detail.marketing) pushConsentId(detail.consentId ?? "");
+    };
     window.addEventListener("ofranda-consent", onConsent);
     return () => window.removeEventListener("ofranda-consent", onConsent);
   }, []);

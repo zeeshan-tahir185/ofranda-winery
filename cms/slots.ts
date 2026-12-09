@@ -1,5 +1,18 @@
 export type Slot = { name: string; section: string; label: [string, string]; hint: [string, string]; video?: boolean; many?: boolean };
 
+const share = (name: string, section: string, page: [string, string], fallback: [string, string]): Slot => ({
+  name,
+  section,
+  label: ["Share image (Facebook, social networks)", "Imagine pentru distribuire (Facebook, rețele sociale)"],
+  hint: [
+    `Picture shown when ${page[0]} is shared on Facebook, WhatsApp or other networks. Recommended size: 1200 × 630 px. If empty, ${fallback[0]} is used. After changing it, paste the page link into the Facebook Sharing Debugger and press Scrape Again.`,
+    `Imaginea afișată când ${page[1]} este distribuită pe Facebook, WhatsApp sau alte rețele. Dimensiune recomandată: 1200 × 630 px. Dacă lipsește, se folosește ${fallback[1]}. După schimbare, lipiți linkul paginii în Facebook Sharing Debugger și apăsați Scrape Again.`,
+  ],
+});
+
+const bottles: [string, string] = ["a picture of the five bottles", "o imagine cu cele cinci sticle"];
+const banner: [string, string] = ["the top banner photo", "fotografia din banner"];
+
 export const slots: Slot[] = [
   { name: "heroVideo", section: "hero", video: true, label: ["Video (computer)", "Video (calculator)"], hint: ["MP4 video at the top of the home page. Recommended size: 1920 × 1080 px (horizontal), maximum 20 MB. If there is no video at all, the cover photo is shown.", "Video MP4 în partea de sus a paginii principale. Dimensiune recomandată: 1920 × 1080 px (orizontal), maximum 20 MB. Dacă nu există niciun video, se afișează fotografia de copertă."] },
   { name: "heroMobileVideo", section: "hero", video: true, label: ["Video (phone)", "Video (telefon)"], hint: ["MP4 video for phones. Recommended size: 1080 × 1920 px (vertical), maximum 20 MB. If empty, the computer video is used.", "Video MP4 pentru telefoane. Dimensiune recomandată: 1080 × 1920 px (vertical), maximum 20 MB. Dacă lipsește, se folosește video-ul pentru calculator."] },
@@ -13,4 +26,11 @@ export const slots: Slot[] = [
   { name: "founderPhoto", section: "story", label: ["Founder photo", "Fotografia fondatorului"], hint: ["Tall photo next to the founder's name and words.", "Fotografia înaltă de lângă numele și cuvintele fondatorului."] },
   { name: "founderPhotoSmall", section: "story", label: ["Photo behind the quote", "Fotografia din spatele citatului"], hint: ["Wide photo shown darkened behind the quote band.", "Fotografie lată, afișată întunecat în spatele citatului."] },
   { name: "certPageHero", section: "certPage", label: ["Top banner photo", "Fotografia din banner"], hint: ["Photo at the top of the certifications page.", "Fotografia din partea de sus a paginii certificări."] },
+  share("homeShare", "hero", ["the home page", "pagina principală"], bottles),
+  share("storyShare", "story", ["the Our story page", "pagina Povestea noastră"], banner),
+  share("certShare", "certPage", ["the certifications page", "pagina Certificări"], banner),
+  share("winesShare", "collection", ["the All wines page", "pagina Toate vinurile"], bottles),
+  share("newsShare", "news", ["the News page", "pagina Noutăți"], ["the photo of the latest news", "fotografia celei mai noi știri"]),
+  share("privacyShare", "privacy", ["the privacy policy page", "pagina Politica de confidențialitate"], ["the home page image", "imaginea paginii principale"]),
+  share("cookieShare", "cookiePolicy", ["the cookie policy page", "pagina Politica cookie"], ["the home page image", "imaginea paginii principale"]),
 ];

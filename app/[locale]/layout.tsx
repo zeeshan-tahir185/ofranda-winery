@@ -11,6 +11,7 @@ import CookieConsent from "@/components/CookieConsent";
 import Analytics from "@/components/Analytics";
 import { NotFoundText } from "@/components/NotFoundText";
 import "../globals.css";
+import { getSiteMedia } from "@/lib/data";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin", "latin-ext", "cyrillic"],
@@ -39,9 +40,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       type: "website",
       siteName: brand,
       locale,
-      images: [{ url: "/media/hero-poster.jpg", width: 1920, height: 1080 }],
+      images: [{ url: (await getSiteMedia()).homeShare }],
     },
     twitter: { card: "summary_large_image" },
+    other: { "ahrefs-site-verification": "c3636a14b8c96ac6dd982ec156892f5ea9a154a08fd9ad4e2e247f946a02329d" },
   };
 }
 

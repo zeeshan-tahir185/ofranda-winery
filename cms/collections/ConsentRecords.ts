@@ -12,11 +12,12 @@ export const ConsentRecords: CollectionConfig = {
   defaultSort: "-createdAt",
   admin: {
     group: l("Settings", "Setări"),
-    useAsTitle: "choice",
-    defaultColumns: ["createdAt", "choice", "analytics", "marketing", "locale"],
+    useAsTitle: "consentId",
+    listSearchableFields: ["consentId"],
+    defaultColumns: ["createdAt", "consentId", "choice", "analytics", "marketing", "locale"],
     description: l(
-      "Every choice made in the cookie banner, stored anonymously: no name, e-mail or IP address. The summary and the export are above the list.",
-      "Fiecare alegere făcută în bannerul cookie, păstrată anonim: fără nume, e-mail sau adresă IP. Rezumatul și exportul sunt deasupra listei.",
+      "Every choice made in the cookie banner, stored anonymously: no name, e-mail or IP address. Each visitor gets a random consent ID, shown to them in the cookie settings; search for it here to find their choices. The summary and the export are above the list.",
+      "Fiecare alegere făcută în bannerul cookie, păstrată anonim: fără nume, e-mail sau adresă IP. Fiecare vizitator primește un ID de consimțământ aleatoriu, afișat în setările cookie; căutați-l aici pentru a-i găsi alegerile. Rezumatul și exportul sunt deasupra listei.",
     ),
     pagination: { defaultLimit: 50 },
     components: { beforeList: ["/cms/admin/ConsentStats#ConsentStats"] },
@@ -35,7 +36,8 @@ export const ConsentRecords: CollectionConfig = {
         const analytics = choice === "all" ? true : choice === "essential" ? false : data?.analytics === true;
         const marketing = choice === "all" ? true : choice === "essential" ? false : data?.marketing === true;
         const locale = (locales as readonly string[]).includes(data?.locale) ? data.locale : "";
-        return { choice, analytics, marketing, locale };
+        const consentId = /^[A-Z2-9]{5}-[A-Z2-9]{5}$/.test(String(data?.consentId ?? "")) ? data?.consentId : "";
+        return { choice, analytics, marketing, locale, consentId };
       },
     ],
   },
@@ -46,10 +48,10 @@ export const ConsentRecords: CollectionConfig = {
       handler: async (req) => {
         if (!req.user) return Response.json({ error: "Unauthorized" }, { status: 401 });
         const res = await req.payload.find({ collection: "consent-records", limit: 0, pagination: false, sort: "createdAt", depth: 0, req });
-        const head = ["date", "choice", "analytics", "marketing", "language"];
+        const head = ["date", "consent id", "choice", "analytics", "marketing", "language"];
         const rows = res.docs.map((d) => {
-          const r = d as unknown as { createdAt: string; choice: string; analytics?: boolean; marketing?: boolean; locale?: string };
-          return [r.createdAt, r.choice, r.analytics ? "yes" : "no", r.marketing ? "yes" : "no", r.locale ?? ""];
+          const r = d as unknown as { createdAt: string; consentId?: string; choice: string; analytics?: boolean; marketing?: boolean; locale?: string };
+          return [r.createdAt, r.consentId ?? "", r.choice, r.analytics ? "yes" : "no", r.marketing ? "yes" : "no", r.locale ?? ""];
         });
         const csv = [head, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n");
         return new Response("﻿" + csv, {
@@ -76,5 +78,6 @@ export const ConsentRecords: CollectionConfig = {
     { name: "analytics", type: "checkbox", label: l("Analytics", "Analiză") },
     { name: "marketing", type: "checkbox", label: l("Marketing", "Marketing") },
     { name: "locale", type: "text", label: l("Language", "Limba") },
+    { name: "consentId", type: "text", index: true, label: l("Consent ID", "ID consimțământ") },
   ],
 };

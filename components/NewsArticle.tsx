@@ -3,7 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import ShareBar from "@/components/ShareBar";
 import Gallery from "@/components/Gallery";
 import NewsRow from "@/components/NewsRow";
-import Pager from "@/components/Pager";
+import { ArrowIcon } from "@/components/Icons";
 import { formatDate, getDict } from "@/lib/i18n";
 import type { PostView } from "@/lib/data";
 import { article, graph } from "@/lib/schema";
@@ -31,14 +31,10 @@ export default function NewsArticle({
   post,
   more,
   locale,
-  pages,
-  current,
 }: {
   post: PostView;
   more: PostView[];
   locale: string;
-  pages: number;
-  current?: number;
 }) {
   const t = getDict(locale);
   return (
@@ -73,7 +69,10 @@ export default function NewsArticle({
                   <NewsRow key={n.slug} post={n} locale={locale} heading="h3" />
                 ))}
               </div>
-              <Pager locale={locale} pages={pages} current={current} />
+              <a href={`/${locale}/news`} className="link more__all">
+                {t.ui.allNewsLink}
+                <ArrowIcon className="link__arrow" />
+              </a>
             </section>
           )}
         </div>

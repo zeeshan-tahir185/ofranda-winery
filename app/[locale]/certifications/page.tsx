@@ -17,7 +17,7 @@ const formatHa = (locale: string, ha: number) =>
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const c = getDict(locale).certPage;
-  return pageMeta(locale, "/certifications", c.title, c.description);
+  return pageMeta(locale, "/certifications", c.title, c.description, { images: [(await getSiteMedia()).certShare] });
 }
 
 export default async function CertificationsPage({ params }: Params) {

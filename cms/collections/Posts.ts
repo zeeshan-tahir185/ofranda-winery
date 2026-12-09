@@ -74,7 +74,7 @@ export const Posts: CollectionConfig = {
       type: "upload",
       relationTo: "media",
       hasMany: true,
-      label: l("More photos (shown in a slider after the main photo)", "Alte fotografii (apar în galerie după fotografia principală)"),
+      label: l("More banner photos (with two or more photos the banner becomes a slider with arrows and a counter)", "Alte fotografii pentru banner (cu două sau mai multe fotografii bannerul devine o galerie cu săgeți și numărul fotografiilor)"),
     },
     tx("introText", l("Short text", "Text scurt"), true),
     tx(

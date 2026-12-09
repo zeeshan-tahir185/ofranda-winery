@@ -18,7 +18,7 @@ import { graph, organization, website, wineList } from "@/lib/schema";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = getDict(locale);
-  return pageMeta(locale, "", undefined, t.meta.description, { keywords: t.meta.keywords, images: [(await getSiteMedia()).heroPhoto] });
+  return pageMeta(locale, "", undefined, t.meta.description, { keywords: t.meta.keywords, images: [(await getSiteMedia()).homeShare] });
 }
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {

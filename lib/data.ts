@@ -316,7 +316,7 @@ export const getPosts = cache(async (locale: string): Promise<PostView[]> => {
   }));
 });
 
-const singleSlots = ["heroVideo", "heroMobileVideo", "heroPhoto", "philosophyPhoto", "landVideo", "landPhoto", "storyHero", "founderPhoto", "founderPhotoSmall", "certPageHero"] as const;
+const singleSlots = ["heroVideo", "heroMobileVideo", "heroPhoto", "philosophyPhoto", "landVideo", "landPhoto", "storyHero", "founderPhoto", "founderPhotoSmall", "certPageHero", "homeShare", "storyShare", "certShare", "winesShare", "newsShare", "privacyShare", "cookieShare"] as const;
 
 type SingleSlot = (typeof singleSlots)[number];
 
@@ -357,6 +357,13 @@ export const getSiteMedia = cache(async (): Promise<SiteMedia> => {
     founderPhoto: found.founderPhoto ?? "/media/story-cellar.jpg",
     founderPhotoSmall: found.founderPhotoSmall ?? "/media/story-vineyard.jpg",
     certPageHero: found.certPageHero ?? "/media/earth-poster.jpg",
+    homeShare: found.homeShare ?? "/media/og-wines.jpg",
+    storyShare: found.storyShare ?? found.storyHero ?? "/media/harvest.jpg",
+    certShare: found.certShare ?? found.certPageHero ?? "/media/earth-poster.jpg",
+    winesShare: found.winesShare ?? "/media/og-wines.jpg",
+    newsShare: found.newsShare ?? "",
+    privacyShare: found.privacyShare ?? found.homeShare ?? "/media/og-wines.jpg",
+    cookieShare: found.cookieShare ?? found.homeShare ?? "/media/og-wines.jpg",
     slides: found.slides.length ? found.slides : peoplePhotos,
     mosaic: processPhotos.map((fallback, i) => found.mosaic[i] ?? fallback),
     alts,
@@ -401,7 +408,7 @@ export const getNewsCategories = cache(async (locale: string): Promise<{ key: st
   return (res.docs as unknown as CmsCategory[]).map((c) => ({ key: String(c.id), label: txt(c.nameText, lang) })).filter((c) => c.label);
 });
 
-export const newsPageSize = 10;
+export const newsPageSize = 20;
 
 export const newsPages = (posts: PostView[]) => Math.max(1, Math.ceil(posts.length / newsPageSize));
 
@@ -439,3 +446,8 @@ export const getTimeline = cache(async (section: "people" | "story", locale: str
   if (!items) return fallback;
   return items.map((i) => ({ year: (i.year ?? "").trim(), text: txt(i.text, lang) })).filter((i) => i.year || i.text);
 });
+
+export const newsShareImage = async (locale: string) => {
+  const media = await getSiteMedia();
+  return media.newsShare || (await getPosts(locale))[0]?.image || media.homeShare;
+};

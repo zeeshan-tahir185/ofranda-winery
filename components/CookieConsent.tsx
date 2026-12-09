@@ -9,12 +9,29 @@ import type { Dict } from "@/lib/i18n";
 type Choice = "all" | "essential" | "custom";
 type Prefs = { analytics: boolean; marketing: boolean };
 
-const record = (choice: Choice, prefs: Prefs, locale: string) => {
+const ID_KEY = "ofranda-consent-id";
+const ID_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+const readId = () => {
+  try {
+    return localStorage.getItem(ID_KEY) || "";
+  } catch {
+    return "";
+  }
+};
+
+const makeId = () => {
+  const bytes = crypto.getRandomValues(new Uint8Array(10));
+  const chars = Array.from(bytes, (b) => ID_CHARS[b % ID_CHARS.length]).join("");
+  return `${chars.slice(0, 5)}-${chars.slice(5)}`;
+};
+
+const record = (choice: Choice, prefs: Prefs, locale: string, consentId: string) => {
   try {
     fetch("/api/consent-records", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ choice, analytics: prefs.analytics, marketing: prefs.marketing, locale }),
+      body: JSON.stringify({ choice, analytics: prefs.analytics, marketing: prefs.marketing, locale, consentId }),
       keepalive: true,
     }).catch(() => {});
   } catch {}
@@ -24,6 +41,7 @@ export default function CookieConsent({ t }: { t: Dict["consent"] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [prefs, setPrefs] = useState<Prefs>({ analytics: true, marketing: true });
+  const [consentId, setConsentId] = useState("");
 
   useEffect(() => {
     let stored: Prefs | null = null;
@@ -36,6 +54,7 @@ export default function CookieConsent({ t }: { t: Dict["consent"] }) {
     } catch {}
     if (stored) setPrefs(stored);
     else setOpen(true);
+    setConsentId(readId());
 
     const onClick = (e: MouseEvent) => {
       if ((e.target as HTMLElement).closest("[data-cookie-settings]")) {
@@ -54,8 +73,16 @@ export default function CookieConsent({ t }: { t: Dict["consent"] }) {
       localStorage.setItem("ofranda-consent", JSON.stringify({ ...value, at: Date.now(), version: 1 }));
     } catch {}
     setPrefs(value);
-    window.dispatchEvent(new CustomEvent("ofranda-consent", { detail: value }));
-    record(choice, value, (pathname ?? "").split("/")[1] || "");
+    let id = readId();
+    if (!id) {
+      id = makeId();
+      try {
+        localStorage.setItem(ID_KEY, id);
+      } catch {}
+    }
+    setConsentId(id);
+    window.dispatchEvent(new CustomEvent("ofranda-consent", { detail: { ...value, consentId: id } }));
+    record(choice, value, (pathname ?? "").split("/")[1] || "", id);
     setOpen(false);
   };
 
@@ -93,6 +120,11 @@ export default function CookieConsent({ t }: { t: Dict["consent"] }) {
             {t.save}
           </button>
         </div>
+        {consentId && (
+          <p className="consent__id">
+            {t.idLabel}: <span>{consentId}</span>
+          </p>
+        )}
       </div>
 
       <button type="button" className="privacy-fab" aria-label={t.fab} onClick={() => setOpen(true)}>

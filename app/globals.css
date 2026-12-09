@@ -1906,8 +1906,8 @@ html.is-scrolled .header__logo {
 .land__facts {
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 980px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1240px;
   border-top: 1px solid rgba(250, 248, 243, 0.4);
 }
 
@@ -2196,6 +2196,14 @@ html.is-scrolled .header__logo {
   color: var(--ivory);
 }
 
+.footer__responsible {
+  margin-top: 1.2rem;
+}
+
+.footer__responsible p:last-child {
+  white-space: pre-line;
+}
+
 .footer__social {
   display: flex;
   gap: 0.8rem;
@@ -2463,6 +2471,19 @@ html[data-age="ok"] .consent.is-open {
   font-family: var(--serif);
   font-size: var(--fs-h3);
   line-height: 1.1;
+}
+
+.consent__id {
+  margin: 0.9rem 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.consent__id span {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: inherit;
+  user-select: all;
 }
 
 .consent__text {
@@ -4106,6 +4127,10 @@ html:not(.is-scrolled)[data-header-tone="light"] .header__utility {
   margin-top: clamp(50px, 8vh, 90px);
   padding-top: clamp(36px, 5vh, 56px);
   border-top: 1px solid var(--line);
+}
+
+.more__all {
+  margin-top: clamp(24px, 4vh, 40px);
 }
 
 .more__title {
@@ -7434,6 +7459,36 @@ a.wcard__link:hover .link__arrow {
   white-space: nowrap;
 }
 
+@media (min-width: 768px) {
+  .land__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr);
+    grid-template-rows: auto auto;
+    max-width: 1280px;
+  }
+
+  .land__facts div {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+
+  .land__facts dt {
+    align-self: end;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .land__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    row-gap: 1.4rem;
+  }
+
+  .land__facts div:nth-child(odd) {
+    border-left: 0;
+  }
+}
+
 .land__shade {
   background:
     linear-gradient(180deg, var(--cellar), rgba(30, 25, 22, 0.45) 22%, rgba(30, 25, 22, 0.35) 50%, rgba(30, 25, 22, 0.9) 100%),
@@ -7480,4 +7535,37 @@ a.wcard__link:hover .link__arrow {
   .duo--mist .badge-card__logo {
     justify-content: center;
   }
+}
+
+.philo__statement,
+.badge-card__text,
+.people__text .body,
+.story__track p,
+.footer__col--brand > p:not(.footer__tagline),
+.footer__responsible p:last-child,
+.consent__text,
+.founder__quote p,
+.founder__text p,
+.journey__text,
+.crew__quote p,
+.cdocs__head .body,
+.vp__summary,
+.vp__note,
+.vp-acc__lead,
+.cellar__summary,
+.article__lead,
+.article__body p,
+.post__text,
+.legal__section p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.statement__quote p,
+.statement__text {
+  text-align: justify;
+  text-align-last: center;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }

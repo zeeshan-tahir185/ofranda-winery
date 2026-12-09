@@ -11,7 +11,7 @@ type Params = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const t = getDict(locale);
-  return pageMeta(locale, "/our-story", t.story.title, t.story.description);
+  return pageMeta(locale, "/our-story", t.story.title, t.story.description, { images: [(await getSiteMedia()).storyShare] });
 }
 
 export default async function OurStory({ params }: Params) {

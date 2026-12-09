@@ -26,6 +26,13 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
+  const legal = pathname.match(/^\/([a-z]{2})\/legal-information\/?$/);
+  if (legal) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${legal[1]}`;
+    return NextResponse.redirect(url, 308);
+  }
+
   const qr = pathname.match(/^\/w\/([a-z0-9-]+)\/?$/);
   if (qr) {
     const url = request.nextUrl.clone();

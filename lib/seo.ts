@@ -19,7 +19,7 @@ export const pageMeta = (locale: string, path: string, title: string | undefined
   const branded = title && !/ofranda/i.test(title) && `${title} — ${brand}`.length <= 60 ? `${title} — ${brand}` : title;
   const full = branded || t.meta.title;
   const images = (extra.images ?? []).filter(Boolean);
-  const og = images.length ? images.map((url) => ({ url })) : [{ url: "/media/hero-poster.jpg", width: 1920, height: 1080 }];
+  const og = images.length ? images.map((url) => ({ url })) : [{ url: "/media/og-wines.jpg", width: 1200, height: 630 }];
   return {
     ...(title ? { title: { absolute: full } } : {}),
     description,

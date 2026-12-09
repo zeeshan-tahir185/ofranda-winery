@@ -29,7 +29,8 @@ const ro: Dict = {
     next: "Următor",
     readMore: "Citește mai mult",
     allNews: "Toate noutățile",
-    moreNews: "Alte noutăți",
+    moreNews: "Descoperă mai multe noutăți și evenimente",
+    allNewsLink: "Descoperă toate noutățile și evenimentele",
     share: "Distribuie",
     linkCopied: "Link copiat",
     print: "Printează",
@@ -61,6 +62,7 @@ const ro: Dict = {
     save: "Salvează alegerile",
     settings: "Setări cookie",
     fab: "Setări de confidențialitate",
+    idLabel: "ID-ul consimțământului dvs.",
   },
   footer: {
     certs: [
@@ -78,7 +80,7 @@ const ro: Dict = {
     social: "Suntem sociali",
     phone: "Tel. / WhatsApp",
     copyright: "Copyright © Ofranda. Toate drepturile rezervate",
-    legal: "Informații legale",
+    responsible: ["Consum responsabil", "Acest site conține informații despre vin și se adresează persoanelor care au vârsta legală pentru consumul de alcool în țara lor.\nMoldova 18+"],
     cookieSettings: "Setări cookie",
   },
   company: {
@@ -490,6 +492,7 @@ const ro: Dict = {
     title: ["Pământul care dă", "viață vinului nostru"],
     text: "Un terroir cu identitate, unde solul, clima și vița-de-vie se întâlnesc în armonie. Pământul Moldovei își lasă amprenta în fiecare vin OFRANDA, oferindu-i autenticitate, caracter și o expresie unică.",
     facts: [
+      { label: "Podgorii proprii", value: "~9,5 ha" },
       { label: "Altitudine", value: "190 m" },
       { label: "Expunere", value: "Sud-Vest" },
       { label: "Locație", value: "R. Moldova · Stăuceni", note: "11 km de mun. Chișinău" },
@@ -608,24 +611,6 @@ const ro: Dict = {
             heading: "Schimbarea alegerii",
             body: [
               "Poți accepta, refuza sau schimba alegerea oricând, prin pictograma de confidențialitate din colțul ecranului sau prin linkul Setări cookie din subsolul paginii.",
-            ],
-          },
-        ],
-      },
-      "legal-information": {
-        title: "Informații legale",
-        description: "Date juridice ale Cramei OFRANDA: denumirea companiei, IDNO, adresa și datele de contact ale vinăriei din Moldova.",
-        sections: [
-          { heading: "Compania", body: ["{legal}", "{idno}"] },
-          { heading: "Adresa", body: ["{address}"] },
-          {
-            heading: "Contact",
-            body: ["Tel. / WhatsApp: {phone}", "Email: {email}"],
-          },
-          {
-            heading: "Consum responsabil",
-            body: [
-              "Acest site conține informații despre vin și se adresează persoanelor care au vârsta legală pentru consumul de alcool în țara lor.",
             ],
           },
         ],

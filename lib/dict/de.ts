@@ -29,7 +29,8 @@ const de: Dict = {
     next: "Weiter",
     readMore: "Weiterlesen",
     allNews: "Alle Neuigkeiten",
-    moreNews: "Weitere Neuigkeiten",
+    moreNews: "Entdecken Sie weitere Neuigkeiten und Veranstaltungen",
+    allNewsLink: "Alle Neuigkeiten und Veranstaltungen entdecken",
     share: "Teilen",
     linkCopied: "Link kopiert",
     print: "Drucken",
@@ -64,6 +65,7 @@ const de: Dict = {
     save: "Auswahl speichern",
     settings: "Cookie-Einstellungen",
     fab: "Datenschutz-Einstellungen",
+    idLabel: "Ihre Einwilligungs-ID",
   },
   footer: {
     certs: [
@@ -81,7 +83,7 @@ const de: Dict = {
     social: "Folgen Sie uns",
     phone: "Tel. / WhatsApp",
     copyright: "Copyright © Ofranda. Alle Rechte vorbehalten",
-    legal: "Impressum",
+    responsible: ["Verantwortungsvoller Genuss", "Diese Website enthält Informationen über Wein und richtet sich an Personen, die in ihrem Land das gesetzliche Mindestalter für Alkohol erreicht haben.\nMoldova 18+"],
     cookieSettings: "Cookie-Einstellungen",
   },
   company: {
@@ -493,6 +495,7 @@ const de: Dict = {
     title: ["Das Land, das unserem", "Wein Leben schenkt"],
     text: "Ein Terroir mit unverwechselbarer Identität, in dem Boden, Klima und Reben harmonisch zusammenwirken. Die Erde Moldawiens prägt jeden OFRANDA-Wein und verleiht ihm Authentizität, Charakter und einen einzigartigen Ausdruck.",
     facts: [
+      { label: "Eigene Weinberge", value: "~9,5 ha" },
       { label: "Höhe", value: "190 m" },
       { label: "Ausrichtung", value: "Südwesten" },
       { label: "Lage", value: "R. Moldau · Stăuceni", note: "11 km von Chișinău entfernt" },
@@ -611,24 +614,6 @@ const de: Dict = {
             heading: "Ihre Auswahl ändern",
             body: [
               "Sie können Ihre Auswahl jederzeit über das Datenschutz-Symbol in der Ecke des Bildschirms oder den Link Cookie-Einstellungen in der Fußzeile annehmen, ablehnen oder ändern.",
-            ],
-          },
-        ],
-      },
-      "legal-information": {
-        title: "Impressum",
-        description: "Rechtliche Angaben zum Weingut OFRANDA: Firmenname, IDNO, Anschrift und Kontaktdaten des Weinguts in der Republik Moldau.",
-        sections: [
-          { heading: "Unternehmen", body: ["{legal}", "{idno}"] },
-          { heading: "Adresse", body: ["{address}"] },
-          {
-            heading: "Kontakt",
-            body: ["Tel. / WhatsApp: {phone}", "E-Mail: {email}"],
-          },
-          {
-            heading: "Verantwortungsvoller Genuss",
-            body: [
-              "Diese Website enthält Informationen über Wein und richtet sich an Personen, die in ihrem Land das gesetzliche Mindestalter für Alkohol erreicht haben.",
             ],
           },
         ],

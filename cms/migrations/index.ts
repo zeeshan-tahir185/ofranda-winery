@@ -25,6 +25,11 @@ import * as migration_20261206_090431_section_terms from './20261206_090431_sect
 import * as migration_20261206_113242_media_alt_text from './20261206_113242_media_alt_text';
 import * as migration_20261206_114412_wine_price from './20261206_114412_wine_price';
 import * as migration_20261206_140000_legal_description from './20261206_140000_legal_description';
+import * as migration_20261208_163103_consent_id from './20261208_163103_consent_id';
+import * as migration_20261208_163200_remove_legal_page from './20261208_163200_remove_legal_page';
+import * as migration_20261208_163300_land_vineyards from './20261208_163300_land_vineyards';
+import * as migration_20261208_171102_wines_share from './20261208_171102_wines_share';
+import * as migration_20261208_172214_share_images from './20261208_172214_share_images';
 
 export const migrations = [
   {
@@ -161,5 +166,30 @@ export const migrations = [
     up: migration_20261206_140000_legal_description.up,
     down: migration_20261206_140000_legal_description.down,
     name: '20261206_140000_legal_description',
+  },
+  {
+    up: migration_20261208_163103_consent_id.up,
+    down: migration_20261208_163103_consent_id.down,
+    name: '20261208_163103_consent_id',
+  },
+  {
+    up: migration_20261208_163200_remove_legal_page.up,
+    down: migration_20261208_163200_remove_legal_page.down,
+    name: '20261208_163200_remove_legal_page',
+  },
+  {
+    up: migration_20261208_163300_land_vineyards.up,
+    down: migration_20261208_163300_land_vineyards.down,
+    name: '20261208_163300_land_vineyards',
+  },
+  {
+    up: migration_20261208_171102_wines_share.up,
+    down: migration_20261208_171102_wines_share.down,
+    name: '20261208_171102_wines_share',
+  },
+  {
+    up: migration_20261208_172214_share_images.up,
+    down: migration_20261208_172214_share_images.down,
+    name: '20261208_172214_share_images'
   },
 ];

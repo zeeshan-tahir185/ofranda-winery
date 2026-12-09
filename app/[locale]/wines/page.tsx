@@ -7,7 +7,7 @@ import VintageRow from "@/components/VintageRow";
 import { ArrowIcon } from "@/components/Icons";
 import { formatAlcohol, getDict } from "@/lib/i18n";
 import { mainAlcohol } from "@/lib/content";
-import { getWines } from "@/lib/data";
+import { getSiteMedia, getWines } from "@/lib/data";
 import JsonLd from "@/components/JsonLd";
 import { graph, wineList } from "@/lib/schema";
 import { site } from "@/lib/content";
@@ -17,7 +17,8 @@ type Params = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const c = getDict(locale).collectionPage;
-  return pageMeta(locale, "/wines", c.pageTitle, c.description);
+  const media = await getSiteMedia();
+  return pageMeta(locale, "/wines", c.pageTitle, c.description, { images: [media.winesShare] });
 }
 
 export default async function WinesPage({ params }: Params) {

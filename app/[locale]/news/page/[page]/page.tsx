@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/seo";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getDict } from "@/lib/i18n";
 import { locales } from "@/lib/content";
-import { getPosts, newsPages } from "@/lib/data";
+import { getPosts, newsPages, newsShareImage } from "@/lib/data";
 import NewsArchive from "@/components/NewsArchive";
 
 type Params = { params: Promise<{ locale: string; page: string }> };
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, page } = await params;
   const t = getDict(locale);
   const n = t.news;
-  return pageMeta(locale, `/news/page/${page}`, `${n.pageTitle} · ${t.ui.page} ${page}`, `${n.description} ${t.ui.page} ${page}.`);
+  return pageMeta(locale, `/news/page/${page}`, `${n.pageTitle} · ${t.ui.page} ${page}`, `${n.description} ${t.ui.page} ${page}.`, { images: [await newsShareImage(locale)] });
 }
 
 export default async function NewsArchivePage({ params }: Params) {

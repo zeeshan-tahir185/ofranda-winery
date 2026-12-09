@@ -1,6 +1,6 @@
 import { getDict } from "./i18n";
 
-export const legalSlugs = ["privacy-policy", "cookie-policy", "legal-information"] as const;
+export const legalSlugs = ["privacy-policy", "cookie-policy"] as const;
 export type LegalSlug = (typeof legalSlugs)[number];
 
 export type LegalDoc = {

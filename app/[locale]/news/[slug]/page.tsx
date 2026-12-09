@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import NewsArticle from "@/components/NewsArticle";
 import { pageMeta } from "@/lib/seo";
 import { locales } from "@/lib/content";
-import { getPosts, newsPages } from "@/lib/data";
+import { getPosts } from "@/lib/data";
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
@@ -25,5 +25,5 @@ export default async function Article({ params }: Params) {
   const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
   const more = posts.filter((n) => n.slug !== slug).slice(0, 3);
-  return <NewsArticle post={post} more={more} locale={locale} pages={newsPages(posts)} />;
+  return <NewsArticle post={post} more={more} locale={locale} />;
 }

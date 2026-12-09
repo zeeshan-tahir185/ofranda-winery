@@ -710,3 +710,11 @@ html {
 .el-missing a {
   color: var(--ink);
 }
+
+.el-legal p,
+.el-legal,
+.el-extra-text {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
