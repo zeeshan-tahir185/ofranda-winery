@@ -14,6 +14,8 @@ export const site = {
   name: "Ofranda Winery",
 };
 
+export const mapUrl = "https://maps.app.goo.gl/qkugpFFm1THVGAnC7";
+
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 
 export type NavKey = "philosophy" | "certifications" | "wines" | "story" | "land" | "news";

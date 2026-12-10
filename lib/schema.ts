@@ -1,4 +1,4 @@
-import { alcoholOf, site } from "@/lib/content";
+import { alcoholOf, mapUrl, site } from "@/lib/content";
 import { formatAlcohol, formatLitres, getDict } from "@/lib/i18n";
 import type { PostView, WineView } from "@/lib/data";
 
@@ -42,6 +42,7 @@ export const organization = (t: Dict, sameAs: string[], image: string) => ({
   email: t.company.email,
   telephone: t.company.phone.replace(/[^\d+]/g, ""),
   address: address(t),
+  hasMap: mapUrl,
   sameAs,
   knowsLanguage: ["ro", "en", "fr", "de", "ru"],
 });

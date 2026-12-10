@@ -1,7 +1,9 @@
 import Image from "next/image";
+import { mapUrl } from "@/lib/content";
 import { altOf, getSiteMedia } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
 import { videoFrame } from "@/lib/videoFrame";
+import { PinIcon } from "./Icons";
 
 export default async function Land({ locale }: { locale: string }) {
   const l = getDict(locale).land;
@@ -29,11 +31,18 @@ export default async function Land({ locale }: { locale: string }) {
       </h2>
       <div className="land__inner">
         <dl className="land__facts" data-reveal>
-          {l.facts.map((f) => (
+          {l.facts.map((f, i) => (
             <div key={f.label}>
               <dt>{f.label}</dt>
               <dd>
-                <span className="land__value">{f.value}</span>
+                {i === l.facts.length - 1 ? (
+                  <a className="land__value land__map" href={mapUrl} target="_blank" rel="noreferrer">
+                    {f.value}
+                    <PinIcon className="ico" />
+                  </a>
+                ) : (
+                  <span className="land__value">{f.value}</span>
+                )}
                 {"note" in f && f.note ? <span className="land__note">{f.note}</span> : null}
               </dd>
             </div>

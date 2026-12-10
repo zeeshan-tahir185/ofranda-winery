@@ -7569,3 +7569,28 @@ a.wcard__link:hover .link__arrow {
   hyphens: auto;
   -webkit-hyphens: auto;
 }
+
+.footer__col .footer__map {
+  align-items: flex-start;
+}
+
+.footer__map .ico {
+  flex: none;
+  margin-top: 0.2em;
+}
+
+.land__map .ico {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.35em;
+  color: var(--gold);
+}
+
+.land__map {
+  transition: color 0.4s;
+}
+
+.land__map:hover {
+  color: var(--gold);
+}

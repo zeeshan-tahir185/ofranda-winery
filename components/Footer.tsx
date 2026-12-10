@@ -1,9 +1,9 @@
-import { telHref } from "@/lib/content";
+import { mapUrl, telHref } from "@/lib/content";
 import { getSocialLinks } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
 import LangMenu from "./LangMenu";
 import { CertBadge, Logo } from "./Logo";
-import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, TiktokIcon, YoutubeIcon } from "./Icons";
+import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, PinIcon, TiktokIcon, YoutubeIcon } from "./Icons";
 
 const icons = { Instagram: InstagramIcon, Facebook: FacebookIcon, YouTube: YoutubeIcon, TikTok: TiktokIcon };
 
@@ -28,12 +28,17 @@ export default async function Footer({ locale }: { locale: string }) {
               {t.company.IDNO}
             </p>
             <p>
-              {t.company.address.map((line) => (
-                <span key={line}>
-                  {line}
-                  <br />
+              <a href={mapUrl} target="_blank" rel="noreferrer" className="footer__map">
+                <PinIcon className="ico" />
+                <span>
+                  {t.company.address.map((line) => (
+                    <span key={line}>
+                      {line}
+                      <br />
+                    </span>
+                  ))}
                 </span>
-              ))}
+              </a>
             </p>
           </div>
           <a href={telHref(t.company.phone)}>

@@ -13,6 +13,13 @@ export const PhoneIcon = ({ className }: P) => (
   </svg>
 );
 
+export const PinIcon = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+    <path d="M12 21.2c4.4-5 6.6-8.6 6.6-11.6a6.6 6.6 0 1 0-13.2 0c0 3 2.2 6.6 6.6 11.6Z" />
+    <circle cx="12" cy="9.6" r="2.4" />
+  </svg>
+);
+
 export const ArrowIcon = ({ className }: P) => (
   <svg className={className} viewBox="0 0 32 12" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
     <path d="M0 6h30M25 1l5 5-5 5" />
