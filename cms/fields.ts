@@ -51,6 +51,18 @@ export const tx = (name: string, label: { en: string; ro: string }, textarea = f
   ],
 });
 
+export const seoFields = (auto: { en: string; ro: string }): Field[] => [
+  tx("seoTitle", l("Google and Facebook title", "Titlu Google și Facebook")),
+  tx("seoDescription", l("Google and Facebook description", "Descriere Google și Facebook"), true),
+  {
+    name: "shareImage",
+    type: "upload",
+    relationTo: "media",
+    label: l("Share image (Facebook, social networks)", "Imaginea la distribuire (Facebook, rețele sociale)"),
+    admin: { description: l(`1200 × 630 px. ${auto.en}`, `1200 × 630 px. ${auto.ro}`) },
+  },
+];
+
 type TermOpts = { hasMany?: boolean; required?: boolean; width?: string };
 
 export const term = (name: string, label: { en: string; ro: string }, group: string, opts: TermOpts = {}): Field =>

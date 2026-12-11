@@ -13,7 +13,7 @@ import { CertBadges, Logo } from "@/components/Logo";
 import { ArrowIcon } from "@/components/Icons";
 import { getWine, getWines } from "@/lib/data";
 import { graph, product } from "@/lib/schema";
-import { pageMeta, shorten } from "@/lib/seo";
+import { pageMeta, shareBottle, shorten } from "@/lib/seo";
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!wine || !page) return {};
   const title = wine.seo?.title || `${wine.name} ${wine.vintage}`;
   const description = wine.seo?.description || shorten(page.summary);
-  return pageMeta(locale, `/wines/${slug}`, title, description, { images: [wine.image] });
+  return pageMeta(locale, `/wines/${slug}`, title, description, { images: [wine.seo?.image || shareBottle(wine.image)] });
 }
 
 const vinIcons = ["vinification", "fermentation", "extraction", "filtration", "ageing"];
@@ -98,7 +98,10 @@ export default async function WinePage({ params }: Params) {
           <h1 className="vp__name" style={{ ["--fs" as string]: `${Math.min(17, 70 / (longest * 0.74)).toFixed(2)}vw`, ["--lines" as string]: lines.length }}>
             {lines.map((l, i) => (
               <span key={l} className="vp__line">
-                <span style={{ animationDelay: `${0.15 + i * 0.1}s` }}>{l}</span>
+                <span style={{ animationDelay: `${0.15 + i * 0.1}s` }}>
+                  {i ? " " : ""}
+                  {l}
+                </span>
               </span>
             ))}
             <span className="sr-only"> {wine.vintage}</span>

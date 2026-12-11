@@ -44,8 +44,10 @@ export const refreshMediaUsage = async (payload: Payload) => {
     }
   }
   for (const w of wines) add(idOf(w.image), { area: "wines", label: `${w.name} · bottle photo / ${w.name} · fotografia sticlei` });
+  for (const w of wines) add(idOf(w.shareImage), { area: "wines", label: `${w.name} · share image / ${w.name} · imaginea la distribuire` });
   for (const p of posts) {
     const title = String(p.listTitle ?? p.slug ?? "");
+    add(idOf(p.shareImage), { area: "news", label: `${title} · share image / imaginea la distribuire` });
     add(idOf(p.image), { area: "news", label: `${title} · main photo / fotografia principală` });
     for (const [i, g] of ((p.gallery as unknown[]) ?? []).entries()) add(idOf(g), { area: "news", label: `${title} · more photos ${i + 1} / alte fotografii ${i + 1}` });
   }

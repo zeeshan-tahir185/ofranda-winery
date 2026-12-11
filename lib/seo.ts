@@ -11,6 +11,8 @@ export const shorten = (text: string, max = 158) => {
   return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:–—-]$/, "")}…`;
 };
 
+export const shareBottle = (image: string) => image.replace(/^\/bottle\/([\w.-]+)\.png$/, "/bottle/og-$1.jpg");
+
 type OgExtra = { type?: "website" | "article"; images?: string[]; publishedTime?: string; modifiedTime?: string; keywords?: string };
 
 export const pageMeta = (locale: string, path: string, title: string | undefined, description: string, extra: OgExtra = {}): Metadata => {
@@ -19,7 +21,7 @@ export const pageMeta = (locale: string, path: string, title: string | undefined
   const branded = title && !/ofranda/i.test(title) && `${title} — ${brand}`.length <= 60 ? `${title} — ${brand}` : title;
   const full = branded || t.meta.title;
   const images = (extra.images ?? []).filter(Boolean);
-  const og = images.length ? images.map((url) => ({ url })) : [{ url: "/media/og-wines.jpg", width: 1200, height: 630 }];
+  const og = images.length ? images.map((url) => ({ url, ...(url.startsWith("/bottle/og-") ? { width: 1200, height: 630 } : {}) })) : [{ url: "/media/og-wines.jpg", width: 1200, height: 630 }];
   return {
     ...(title ? { title: { absolute: full } } : {}),
     description,

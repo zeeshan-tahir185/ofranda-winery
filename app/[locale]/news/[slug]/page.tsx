@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, slug } = await params;
   const post = (await getPosts(locale)).find((p) => p.slug === slug);
   if (!post) return {};
-  return pageMeta(locale, `/news/${slug}`, post.title, post.text, { type: "article", images: [post.image], publishedTime: post.iso, modifiedTime: post.updated || post.iso });
+  return pageMeta(locale, `/news/${slug}`, post.seo?.title || post.title, post.seo?.description || post.text, { type: "article", images: [post.seo?.image || post.image], publishedTime: post.iso, modifiedTime: post.updated || post.iso });
 }
 
 export default async function Article({ params }: Params) {

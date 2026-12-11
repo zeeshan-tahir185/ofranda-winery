@@ -43,6 +43,7 @@ export default async function Hero({ locale }: { locale: string }) {
           </span>
           <span className="intro-line">
             <span style={{ ["--d" as string]: "0.5s" }}>
+              {" "}
               <em>{h.line2[0]}</em>
               {h.line2[1]}
             </span>

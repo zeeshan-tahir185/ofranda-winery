@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { hidden, l, lines, tx } from "../fields";
+import { hidden, l, lines, seoFields, tx } from "../fields";
 import { refreshSite } from "../revalidate";
 import { queueMediaUsage } from "../media-usage";
 
@@ -85,6 +85,18 @@ export const Posts: CollectionConfig = {
       ),
       true,
     ),
+    {
+      type: "collapsible",
+      label: l("SEO (Google and Facebook)", "SEO (Google și Facebook)"),
+      admin: {
+        initCollapsed: true,
+        description: l(
+          "What Google and Facebook (Open Graph tags) show for this article. Title: up to 60 characters. Description: 120–160 characters. Leave empty to use the title and the short text.",
+          "Ce afișează Google și Facebook (etichetele Open Graph) pentru acest articol. Titlu: până la 60 de caractere. Descriere: 120–160 de caractere. Lăsați gol pentru a folosi titlul și textul scurt.",
+        ),
+      },
+      fields: seoFields({ en: "Leave empty to use the article photo.", ro: "Lăsați gol pentru a folosi fotografia articolului." }),
+    },
     hidden({ name: "title", type: "text", localized: true }),
     hidden({ name: "text", type: "textarea", localized: true }),
     hidden(lines("body", l("Paragraphs", "Paragrafe"))),

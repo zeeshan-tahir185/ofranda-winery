@@ -34,9 +34,9 @@ export type WineLabel = {
   extra: string;
 };
 
-export type WineView = Wine & { type?: string; imageAlt?: string; showPrice?: boolean; imageSize?: [number, number]; summary?: string; notes: string[]; page?: WinePage; labels: WineLabel[]; seo?: { title: string; description: string } };
+export type WineView = Wine & { type?: string; imageAlt?: string; showPrice?: boolean; imageSize?: [number, number]; summary?: string; notes: string[]; page?: WinePage; labels: WineLabel[]; seo?: { title: string; description: string; image: string } };
 
-export type PostView = { slug: string; category: string; categoryLabel: string; iso: string; updated?: string; image: string; imageAlt: string; gallery: string[]; galleryAlts: string[]; title: string; text: string; body: string[] };
+export type PostView = { seo?: { title: string; description: string; image: string }; slug: string; category: string; categoryLabel: string; iso: string; updated?: string; image: string; imageAlt: string; gallery: string[]; galleryAlts: string[]; title: string; text: string; body: string[] };
 
 
 const staticWines = (locale: string): WineView[] => {
@@ -164,6 +164,7 @@ type CmsWine = {
   eExtra?: Tx;
   seoTitle?: Tx;
   seoDescription?: Tx;
+  shareImage?: Media;
   typeTerm?: Term;
   badgeTerm?: Term;
   hidden?: boolean | null;
@@ -194,7 +195,7 @@ const fromCms = (w: CmsWine, lang: Lang): WineView => {
     body: w.body ? Number(w.body) : undefined,
     soon: !live,
     summary: summary || undefined,
-    seo: { title: txt(w.seoTitle, lang), description: txt(w.seoDescription, lang) },
+    seo: { title: txt(w.seoTitle, lang), description: txt(w.seoDescription, lang), image: mediaUrl(w.shareImage ?? null) },
     type: tr(w.typeTerm, lang) || undefined,
     notes: pick(termList(w.noteTerms, lang), toLines(w.notes)),
     page: live
@@ -286,6 +287,9 @@ type CmsPost = {
   titleText?: Tx;
   introText?: Tx;
   bodyText?: Tx;
+  seoTitle?: Tx;
+  seoDescription?: Tx;
+  shareImage?: Media;
   updatedAt?: string | null;
 };
 
@@ -300,6 +304,7 @@ export const getPosts = cache(async (locale: string): Promise<PostView[]> => {
     category: p.tag && typeof p.tag === "object" ? String(p.tag.id) : (p.category ?? ""),
     categoryLabel: p.tag && typeof p.tag === "object" ? txt(p.tag.nameText, lang) : p.category ? fallback[p.category] : "",
     iso: p.date.slice(0, 10),
+    seo: { title: txt(p.seoTitle, lang), description: txt(p.seoDescription, lang), image: mediaUrl(p.shareImage ?? null) },
     updated: p.updatedAt ? p.updatedAt.slice(0, 10) : undefined,
     image: mediaUrl(p.image),
     imageAlt: mediaAlt(p.image, lang),

@@ -2,6 +2,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { buildConfig } from "payload";
 import { postgresAdapter } from "@payloadcms/db-postgres";
+import { nodemailerAdapter } from "@payloadcms/email-nodemailer";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { en } from "@payloadcms/translations/languages/en";
 import { ro } from "@payloadcms/translations/languages/ro";
@@ -33,6 +34,21 @@ export default buildConfig({
     importMap: { baseDir: dirname },
     components: { beforeDashboard: ["/cms/admin/Guide#Guide"] },
   },
+  ...(process.env.SMTP_USER && process.env.SMTP_PASS
+    ? {
+        email: nodemailerAdapter({
+          defaultFromAddress: process.env.SMTP_USER,
+          defaultFromName: "Crama Ofranda",
+          skipVerify: true,
+          transportOptions: {
+            host: process.env.SMTP_HOST || "smtp.gmail.com",
+            port: Number(process.env.SMTP_PORT || 465),
+            secure: Number(process.env.SMTP_PORT || 465) === 465,
+            auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+          },
+        }),
+      }
+    : {}),
   i18n: {
     fallbackLanguage: "en",
     supportedLanguages: { en, ro, fr, de, ru },

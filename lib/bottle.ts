@@ -74,3 +74,17 @@ export const trimBottle = (filename: string, version: string) => {
   if (!memo.has(key)) memo.set(key, make(filename, version));
   return memo.get(key)!;
 };
+
+export const shareCard = async (name: string) => {
+  const out = path.join(bottleDir, `og-${name}.jpg`);
+  try {
+    return await fs.readFile(out);
+  } catch {}
+  const bottle = await sharp(path.join(bottleDir, `${name}.png`)).resize({ width: 1000, height: 570, fit: "inside" }).png().toBuffer();
+  const backdrop = Buffer.from(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><radialGradient id="g" cx="0.5" cy="0.5" r="0.62"><stop offset="0" stop-color="#6b4f38"/><stop offset="0.55" stop-color="#35271e"/><stop offset="1" stop-color="#1e1916"/></radialGradient></defs><rect width="1200" height="630" fill="url(#g)"/></svg>',
+  );
+  const card = await sharp(backdrop).composite([{ input: bottle, gravity: "centre" }]).jpeg({ quality: 88 }).toBuffer();
+  await fs.writeFile(out, card);
+  return card;
+};
