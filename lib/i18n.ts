@@ -41,6 +41,9 @@ export const formatNumber = (locale: string, value: number) =>
     .map((p) => (p.type === "group" ? " " : p.value))
     .join("");
 
+export const formatPrices = (locale: string, wine: { showPrice?: boolean; formats: { price?: number }[] }) =>
+  wine.showPrice ? Array.from(new Set(wine.formats.flatMap((f) => (f.price ? [f.price] : [])))).map((price) => `${formatNumber(locale, price)} MDL`.replace(/ /g, "\u00a0")).join(" · ") : "";
+
 export const formatLitres = (locale: string, litres: number) => `${new Intl.NumberFormat(intlLocale(locale), { minimumFractionDigits: 1, maximumFractionDigits: 2 }).format(litres)} ${locale === "ru" ? "л" : "L"}`;
 
 export const formatAlcohol = (locale: string, alcohol: number) =>

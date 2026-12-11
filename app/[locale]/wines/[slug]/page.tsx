@@ -7,7 +7,7 @@ import ShareBar from "@/components/ShareBar";
 import BottleTilt from "@/components/BottleTilt";
 import Dossier, { type DossierTab } from "@/components/Dossier";
 import TechIcon, { WarningIcon } from "@/components/TechIcon";
-import { formatAlcohol, formatLitres, formatNumber, getDict } from "@/lib/i18n";
+import { formatAlcohol, formatLitres, formatNumber, formatPrices, getDict } from "@/lib/i18n";
 import { alcoholOf, locales, mainAlcohol, site } from "@/lib/content";
 import { CertBadges, Logo } from "@/components/Logo";
 import { ArrowIcon } from "@/components/Icons";
@@ -382,11 +382,13 @@ export default async function WinePage({ params }: Params) {
         </h2>
         <ul className="vp-shelf__row">
           {others.map((o) => {
+            const price = formatPrices(locale, o);
             const inner = (
               <>
                 <Image src={o.image} alt={o.imageAlt || `${o.name} ${o.vintage}`} width={o.imageSize?.[0] ?? 380} height={o.imageSize?.[1] ?? 1400} sizes="120px" className="vp-shelf__img" />
                 <span className="vp-shelf__name">{o.name}</span>
                 <span className="vp-shelf__meta">{[o.vintage, mainAlcohol(o) !== undefined ? formatAlcohol(locale, mainAlcohol(o)!) : ""].filter(Boolean).join(" · ")}</span>
+                {price && <span className="vp-shelf__price">{price}</span>}
               </>
             );
             return (

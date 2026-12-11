@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/PageHero";
 import Title from "@/components/Title";
 import VintageRow from "@/components/VintageRow";
 import { ArrowIcon } from "@/components/Icons";
-import { formatAlcohol, getDict } from "@/lib/i18n";
+import { formatAlcohol, formatPrices, getDict } from "@/lib/i18n";
 import { mainAlcohol } from "@/lib/content";
 import { getSiteMedia, getWines } from "@/lib/data";
 import JsonLd from "@/components/JsonLd";
@@ -55,6 +55,7 @@ export default async function WinesPage({ params }: Params) {
           <VintageRow count={g.wines.length} label={`${c.vintage} ${g.year}`} next={t.next}>
             {g.wines.map((w) => {
               const alcohol = mainAlcohol(w);
+              const price = formatPrices(locale, w);
               const inner = (
                 <>
                   <span className="wcard__stage">
@@ -62,6 +63,7 @@ export default async function WinesPage({ params }: Params) {
                   </span>
                   <span className="wcard__name">{w.name}</span>
                   <span className="wcard__meta">{[w.vintage, alcohol !== undefined ? formatAlcohol(locale, alcohol) : ""].filter(Boolean).join(" · ")}</span>
+                  {price && <span className="wcard__price">{price}</span>}
                   {w.page ? (
                     <span className="wcard__cta">
                       {t.discover}

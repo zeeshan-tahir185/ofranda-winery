@@ -5283,6 +5283,13 @@ a.vp-shelf__item:hover .vp-shelf__img,
   color: var(--dim-text);
 }
 
+.vp-shelf__price {
+  margin-top: 0.4rem;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ivory);
+}
+
 .vp-shelf__title {
   margin: 0;
   font-family: var(--serif);
@@ -5524,6 +5531,11 @@ a.vp-shelf__item:hover .vp-shelf__img,
     display: none;
   }
 
+  .vp-shelf__price {
+    font-size: 12px;
+    text-align: center;
+  }
+
   .vp-shelf__foot {
     justify-content: center;
     margin-top: 2rem;
@@ -5666,12 +5678,20 @@ a.wcard__link:hover .wcard__img {
   color: var(--muted);
 }
 
+.wcard__price {
+  margin-top: 0.45rem;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--cellar);
+}
+
 .wcard__cta,
 .wcard__soon {
   display: inline-flex;
   align-items: center;
   gap: 0.8rem;
-  margin-top: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.18em;
