@@ -27,6 +27,8 @@ const blocks = (body: string[]) =>
     return out;
   });
 
+const same = (s: string) => s.replace(/\s+/g, " ").trim().toLowerCase();
+
 export default function NewsArticle({
   post,
   more,
@@ -53,7 +55,7 @@ export default function NewsArticle({
               <time dateTime={post.iso}>{formatDate(locale, post.iso)}</time>
             </p>
             <h1 className="title article__title">{post.title}</h1>
-            <p className="article__lead">{post.text}</p>
+            {post.text && same(post.text) !== same(post.title) && <p className="article__lead">{post.text}</p>}
           </header>
           <Gallery images={[post.image, ...post.gallery]} alts={[post.imageAlt, ...post.galleryAlts]} alt={post.title} previous={t.ui.previous} next={t.ui.next} />
           <div className="article__body">

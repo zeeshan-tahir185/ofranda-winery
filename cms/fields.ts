@@ -51,15 +51,21 @@ export const tx = (name: string, label: { en: string; ro: string }, textarea = f
   ],
 });
 
-export const seoFields = (auto: { en: string; ro: string }): Field[] => [
-  tx("seoTitle", l("Google and Facebook title", "Titlu Google și Facebook")),
-  tx("seoDescription", l("Google and Facebook description", "Descriere Google și Facebook"), true),
+type Fallback = { title: { en: string; ro: string }; description: { en: string; ro: string }; image: { en: string; ro: string } };
+
+export const seoFields = (kind: "post" | "wine", fallback: Fallback): Field[] => [
+  { name: "seoOverview", type: "ui", admin: { components: { Field: { path: "/cms/admin/SeoOverview#SeoOverview", clientProps: { kind } } } } },
+  tx("seoTitle", l(`Google title, up to 60 characters (leave empty to use ${fallback.title.en})`, `Titlu Google, până la 60 de caractere (lăsați gol pentru a folosi ${fallback.title.ro})`)),
+  tx(
+    "seoDescription",
+    l(`Google description, 120–160 characters (leave empty to use ${fallback.description.en})`, `Descriere Google, 120–160 de caractere (lăsați gol pentru a folosi ${fallback.description.ro})`),
+    true,
+  ),
   {
     name: "shareImage",
     type: "upload",
     relationTo: "media",
-    label: l("Share image (Facebook, social networks)", "Imaginea la distribuire (Facebook, rețele sociale)"),
-    admin: { description: l(`1200 × 630 px. ${auto.en}`, `1200 × 630 px. ${auto.ro}`) },
+    label: l(`Facebook share image, 1200 × 630 px (leave empty to use ${fallback.image.en})`, `Imagine pentru Facebook, 1200 × 630 px (lăsați gol pentru a folosi ${fallback.image.ro})`),
   },
 ];
 

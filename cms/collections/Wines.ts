@@ -263,11 +263,11 @@ export const Wines: CollectionConfig = {
         },
         {
           label: l("SEO", "SEO"),
-          description: l(
-            "What Google and Facebook (Open Graph tags) show for this wine page. Title: up to 60 characters. Description: 120–160 characters. Leave empty to use the wine name and a shortened intro text.",
-            "Ce afișează Google și Facebook (etichetele Open Graph) pentru pagina acestui vin. Titlu: până la 60 de caractere. Descriere: 120–160 de caractere. Lăsați gol pentru a folosi numele vinului și textul introductiv scurtat.",
-          ),
-          fields: seoFields({ en: "Leave empty to use the bottle photo.", ro: "Lăsați gol pentru a folosi fotografia sticlei." }),
+          fields: seoFields("wine", {
+            title: l("the wine name and vintage", "numele vinului și anul recoltei"),
+            description: l("the intro text", "textul introductiv"),
+            image: l("the bottle photo", "fotografia sticlei"),
+          }),
         },
         {
           label: l("E-label", "Etichetă electronică"),
